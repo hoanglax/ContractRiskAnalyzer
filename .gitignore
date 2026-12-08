@@ -36,6 +36,7 @@ docs/note/
 AGENTS.md
 ai-handoff/
 backend/cache/
+data/taxonomy/taxonomy.csv
 backend/llm.toml
 backend/runs/
 # SQLite runtime data
@@ -56,3 +57,7 @@ __pycache__/
 
 # statute PDFs: provenance (URL, sha256) lives in data/legal_corpus/SOURCES.md
 data/legal_corpus/*.pdf
+
+# HF dataset pull (th1nhng0/vietnamese-legal-documents, 4.37 GB parquet): re-download, never commit
+data/hf_vietnamese_legal/
+

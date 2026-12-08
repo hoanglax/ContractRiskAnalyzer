@@ -20,7 +20,7 @@ SHEETS = {
 }
 
 # cited articles the workbook gets wrong, reported to whoever edits it; remove each once the workbook is fixed
-KNOWN_MISSING = ["A-MNT-02: luat_kdbds_2023 Điều 132"]   # KDBĐS 2023 ends at Điều 83; Luật Nhà ở 2023 Điều 132 fits
+KNOWN_MISSING = []
 
 
 class Build(unittest.TestCase):
@@ -66,7 +66,7 @@ class Build(unittest.TestCase):
 class RealWorkbook(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.built = tx.build(tx.read_xlsx(tx.DEFAULT_XLSX))
+        cls.built = tx.enrich(tx.build(tx.read_xlsx(tx.DEFAULT_XLSX)))
 
     def test_committed_json_is_current(self):
         """data/taxonomy/taxonomy.json is regenerated from the workbook (python -m application.modules.taxonomy.taxonomy build)."""

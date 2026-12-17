@@ -1,0 +1,1 @@
+{"command":".\\.venv\\Scripts\\python.exe backend/tools/validate_heuristic_evidence.py","environment":{"PYTHONDONTWRITEBYTECODE":"1","PYTHONIOENCODING":"utf-8","EXPLANATION_SHORT_TERM_CONTEXT":"0","PYTHONPATH":"backend"},"exit_code":0,"output":"Validated 18 heuristics, 36 claims, 22 sources, and 55 evidence mappings.\r\n"}

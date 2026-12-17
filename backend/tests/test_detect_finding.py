@@ -1,8 +1,11 @@
+import json
 import os
 import unittest
 from unittest import mock
 
 from application.modules.detection.finding import Finding, LookFor, ground, locate
+from application.modules.detection import whole_doc
+from application.adapters.llm import LLMResult
 from application.modules.detection.lens import from_taxonomy
 from application.modules.ingestion.ingest import ingest
 from application.modules.taxonomy import taxonomy as tx
@@ -31,6 +34,40 @@ LIST = [LookFor(id="B-DEP-02", title="Mất cọc", affects="lessee"), LookFor(i
 
 def present(quote, code="B-DEP-02", **kw):
     return Finding(kind="present", issue="x", quote=quote, code=code, **kw)
+
+
+class DetectionRepair(unittest.TestCase):
+    def test_length_retry_uses_clean_prompt_and_still_validates_quote_and_code(self):
+        document = doc()
+        quote = document.text.splitlines()[-1]
+        valid = {"code": "B-DEP-02", "kind": "present", "quote": quote, "issue": "Synthetic issue"}
+        ungrounded = {**valid, "quote": "Invented clause"}
+        unknown = {**valid, "code": "NOT-IN-TAXONOMY"}
+        responses = [
+            LLMResult('{"findings":[{"issue":"TRUNCATED_SENTINEL', "length", {}, "mock", "mock"),
+            LLMResult(json.dumps({"findings": [valid, ungrounded, unknown]}), "stop", {}, "mock", "mock"),
+            LLMResult(json.dumps({"findings": [valid]}), "stop", {}, "mock", "mock"),
+        ]
+        with mock.patch.object(whole_doc.llm, "chat", side_effect=responses) as chat:
+            result = whole_doc.detect(document, LIST)
+        self.assertEqual([(f.code, f.quote) for f in result["kept"]], [("B-DEP-02", quote)])
+        self.assertEqual(len(result["attempts"][1]["rejected"]), 2)
+        self.assertEqual(result["attempts"][0]["response_issue"], "output_limit")
+        self.assertEqual([a["repair"] for a in result["attempts"]], [False, True, True])
+        messages = chat.call_args_list[1].args[1]
+        self.assertEqual([m["role"] for m in messages], ["user"])
+        self.assertNotIn("TRUNCATED_SENTINEL", messages[0]["content"])
+        self.assertIn(document.text, messages[0]["content"])
+        self.assertFalse(result["incomplete"])
+
+    def test_invalid_shape_never_counts_as_empty_success(self):
+        for payload in ('{}', '{"findings":[0]}'):
+            with self.subTest(payload=payload), mock.patch.object(
+                whole_doc.llm, "chat", return_value=LLMResult(payload, "stop", {}, "mock", "mock")
+            ):
+                result = whole_doc.detect(doc(), LIST, retries=0)
+            self.assertTrue(result["incomplete"])
+            self.assertEqual(result["attempts"][0]["response_issue"], "invalid_json")
 
 
 class Locate(unittest.TestCase):

@@ -1,0 +1,5580 @@
+{
+  "provisional": true,
+  "independently_human_reviewed": false,
+  "missed_labels": 19,
+  "affected_cases": 18,
+  "root_counts": {
+    "no_positive_trigger_group": 15,
+    "some_trigger_groups_missing_everywhere": 4
+  },
+  "first_failed_window_gates": {
+    "trigger_conjunction": 23,
+    "required_context": 5
+  },
+  "structural_source": {
+    "200": "def structural_evidence(identifier, passages):",
+    "201": "\"\"\"Recognize a few relations that literal phrase alternatives cannot express.\"\"\"",
+    "202": "for p in passages:",
+    "203": "if identifier == \"deposit_refund_clock\":",
+    "204": "action = p.find((\"chuyển lại\", \"trả lại\", \"hoàn lại\", \"gửi lại\"))",
+    "205": "deposit = p.find((\"khoản bảo đảm\", \"tiền bảo đảm\", \"tiền ký quỹ\", \"tiền cọc\"))",
+    "206": "if action and deposit and p.has(\"trong vòng\", \"kể từ\", \"sau khi\", \"chậm nhất\"):",
+    "207": "return relation((action, deposit), (p,))",
+    "208": "if identifier == \"wear_baseline\":",
+    "209": "condition = p.find(_CONDITION)",
+    "210": "baseline = p.find(_PREEXISTING)",
+    "211": "if condition and baseline and p.has(\"ảnh\", \"biên bản\", \"tình trạng\"):",
+    "212": "for q in passages:",
+    "213": "cost = q.find((\"chi phí\", \"trừ vào cọc\", \"khấu trừ\", \"sơn lại\", \"sơn mới\"))",
+    "214": "if q is not p and cost and q.has(*_MOVE_OUT) and q.find(_CONDITION):",
+    "215": "return relation((baseline, condition, cost), (p, q))",
+    "216": "if identifier == \"overlapping_remedies\":",
+    "217": "offset = p.find(_OFFSET)",
+    "218": "reference = p.find((\"khoản phạt đó\", \"cùng vi phạm\", \"cùng hành vi\", \"khoản tiền phạt\"))",
+    "219": "if offset and reference:",
+    "220": "for q in passages:",
+    "221": "remedy = q.find(_REMEDY)",
+    "222": "if q is not p and remedy:",
+    "223": "return relation((remedy, offset, reference), (q, p))",
+    "224": "if identifier == \"annex_conflict\":",
+    "225": "annex = p.find(_ANNEX)",
+    "226": "fields = (_RENT, _FEES, (\"tiền cọc\", \"khoản bảo đảm\"), (\"thời hạn thuê\",))",
+    "227": "if annex:",
+    "228": "for q in passages:",
+    "229": "if q is p or not q.has(\"điều\", \"hợp đồng\", \"bảng thanh toán\"):",
+    "230": "continue",
+    "231": "for field in fields:",
+    "232": "other = q.find(field)",
+    "233": "current = p.find(field)",
+    "234": "if field == _FEES and p.has(\"cùng loại phí\", \"phí nêu trên\"):",
+    "235": "current = p.find((\"cùng loại phí\", \"phí nêu trên\"))",
+    "236": "if current and other:",
+    "237": "return relation((annex, current, other), (p, q))",
+    "238": "return None"
+  },
+  "hashes": {
+    "data/heuristic_eval/e6_provisional/evaluation-results.json": "2531cb804b8df8c318f0c5d2b667588473e576304989dba4b2a9c31a7091a30d",
+    "data/heuristic_eval/golden_v1/candidate-scenarios.json": "8f041a8d91df5b126cb1f14555fb8d411722c27e64b59b6e5eef14511a7644bc",
+    "data/heuristic_eval/golden_v1/ai_prereview/golden_v1_ai_prereview.json": "5aa023bf71b831526c56c0efa99325181686d11e10e45dff6d24a9c322c22892",
+    "data/heuristics/vn_residential_rental.json": "110a3d323211c9e7d1031ad216669c0350b057b7a73ee6a62766a018c23f7884",
+    "data/heuristic_eval/e4_3/selective-candidate-knowledge.json": "45fa6ec79f717eeb08a5227b29353a5ec0069273955139684d45a3e93cd22962",
+    "data/heuristic_eval/e4_2/synthetic-scenarios.json": "ecdd8de9fdbfbe1601ef06079a4a2c8fe1ab670690da14a3aba06b30058b7a00",
+    "backend/application/modules/heuristic_memory/rental_matching.py": "ee65922311032aca0a65e22c4b9867d8590e96c6a9388d05916b7ca2ae629d20",
+    "backend/application/modules/heuristic_memory/retriever.py": "7d26df0e299a4dc37e8acbec20553e3609c9ba9ca98bd5bfd2a0a830d0f59bbe"
+  },
+  "failures": [
+    {
+      "case_id": "GV1-003",
+      "scenario_type": "cross_clause",
+      "expected_heuristic": "deposit_refund_clock",
+      "assumed_risk_codes": [
+        "B-DEP-04"
+      ],
+      "taxonomy_exact_matches": [
+        "B-DEP-04"
+      ],
+      "taxonomy_group_matches": [
+        "DEP"
+      ],
+      "root_cause": "no_positive_trigger_group",
+      "rejection_stage": "lexical_admission_before_candidate_rank",
+      "baseline": {
+        "trigger_groups": [
+          [
+            "hoàn cọc",
+            "hoàn trả tiền cọc",
+            "trả lại tiền cọc"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "trả cọc",
+            "hoàn lại tiền cọc",
+            "hoàn lại khoản bảo đảm"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " điều 4 ngân hàng hoàn khoản tiền bảo đảm cho bên thuê trong ba ngày làm việc sau lúc nhận xác nhận theo điều 12 ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          },
+          {
+            "id": "C02",
+            "normalized": " điều 12 người quản lý ký trước khi kiểm kê bên cho thuê xác nhận bản kiểm kê vào buổi khác nhưng không ghi hạn ký ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          },
+          {
+            "passages": [
+              "C02"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            204,
+            205,
+            206,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "selective": {
+        "trigger_groups": [
+          [
+            "hoàn cọc",
+            "hoàn trả tiền cọc",
+            "trả lại tiền cọc",
+            "trả lại khoản bảo chứng",
+            "gửi lại khoản bảo chứng"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "trả cọc",
+            "hoàn lại tiền cọc",
+            "hoàn lại khoản bảo đảm"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " điều 4 ngân hàng hoàn khoản tiền bảo đảm cho bên thuê trong ba ngày làm việc sau lúc nhận xác nhận theo điều 12 ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          },
+          {
+            "id": "C02",
+            "normalized": " điều 12 người quản lý ký trước khi kiểm kê bên cho thuê xác nhận bản kiểm kê vào buổi khác nhưng không ghi hạn ký ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          },
+          {
+            "passages": [
+              "C02"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            204,
+            205,
+            206,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "counterfactual_rankings": {
+        "unicode_nfd_same_clauses": [],
+        "same_clauses_without_codes": [],
+        "full_text_with_codes": [],
+        "e43_text_without_codes": [],
+        "related_clauses_only": [],
+        "merged_passage_scope_probe": []
+      },
+      "recovered_in": [],
+      "taxonomy_only_rank": 3,
+      "no_exclusions_admitted": false,
+      "candidate_human_status": "pending_human_review"
+    },
+    {
+      "case_id": "GV1-005",
+      "scenario_type": "positive",
+      "expected_heuristic": "deposit_deductions",
+      "assumed_risk_codes": [
+        "B-DEP-02"
+      ],
+      "taxonomy_exact_matches": [
+        "B-DEP-02"
+      ],
+      "taxonomy_group_matches": [
+        "DEP"
+      ],
+      "root_cause": "no_positive_trigger_group",
+      "rejection_stage": "lexical_admission_before_candidate_rank",
+      "baseline": {
+        "trigger_groups": [
+          [
+            "khấu trừ tiền cọc",
+            "trừ vào cọc",
+            "cấn trừ tiền cọc"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "trừ vào tiền cọc",
+            "khấu trừ vào tiền cọc",
+            "trừ vào khoản bảo đảm"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " bảng quyết toán bên thuê ghi giữ lại hai lượt làm sạch máy hút mùi từ tiền bảo đảm dù nhật ký dịch vụ chỉ thể hiện một lượt ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "selective": {
+        "trigger_groups": [
+          [
+            "khấu trừ tiền cọc",
+            "trừ vào cọc",
+            "cấn trừ tiền cọc"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "trừ vào tiền cọc",
+            "khấu trừ vào tiền cọc",
+            "trừ vào khoản bảo đảm"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " bảng quyết toán bên thuê ghi giữ lại hai lượt làm sạch máy hút mùi từ tiền bảo đảm dù nhật ký dịch vụ chỉ thể hiện một lượt ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "counterfactual_rankings": {
+        "unicode_nfd_same_clauses": [],
+        "same_clauses_without_codes": [],
+        "full_text_with_codes": [],
+        "e43_text_without_codes": [],
+        "related_clauses_only": [],
+        "merged_passage_scope_probe": []
+      },
+      "recovered_in": [],
+      "taxonomy_only_rank": 1,
+      "no_exclusions_admitted": false,
+      "candidate_human_status": "pending_human_review"
+    },
+    {
+      "case_id": "GV1-006",
+      "scenario_type": "mixed_topic",
+      "expected_heuristic": "deposit_deductions",
+      "assumed_risk_codes": [
+        "A-DEP-02"
+      ],
+      "taxonomy_exact_matches": [
+        "A-DEP-02"
+      ],
+      "taxonomy_group_matches": [
+        "DEP"
+      ],
+      "root_cause": "no_positive_trigger_group",
+      "rejection_stage": "lexical_admission_before_candidate_rank",
+      "baseline": {
+        "trigger_groups": [
+          [
+            "khấu trừ tiền cọc",
+            "trừ vào cọc",
+            "cấn trừ tiền cọc"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "trừ vào tiền cọc",
+            "khấu trừ vào tiền cọc",
+            "trừ vào khoản bảo đảm"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " phụ lục bán ghế gấp cho người thuê chốt giá riêng ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          },
+          {
+            "id": "C02",
+            "normalized": " bảng cọc tính tiền tháo rèm của căn thuê còn biên bản kiểm kê ghi rèm do người thuê tự mang đến ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          },
+          {
+            "passages": [
+              "C02"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "selective": {
+        "trigger_groups": [
+          [
+            "khấu trừ tiền cọc",
+            "trừ vào cọc",
+            "cấn trừ tiền cọc"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "trừ vào tiền cọc",
+            "khấu trừ vào tiền cọc",
+            "trừ vào khoản bảo đảm"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " phụ lục bán ghế gấp cho người thuê chốt giá riêng ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          },
+          {
+            "id": "C02",
+            "normalized": " bảng cọc tính tiền tháo rèm của căn thuê còn biên bản kiểm kê ghi rèm do người thuê tự mang đến ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          },
+          {
+            "passages": [
+              "C02"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "counterfactual_rankings": {
+        "unicode_nfd_same_clauses": [],
+        "same_clauses_without_codes": [],
+        "full_text_with_codes": [],
+        "e43_text_without_codes": [],
+        "related_clauses_only": [],
+        "merged_passage_scope_probe": []
+      },
+      "recovered_in": [],
+      "taxonomy_only_rank": 1,
+      "no_exclusions_admitted": false,
+      "candidate_human_status": "pending_human_review"
+    },
+    {
+      "case_id": "GV1-007",
+      "scenario_type": "cross_clause",
+      "expected_heuristic": "deposit_forfeiture",
+      "assumed_risk_codes": [
+        "B-DEP-03"
+      ],
+      "taxonomy_exact_matches": [
+        "B-DEP-03"
+      ],
+      "taxonomy_group_matches": [
+        "DEP"
+      ],
+      "root_cause": "no_positive_trigger_group",
+      "rejection_stage": "lexical_admission_before_candidate_rank",
+      "baseline": {
+        "trigger_groups": [
+          [
+            "mất cọc",
+            "tịch thu tiền cọc",
+            "không hoàn cọc"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "giữ toàn bộ tiền cọc",
+            "không trả lại tiền cọc",
+            "không trả cọc"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " điều 7 giữ toàn bộ khoản bảo đảm nếu nhà bị bỏ trống trước cuối kỳ ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          },
+          {
+            "id": "C02",
+            "normalized": " điều 14 phụ lục cho phép kết thúc không cần chờ cuối kỳ nếu chủ nhà không cung cấp chìa phụ cho lối thoát như đã cam kết ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          },
+          {
+            "passages": [
+              "C02"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "selective": {
+        "trigger_groups": [
+          [
+            "mất cọc",
+            "tịch thu tiền cọc",
+            "không hoàn cọc"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "giữ toàn bộ tiền cọc",
+            "không trả lại tiền cọc",
+            "không trả cọc"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " điều 7 giữ toàn bộ khoản bảo đảm nếu nhà bị bỏ trống trước cuối kỳ ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          },
+          {
+            "id": "C02",
+            "normalized": " điều 14 phụ lục cho phép kết thúc không cần chờ cuối kỳ nếu chủ nhà không cung cấp chìa phụ cho lối thoát như đã cam kết ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          },
+          {
+            "passages": [
+              "C02"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "counterfactual_rankings": {
+        "unicode_nfd_same_clauses": [],
+        "same_clauses_without_codes": [],
+        "full_text_with_codes": [],
+        "e43_text_without_codes": [],
+        "related_clauses_only": [],
+        "merged_passage_scope_probe": []
+      },
+      "recovered_in": [],
+      "taxonomy_only_rank": 1,
+      "no_exclusions_admitted": false,
+      "candidate_human_status": "pending_human_review"
+    },
+    {
+      "case_id": "GV1-011",
+      "scenario_type": "positive",
+      "expected_heuristic": "renewal_vs_exit",
+      "assumed_risk_codes": [
+        "A-TRM-03",
+        "B-TRM-04"
+      ],
+      "taxonomy_exact_matches": [
+        "A-TRM-03",
+        "B-TRM-04"
+      ],
+      "taxonomy_group_matches": [
+        "TRM"
+      ],
+      "root_cause": "no_positive_trigger_group",
+      "rejection_stage": "lexical_admission_before_candidate_rank",
+      "baseline": {
+        "trigger_groups": [
+          [
+            "gia hạn",
+            "tự động gia hạn"
+          ],
+          [
+            "hết hạn",
+            "báo trước",
+            "không gia hạn"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "nối tiếp kỳ thuê",
+            "kéo dài thời hạn thuê"
+          ],
+          [
+            "đáo hạn",
+            "kỳ hiện tại",
+            "không báo trước"
+          ]
+        ],
+        "required_groups": [
+          [
+            "hợp đồng",
+            "thuê",
+            "căn hộ",
+            "kỳ thuê",
+            "thời hạn thuê",
+            "tự động gia hạn"
+          ]
+        ],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " mỗi kỳ ghi 11 tháng ngày cuối kỳ nếu chưa thống nhất giá mới thì tổng thời hạn tiếp theo theo xác nhận của chủ nhà dòng dưới quy định chỉ giữ chỗ thêm một tháng ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              },
+              {
+                "group": 2,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [
+              []
+            ],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context"
+            ],
+            "matched_groups": [
+              [],
+              []
+            ],
+            "unmatched_groups": [
+              1,
+              2
+            ],
+            "rejected_at": "required_context"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "selective": {
+        "trigger_groups": [
+          [
+            "gia hạn",
+            "tự động gia hạn",
+            "tiếp tục kỳ thuê",
+            "tiếp tục thuê"
+          ],
+          [
+            "hết hạn",
+            "báo trước",
+            "không gia hạn",
+            "không phản hồi",
+            "không có ý kiến"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "nối tiếp kỳ thuê",
+            "kéo dài thời hạn thuê"
+          ],
+          [
+            "đáo hạn",
+            "kỳ hiện tại",
+            "không báo trước"
+          ]
+        ],
+        "required_groups": [
+          [
+            "hợp đồng",
+            "thuê",
+            "căn hộ",
+            "kỳ thuê",
+            "thời hạn thuê",
+            "tự động gia hạn"
+          ]
+        ],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " mỗi kỳ ghi 11 tháng ngày cuối kỳ nếu chưa thống nhất giá mới thì tổng thời hạn tiếp theo theo xác nhận của chủ nhà dòng dưới quy định chỉ giữ chỗ thêm một tháng ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              },
+              {
+                "group": 2,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [
+              []
+            ],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context"
+            ],
+            "matched_groups": [
+              [],
+              []
+            ],
+            "unmatched_groups": [
+              1,
+              2
+            ],
+            "rejected_at": "required_context"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "counterfactual_rankings": {
+        "unicode_nfd_same_clauses": [],
+        "same_clauses_without_codes": [],
+        "full_text_with_codes": [],
+        "e43_text_without_codes": [],
+        "related_clauses_only": [],
+        "merged_passage_scope_probe": []
+      },
+      "recovered_in": [],
+      "taxonomy_only_rank": 1,
+      "no_exclusions_admitted": false,
+      "candidate_human_status": "pending_human_review"
+    },
+    {
+      "case_id": "GV1-013",
+      "scenario_type": "cross_clause",
+      "expected_heuristic": "lessor_identity",
+      "assumed_risk_codes": [
+        "B-AUT-05",
+        "B-AUT-01"
+      ],
+      "taxonomy_exact_matches": [
+        "B-AUT-01",
+        "B-AUT-05"
+      ],
+      "taxonomy_group_matches": [
+        "AUT"
+      ],
+      "root_cause": "some_trigger_groups_missing_everywhere",
+      "rejection_stage": "lexical_admission_before_candidate_rank",
+      "baseline": {
+        "trigger_groups": [
+          [
+            "bên cho thuê",
+            "chủ nhà"
+          ],
+          [
+            "giấy chứng nhận",
+            "ủy quyền",
+            "uỷ quyền",
+            "đứng tên"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "người cho thuê"
+          ],
+          [
+            "sổ hồng",
+            "sổ đỏ",
+            "đại diện theo ủy quyền"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [
+          [
+            "giấy chứng nhận",
+            "sổ hồng",
+            "sổ đỏ",
+            "ủy quyền",
+            "uỷ quyền"
+          ]
+        ],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " điều 1 người ký thay bên cho thuê theo giấy đính kèm toàn bộ tiền thanh toán vào tài khoản người quản lý cụm nhà ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [
+                  "bên cho thuê"
+                ],
+                "alias_hits": [],
+                "positive_hits": [
+                  "bên cho thuê"
+                ],
+                "negated_hits": []
+              },
+              {
+                "group": 2,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [
+              []
+            ],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          },
+          {
+            "id": "C02",
+            "normalized": " phụ lục a giấy đính kèm chỉ cho người ký thay quyền giao chìa và kiểm tra nhà không nói việc ký hoặc thu ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              },
+              {
+                "group": 2,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [
+              []
+            ],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              [
+                "bên cho thuê"
+              ],
+              []
+            ],
+            "unmatched_groups": [
+              2
+            ],
+            "rejected_at": "trigger_conjunction"
+          },
+          {
+            "passages": [
+              "C02"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              [],
+              []
+            ],
+            "unmatched_groups": [
+              1,
+              2
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "selective": {
+        "trigger_groups": [
+          [
+            "bên cho thuê",
+            "chủ nhà"
+          ],
+          [
+            "giấy chứng nhận",
+            "ủy quyền",
+            "uỷ quyền",
+            "đứng tên"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "người cho thuê"
+          ],
+          [
+            "sổ hồng",
+            "sổ đỏ",
+            "đại diện theo ủy quyền"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [
+          [
+            "giấy chứng nhận",
+            "sổ hồng",
+            "sổ đỏ",
+            "ủy quyền",
+            "uỷ quyền"
+          ]
+        ],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " điều 1 người ký thay bên cho thuê theo giấy đính kèm toàn bộ tiền thanh toán vào tài khoản người quản lý cụm nhà ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [
+                  "bên cho thuê"
+                ],
+                "alias_hits": [],
+                "positive_hits": [
+                  "bên cho thuê"
+                ],
+                "negated_hits": []
+              },
+              {
+                "group": 2,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [
+              []
+            ],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          },
+          {
+            "id": "C02",
+            "normalized": " phụ lục a giấy đính kèm chỉ cho người ký thay quyền giao chìa và kiểm tra nhà không nói việc ký hoặc thu ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              },
+              {
+                "group": 2,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [
+              []
+            ],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              [
+                "bên cho thuê"
+              ],
+              []
+            ],
+            "unmatched_groups": [
+              2
+            ],
+            "rejected_at": "trigger_conjunction"
+          },
+          {
+            "passages": [
+              "C02"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              [],
+              []
+            ],
+            "unmatched_groups": [
+              1,
+              2
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "counterfactual_rankings": {
+        "unicode_nfd_same_clauses": [],
+        "same_clauses_without_codes": [],
+        "full_text_with_codes": [],
+        "e43_text_without_codes": [],
+        "related_clauses_only": [],
+        "merged_passage_scope_probe": []
+      },
+      "recovered_in": [],
+      "taxonomy_only_rank": 1,
+      "no_exclusions_admitted": false,
+      "candidate_human_status": "pending_human_review"
+    },
+    {
+      "case_id": "GV1-017",
+      "scenario_type": "cross_clause",
+      "expected_heuristic": "sublease_scope",
+      "assumed_risk_codes": [
+        "B-AUT-01"
+      ],
+      "taxonomy_exact_matches": [
+        "B-AUT-01"
+      ],
+      "taxonomy_group_matches": [
+        "AUT"
+      ],
+      "root_cause": "no_positive_trigger_group",
+      "rejection_stage": "lexical_admission_before_candidate_rank",
+      "baseline": {
+        "trigger_groups": [
+          [
+            "cho thuê lại",
+            "hợp đồng thuê gốc",
+            "thuê lại"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "hợp đồng thuê chính",
+            "cho người khác thuê",
+            "cho bên thứ ba thuê"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " điều 11 bên thuê được giao lại chỗ ở cho người nêu tại giấy đồng ý b trong đợt đi công tác ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          },
+          {
+            "id": "C02",
+            "normalized": " phụ lục b giấy đồng ý chỉ ghi một người trong sáu tuần còn tờ nhận phòng của người khác ghi đến hết năm ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          },
+          {
+            "passages": [
+              "C02"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "selective": {
+        "trigger_groups": [
+          [
+            "cho thuê lại",
+            "hợp đồng thuê gốc",
+            "thuê lại"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "hợp đồng thuê chính",
+            "cho người khác thuê",
+            "cho bên thứ ba thuê"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " điều 11 bên thuê được giao lại chỗ ở cho người nêu tại giấy đồng ý b trong đợt đi công tác ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          },
+          {
+            "id": "C02",
+            "normalized": " phụ lục b giấy đồng ý chỉ ghi một người trong sáu tuần còn tờ nhận phòng của người khác ghi đến hết năm ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          },
+          {
+            "passages": [
+              "C02"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "counterfactual_rankings": {
+        "unicode_nfd_same_clauses": [],
+        "same_clauses_without_codes": [],
+        "full_text_with_codes": [],
+        "e43_text_without_codes": [],
+        "related_clauses_only": [],
+        "merged_passage_scope_probe": []
+      },
+      "recovered_in": [],
+      "taxonomy_only_rank": 2,
+      "no_exclusions_admitted": false,
+      "candidate_human_status": "pending_human_review"
+    },
+    {
+      "case_id": "GV1-019",
+      "scenario_type": "cross_clause",
+      "expected_heuristic": "deposit_deductions",
+      "assumed_risk_codes": [
+        "B-TRM-05",
+        "B-DEP-02"
+      ],
+      "taxonomy_exact_matches": [
+        "B-DEP-02"
+      ],
+      "taxonomy_group_matches": [
+        "DEP"
+      ],
+      "root_cause": "no_positive_trigger_group",
+      "rejection_stage": "lexical_admission_before_candidate_rank",
+      "baseline": {
+        "trigger_groups": [
+          [
+            "khấu trừ tiền cọc",
+            "trừ vào cọc",
+            "cấn trừ tiền cọc"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "trừ vào tiền cọc",
+            "khấu trừ vào tiền cọc",
+            "trừ vào khoản bảo đảm"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " biên bản đầu kỳ khung cửa sổ phía bếp đã bị ố và ron có khe hở ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          },
+          {
+            "id": "C02",
+            "normalized": " quyết toán tính tiền thay toàn bộ cụm cửa sổ phía bếp từ khoản cọc vì ron và vết ố khi trả ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          },
+          {
+            "passages": [
+              "C02"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "selective": {
+        "trigger_groups": [
+          [
+            "khấu trừ tiền cọc",
+            "trừ vào cọc",
+            "cấn trừ tiền cọc"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "trừ vào tiền cọc",
+            "khấu trừ vào tiền cọc",
+            "trừ vào khoản bảo đảm"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " biên bản đầu kỳ khung cửa sổ phía bếp đã bị ố và ron có khe hở ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          },
+          {
+            "id": "C02",
+            "normalized": " quyết toán tính tiền thay toàn bộ cụm cửa sổ phía bếp từ khoản cọc vì ron và vết ố khi trả ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          },
+          {
+            "passages": [
+              "C02"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "counterfactual_rankings": {
+        "unicode_nfd_same_clauses": [],
+        "same_clauses_without_codes": [],
+        "full_text_with_codes": [],
+        "e43_text_without_codes": [],
+        "related_clauses_only": [],
+        "merged_passage_scope_probe": []
+      },
+      "recovered_in": [],
+      "taxonomy_only_rank": 1,
+      "no_exclusions_admitted": false,
+      "candidate_human_status": "pending_human_review"
+    },
+    {
+      "case_id": "GV1-019",
+      "scenario_type": "cross_clause",
+      "expected_heuristic": "wear_baseline",
+      "assumed_risk_codes": [
+        "B-TRM-05",
+        "B-DEP-02"
+      ],
+      "taxonomy_exact_matches": [
+        "B-TRM-05"
+      ],
+      "taxonomy_group_matches": [
+        "TRM"
+      ],
+      "root_cause": "no_positive_trigger_group",
+      "rejection_stage": "lexical_admission_before_candidate_rank",
+      "baseline": {
+        "trigger_groups": [
+          [
+            "hao mòn tự nhiên",
+            "hao mòn thông thường",
+            "xuống cấp",
+            "nguyên trạng"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "bạc màu",
+            "hao mòn do sử dụng",
+            "hư hỏng có sẵn"
+          ]
+        ],
+        "required_groups": [
+          [
+            "trả nhà",
+            "trả căn hộ",
+            "dọn ra",
+            "bàn giao lại",
+            "thu hồi nhà",
+            "hết hạn",
+            "chấm dứt",
+            "thanh lý",
+            "kết thúc kỳ thuê",
+            "lúc nhận",
+            "khi nhận",
+            "đầu kỳ",
+            "ban đầu",
+            "có sẵn",
+            "từ trước",
+            "trước khi thuê",
+            "vết",
+            "sơn",
+            "trầy",
+            "ố",
+            "bong",
+            "bạc màu",
+            "cũ",
+            "hư hỏng"
+          ]
+        ],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " biên bản đầu kỳ khung cửa sổ phía bếp đã bị ố và ron có khe hở ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [
+              [
+                "đầu kỳ",
+                "ố"
+              ]
+            ],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          },
+          {
+            "id": "C02",
+            "normalized": " quyết toán tính tiền thay toàn bộ cụm cửa sổ phía bếp từ khoản cọc vì ron và vết ố khi trả ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [
+              [
+                "vết",
+                "ố"
+              ]
+            ],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          },
+          {
+            "passages": [
+              "C02"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            209,
+            210,
+            211,
+            212,
+            213,
+            214,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "selective": {
+        "trigger_groups": [
+          [
+            "hao mòn tự nhiên",
+            "hao mòn thông thường",
+            "xuống cấp",
+            "nguyên trạng"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "bạc màu",
+            "hao mòn do sử dụng",
+            "hư hỏng có sẵn"
+          ]
+        ],
+        "required_groups": [
+          [
+            "trả nhà",
+            "trả căn hộ",
+            "dọn ra",
+            "bàn giao lại",
+            "thu hồi nhà",
+            "hết hạn",
+            "chấm dứt",
+            "thanh lý",
+            "kết thúc kỳ thuê",
+            "lúc nhận",
+            "khi nhận",
+            "đầu kỳ",
+            "ban đầu",
+            "có sẵn",
+            "từ trước",
+            "trước khi thuê",
+            "vết",
+            "sơn",
+            "trầy",
+            "ố",
+            "bong",
+            "bạc màu",
+            "cũ",
+            "hư hỏng"
+          ]
+        ],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " biên bản đầu kỳ khung cửa sổ phía bếp đã bị ố và ron có khe hở ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [
+              [
+                "đầu kỳ",
+                "ố"
+              ]
+            ],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          },
+          {
+            "id": "C02",
+            "normalized": " quyết toán tính tiền thay toàn bộ cụm cửa sổ phía bếp từ khoản cọc vì ron và vết ố khi trả ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [
+              [
+                "vết",
+                "ố"
+              ]
+            ],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          },
+          {
+            "passages": [
+              "C02"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            209,
+            210,
+            211,
+            212,
+            213,
+            214,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "counterfactual_rankings": {
+        "unicode_nfd_same_clauses": [],
+        "same_clauses_without_codes": [],
+        "full_text_with_codes": [],
+        "e43_text_without_codes": [],
+        "related_clauses_only": [],
+        "merged_passage_scope_probe": []
+      },
+      "recovered_in": [],
+      "taxonomy_only_rank": 2,
+      "no_exclusions_admitted": false,
+      "candidate_human_status": "pending_human_review"
+    },
+    {
+      "case_id": "GV1-021",
+      "scenario_type": "positive",
+      "expected_heuristic": "repair_reimbursement",
+      "assumed_risk_codes": [
+        "B-MNT-04"
+      ],
+      "taxonomy_exact_matches": [
+        "B-MNT-04"
+      ],
+      "taxonomy_group_matches": [
+        "MNT"
+      ],
+      "root_cause": "no_positive_trigger_group",
+      "rejection_stage": "lexical_admission_before_candidate_rank",
+      "baseline": {
+        "trigger_groups": [
+          [
+            "sửa chữa",
+            "bảo trì"
+          ],
+          [
+            "hoàn trả chi phí",
+            "chi phí hợp lý",
+            "khẩn cấp",
+            "thông báo"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "gọi thợ",
+            "thuê thợ",
+            "khắc phục sự cố"
+          ],
+          [
+            "thanh toán lại",
+            "hoàn lại chi phí",
+            "hoàn tiền sửa",
+            "ứng tiền",
+            "chi trước"
+          ]
+        ],
+        "required_groups": [
+          [
+            "hoàn trả chi phí",
+            "hoàn lại chi phí",
+            "chi phí hợp lý",
+            "khẩn cấp",
+            "thanh toán lại",
+            "hoàn tiền sửa",
+            "ứng tiền",
+            "chi trước"
+          ]
+        ],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " tiệm kỹ thuật thay ổ khóa hỏng khi người thuê không thể khóa cửa người thuê đã gửi báo giá trước và xin hoàn chi phí chủ nhà phản hồi chỉ thanh toán công thợ ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              },
+              {
+                "group": 2,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [
+              []
+            ],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context"
+            ],
+            "matched_groups": [
+              [],
+              []
+            ],
+            "unmatched_groups": [
+              1,
+              2
+            ],
+            "rejected_at": "required_context"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "selective": {
+        "trigger_groups": [
+          [
+            "sửa chữa",
+            "bảo trì"
+          ],
+          [
+            "hoàn trả chi phí",
+            "chi phí hợp lý",
+            "khẩn cấp",
+            "thông báo"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "gọi thợ",
+            "thuê thợ",
+            "khắc phục sự cố"
+          ],
+          [
+            "thanh toán lại",
+            "hoàn lại chi phí",
+            "hoàn tiền sửa",
+            "ứng tiền",
+            "chi trước"
+          ]
+        ],
+        "required_groups": [
+          [
+            "hoàn trả chi phí",
+            "hoàn lại chi phí",
+            "chi phí hợp lý",
+            "khẩn cấp",
+            "thanh toán lại",
+            "hoàn tiền sửa",
+            "ứng tiền",
+            "chi trước"
+          ]
+        ],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " tiệm kỹ thuật thay ổ khóa hỏng khi người thuê không thể khóa cửa người thuê đã gửi báo giá trước và xin hoàn chi phí chủ nhà phản hồi chỉ thanh toán công thợ ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              },
+              {
+                "group": 2,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [
+              []
+            ],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context"
+            ],
+            "matched_groups": [
+              [],
+              []
+            ],
+            "unmatched_groups": [
+              1,
+              2
+            ],
+            "rejected_at": "required_context"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "counterfactual_rankings": {
+        "unicode_nfd_same_clauses": [],
+        "same_clauses_without_codes": [],
+        "full_text_with_codes": [],
+        "e43_text_without_codes": [],
+        "related_clauses_only": [],
+        "merged_passage_scope_probe": []
+      },
+      "recovered_in": [],
+      "taxonomy_only_rank": 1,
+      "no_exclusions_admitted": false,
+      "candidate_human_status": "pending_human_review"
+    },
+    {
+      "case_id": "GV1-023",
+      "scenario_type": "cross_clause",
+      "expected_heuristic": "repair_disruption",
+      "assumed_risk_codes": [
+        "B-MNT-03",
+        "A-MNT-05"
+      ],
+      "taxonomy_exact_matches": [
+        "A-MNT-05",
+        "B-MNT-03"
+      ],
+      "taxonomy_group_matches": [
+        "MNT"
+      ],
+      "root_cause": "no_positive_trigger_group",
+      "rejection_stage": "lexical_admission_before_candidate_rank",
+      "baseline": {
+        "trigger_groups": [
+          [
+            "bảo trì",
+            "cải tạo"
+          ],
+          [
+            "gián đoạn",
+            "không sử dụng được",
+            "tạm ngừng sử dụng"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "sửa chữa",
+            "thi công"
+          ],
+          [
+            "không thể ở",
+            "không ở được",
+            "mất công năng"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " điều 5 khi thay cầu thang lối duy nhất lên căn gác được đóng trong sáu ngày ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              },
+              {
+                "group": 2,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          },
+          {
+            "id": "C02",
+            "normalized": " điều 13 tiền thuê giữ nguyên nếu chủ nhà bố trí được phòng tạm kế hoạch không chỉ định phòng nào cho sáu ngày đó ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              },
+              {
+                "group": 2,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              [],
+              []
+            ],
+            "unmatched_groups": [
+              1,
+              2
+            ],
+            "rejected_at": "trigger_conjunction"
+          },
+          {
+            "passages": [
+              "C02"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              [],
+              []
+            ],
+            "unmatched_groups": [
+              1,
+              2
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "selective": {
+        "trigger_groups": [
+          [
+            "bảo trì",
+            "cải tạo"
+          ],
+          [
+            "gián đoạn",
+            "không sử dụng được",
+            "tạm ngừng sử dụng"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "sửa chữa",
+            "thi công"
+          ],
+          [
+            "không thể ở",
+            "không ở được",
+            "mất công năng"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " điều 5 khi thay cầu thang lối duy nhất lên căn gác được đóng trong sáu ngày ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              },
+              {
+                "group": 2,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          },
+          {
+            "id": "C02",
+            "normalized": " điều 13 tiền thuê giữ nguyên nếu chủ nhà bố trí được phòng tạm kế hoạch không chỉ định phòng nào cho sáu ngày đó ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              },
+              {
+                "group": 2,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              [],
+              []
+            ],
+            "unmatched_groups": [
+              1,
+              2
+            ],
+            "rejected_at": "trigger_conjunction"
+          },
+          {
+            "passages": [
+              "C02"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              [],
+              []
+            ],
+            "unmatched_groups": [
+              1,
+              2
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "counterfactual_rankings": {
+        "unicode_nfd_same_clauses": [],
+        "same_clauses_without_codes": [],
+        "full_text_with_codes": [],
+        "e43_text_without_codes": [],
+        "related_clauses_only": [],
+        "merged_passage_scope_probe": []
+      },
+      "recovered_in": [],
+      "taxonomy_only_rank": 1,
+      "no_exclusions_admitted": false,
+      "candidate_human_status": "pending_human_review"
+    },
+    {
+      "case_id": "GV1-027",
+      "scenario_type": "paraphrase",
+      "expected_heuristic": "utility_service_fees",
+      "assumed_risk_codes": [
+        "B-DEP-07"
+      ],
+      "taxonomy_exact_matches": [
+        "B-DEP-07"
+      ],
+      "taxonomy_group_matches": [
+        "DEP"
+      ],
+      "root_cause": "no_positive_trigger_group",
+      "rejection_stage": "lexical_admission_before_candidate_rank",
+      "baseline": {
+        "trigger_groups": [
+          [
+            "phí quản lý",
+            "phí dịch vụ",
+            "tiền điện",
+            "tiền nước",
+            "phí gửi xe"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "phí vận hành",
+            "chi phí điện nước",
+            "tiền điện nước",
+            "phí trông xe"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " tiền thắp sáng sân và hành lang được san đều vào giấy thu của bốn phòng nhưng bảng giá phòng đã gộp dịch vụ chiếu sáng chung ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "selective": {
+        "trigger_groups": [
+          [
+            "phí quản lý",
+            "phí dịch vụ",
+            "tiền điện",
+            "tiền nước",
+            "phí gửi xe"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "phí vận hành",
+            "chi phí điện nước",
+            "tiền điện nước",
+            "phí trông xe"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " tiền thắp sáng sân và hành lang được san đều vào giấy thu của bốn phòng nhưng bảng giá phòng đã gộp dịch vụ chiếu sáng chung ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "counterfactual_rankings": {
+        "unicode_nfd_same_clauses": [],
+        "same_clauses_without_codes": [],
+        "full_text_with_codes": [],
+        "e43_text_without_codes": [],
+        "related_clauses_only": [],
+        "merged_passage_scope_probe": []
+      },
+      "recovered_in": [],
+      "taxonomy_only_rank": 1,
+      "no_exclusions_admitted": false,
+      "candidate_human_status": "pending_human_review"
+    },
+    {
+      "case_id": "GV1-033",
+      "scenario_type": "cross_clause",
+      "expected_heuristic": "return_milestones",
+      "assumed_risk_codes": [
+        "B-TRM-06",
+        "B-PEN-05"
+      ],
+      "taxonomy_exact_matches": [
+        "B-PEN-05",
+        "B-TRM-06"
+      ],
+      "taxonomy_group_matches": [
+        "PEN",
+        "TRM"
+      ],
+      "root_cause": "some_trigger_groups_missing_everywhere",
+      "rejection_stage": "lexical_admission_before_candidate_rank",
+      "baseline": {
+        "trigger_groups": [
+          [
+            "bàn giao",
+            "trả nhà"
+          ],
+          [
+            "chìa khóa",
+            "chìa khoá",
+            "công tơ",
+            "biên bản",
+            "chậm bàn giao"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "trả căn hộ",
+            "bàn giao lại",
+            "giao lại căn hộ"
+          ],
+          [
+            "thẻ ra vào",
+            "xác nhận bàn giao"
+          ]
+        ],
+        "required_groups": [
+          [
+            "trả nhà",
+            "trả căn hộ",
+            "dọn ra",
+            "bàn giao lại",
+            "thu hồi nhà",
+            "hết hạn",
+            "chấm dứt",
+            "thanh lý",
+            "kết thúc kỳ thuê",
+            "giao lại căn hộ"
+          ]
+        ],
+        "link_groups": [
+          [
+            "chìa khóa",
+            "chìa khoá",
+            "thẻ ra vào",
+            "công tơ",
+            "chậm bàn giao"
+          ]
+        ],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " điều 8 bên thuê để thẻ trong tủ bàn giao ngày 6 chủ nhà kiểm tra nhà và xác nhận nhận lại ngày 9 ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [
+                  "bàn giao"
+                ],
+                "alias_hits": [],
+                "positive_hits": [
+                  "bàn giao"
+                ],
+                "negated_hits": []
+              },
+              {
+                "group": 2,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [
+              []
+            ],
+            "link_hits": [
+              []
+            ],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          },
+          {
+            "id": "C02",
+            "normalized": " điều 12 tiền chậm trả bắt đầu tính khi chưa hoàn tất bước nhận tài sản không nói bước nào tại điều 8 ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              },
+              {
+                "group": 2,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [
+              []
+            ],
+            "link_hits": [
+              []
+            ],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context"
+            ],
+            "matched_groups": [
+              [
+                "bàn giao"
+              ],
+              []
+            ],
+            "unmatched_groups": [
+              2
+            ],
+            "rejected_at": "required_context"
+          },
+          {
+            "passages": [
+              "C02"
+            ],
+            "gates_reached": [
+              "required_context"
+            ],
+            "matched_groups": [
+              [],
+              []
+            ],
+            "unmatched_groups": [
+              1,
+              2
+            ],
+            "rejected_at": "required_context"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "selective": {
+        "trigger_groups": [
+          [
+            "bàn giao",
+            "trả nhà"
+          ],
+          [
+            "chìa khóa",
+            "chìa khoá",
+            "công tơ",
+            "biên bản",
+            "chậm bàn giao"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "trả căn hộ",
+            "bàn giao lại",
+            "giao lại căn hộ"
+          ],
+          [
+            "thẻ ra vào",
+            "xác nhận bàn giao"
+          ]
+        ],
+        "required_groups": [
+          [
+            "trả nhà",
+            "trả căn hộ",
+            "dọn ra",
+            "bàn giao lại",
+            "thu hồi nhà",
+            "hết hạn",
+            "chấm dứt",
+            "thanh lý",
+            "kết thúc kỳ thuê",
+            "giao lại căn hộ"
+          ]
+        ],
+        "link_groups": [
+          [
+            "chìa khóa",
+            "chìa khoá",
+            "thẻ ra vào",
+            "công tơ",
+            "chậm bàn giao"
+          ]
+        ],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " điều 8 bên thuê để thẻ trong tủ bàn giao ngày 6 chủ nhà kiểm tra nhà và xác nhận nhận lại ngày 9 ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [
+                  "bàn giao"
+                ],
+                "alias_hits": [],
+                "positive_hits": [
+                  "bàn giao"
+                ],
+                "negated_hits": []
+              },
+              {
+                "group": 2,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [
+              []
+            ],
+            "link_hits": [
+              []
+            ],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          },
+          {
+            "id": "C02",
+            "normalized": " điều 12 tiền chậm trả bắt đầu tính khi chưa hoàn tất bước nhận tài sản không nói bước nào tại điều 8 ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              },
+              {
+                "group": 2,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [
+              []
+            ],
+            "link_hits": [
+              []
+            ],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context"
+            ],
+            "matched_groups": [
+              [
+                "bàn giao"
+              ],
+              []
+            ],
+            "unmatched_groups": [
+              2
+            ],
+            "rejected_at": "required_context"
+          },
+          {
+            "passages": [
+              "C02"
+            ],
+            "gates_reached": [
+              "required_context"
+            ],
+            "matched_groups": [
+              [],
+              []
+            ],
+            "unmatched_groups": [
+              1,
+              2
+            ],
+            "rejected_at": "required_context"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "counterfactual_rankings": {
+        "unicode_nfd_same_clauses": [],
+        "same_clauses_without_codes": [],
+        "full_text_with_codes": [],
+        "e43_text_without_codes": [],
+        "related_clauses_only": [],
+        "merged_passage_scope_probe": []
+      },
+      "recovered_in": [],
+      "taxonomy_only_rank": 1,
+      "no_exclusions_admitted": false,
+      "candidate_human_status": "pending_human_review"
+    },
+    {
+      "case_id": "GV1-037",
+      "scenario_type": "paraphrase",
+      "expected_heuristic": "deposit_identity",
+      "assumed_risk_codes": [
+        "B-DEP-08"
+      ],
+      "taxonomy_exact_matches": [
+        "B-DEP-08"
+      ],
+      "taxonomy_group_matches": [
+        "DEP"
+      ],
+      "root_cause": "no_positive_trigger_group",
+      "rejection_stage": "lexical_admission_before_candidate_rank",
+      "baseline": {
+        "trigger_groups": [
+          [
+            "đặt cọc",
+            "tiền cọc",
+            "tiền giữ chỗ"
+          ],
+          [
+            "trả trước",
+            "ứng trước",
+            "cấn trừ"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "tiền giữ căn",
+            "tiền giữ phòng",
+            "khoản bảo đảm"
+          ],
+          [
+            "ứng tiền thuê",
+            "trừ vào tiền thuê"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [
+          [
+            "tiền giữ chỗ",
+            "tiền giữ căn",
+            "tiền giữ phòng"
+          ]
+        ],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " số tiền gửi làm tin đã nhận được ghi vào mục thanh toán ba tháng cuối phiếu thu do người giữ sổ lại ghi khoản phải trả sau khi dọn đi ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              },
+              {
+                "group": 2,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [
+              []
+            ],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              [],
+              []
+            ],
+            "unmatched_groups": [
+              1,
+              2
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "selective": {
+        "trigger_groups": [
+          [
+            "đặt cọc",
+            "tiền cọc",
+            "tiền giữ chỗ"
+          ],
+          [
+            "trả trước",
+            "ứng trước",
+            "cấn trừ"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "tiền giữ căn",
+            "tiền giữ phòng",
+            "khoản bảo đảm"
+          ],
+          [
+            "ứng tiền thuê",
+            "trừ vào tiền thuê"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [
+          [
+            "tiền giữ chỗ",
+            "tiền giữ căn",
+            "tiền giữ phòng"
+          ]
+        ],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " số tiền gửi làm tin đã nhận được ghi vào mục thanh toán ba tháng cuối phiếu thu do người giữ sổ lại ghi khoản phải trả sau khi dọn đi ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              },
+              {
+                "group": 2,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [
+              []
+            ],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              [],
+              []
+            ],
+            "unmatched_groups": [
+              1,
+              2
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "counterfactual_rankings": {
+        "unicode_nfd_same_clauses": [],
+        "same_clauses_without_codes": [],
+        "full_text_with_codes": [],
+        "e43_text_without_codes": [],
+        "related_clauses_only": [],
+        "merged_passage_scope_probe": []
+      },
+      "recovered_in": [],
+      "taxonomy_only_rank": 2,
+      "no_exclusions_admitted": false,
+      "candidate_human_status": "pending_human_review"
+    },
+    {
+      "case_id": "GV1-040",
+      "scenario_type": "paraphrase",
+      "expected_heuristic": "deposit_forfeiture",
+      "assumed_risk_codes": [
+        "A-DEP-03"
+      ],
+      "taxonomy_exact_matches": [
+        "A-DEP-03"
+      ],
+      "taxonomy_group_matches": [
+        "DEP"
+      ],
+      "root_cause": "no_positive_trigger_group",
+      "rejection_stage": "lexical_admission_before_candidate_rank",
+      "baseline": {
+        "trigger_groups": [
+          [
+            "mất cọc",
+            "tịch thu tiền cọc",
+            "không hoàn cọc"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "giữ toàn bộ tiền cọc",
+            "không trả lại tiền cọc",
+            "không trả cọc"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " khi người thuê tự ý giao căn cho người khác để rời trước kỳ số gửi làm tin chuyển hẳn về bên cho thuê phụ lục chấp thuận đổi người ở đang được để trống ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "selective": {
+        "trigger_groups": [
+          [
+            "mất cọc",
+            "tịch thu tiền cọc",
+            "không hoàn cọc"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "giữ toàn bộ tiền cọc",
+            "không trả lại tiền cọc",
+            "không trả cọc"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " khi người thuê tự ý giao căn cho người khác để rời trước kỳ số gửi làm tin chuyển hẳn về bên cho thuê phụ lục chấp thuận đổi người ở đang được để trống ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "counterfactual_rankings": {
+        "unicode_nfd_same_clauses": [],
+        "same_clauses_without_codes": [],
+        "full_text_with_codes": [],
+        "e43_text_without_codes": [],
+        "related_clauses_only": [],
+        "merged_passage_scope_probe": []
+      },
+      "recovered_in": [],
+      "taxonomy_only_rank": 1,
+      "no_exclusions_admitted": false,
+      "candidate_human_status": "pending_human_review"
+    },
+    {
+      "case_id": "GV1-043",
+      "scenario_type": "paraphrase",
+      "expected_heuristic": "lessor_identity",
+      "assumed_risk_codes": [
+        "B-AUT-05"
+      ],
+      "taxonomy_exact_matches": [
+        "B-AUT-05"
+      ],
+      "taxonomy_group_matches": [
+        "AUT"
+      ],
+      "root_cause": "some_trigger_groups_missing_everywhere",
+      "rejection_stage": "lexical_admission_before_candidate_rank",
+      "baseline": {
+        "trigger_groups": [
+          [
+            "bên cho thuê",
+            "chủ nhà"
+          ],
+          [
+            "giấy chứng nhận",
+            "ủy quyền",
+            "uỷ quyền",
+            "đứng tên"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "người cho thuê"
+          ],
+          [
+            "sổ hồng",
+            "sổ đỏ",
+            "đại diện theo ủy quyền"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [
+          [
+            "giấy chứng nhận",
+            "sổ hồng",
+            "sổ đỏ",
+            "ủy quyền",
+            "uỷ quyền"
+          ]
+        ],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " người trông coi căn hộ đứng ra chốt giấy thuê yêu cầu chuyển tiền vào ví của mình chủ nhà chỉ gửi tin giao nhiệm vụ giữ chìa trong tuần ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [
+                  "chủ nhà"
+                ],
+                "alias_hits": [],
+                "positive_hits": [
+                  "chủ nhà"
+                ],
+                "negated_hits": []
+              },
+              {
+                "group": 2,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [
+              []
+            ],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              [
+                "chủ nhà"
+              ],
+              []
+            ],
+            "unmatched_groups": [
+              2
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "selective": {
+        "trigger_groups": [
+          [
+            "bên cho thuê",
+            "chủ nhà"
+          ],
+          [
+            "giấy chứng nhận",
+            "ủy quyền",
+            "uỷ quyền",
+            "đứng tên"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "người cho thuê"
+          ],
+          [
+            "sổ hồng",
+            "sổ đỏ",
+            "đại diện theo ủy quyền"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [
+          [
+            "giấy chứng nhận",
+            "sổ hồng",
+            "sổ đỏ",
+            "ủy quyền",
+            "uỷ quyền"
+          ]
+        ],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " người trông coi căn hộ đứng ra chốt giấy thuê yêu cầu chuyển tiền vào ví của mình chủ nhà chỉ gửi tin giao nhiệm vụ giữ chìa trong tuần ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [
+                  "chủ nhà"
+                ],
+                "alias_hits": [],
+                "positive_hits": [
+                  "chủ nhà"
+                ],
+                "negated_hits": []
+              },
+              {
+                "group": 2,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [
+              []
+            ],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              [
+                "chủ nhà"
+              ],
+              []
+            ],
+            "unmatched_groups": [
+              2
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "counterfactual_rankings": {
+        "unicode_nfd_same_clauses": [],
+        "same_clauses_without_codes": [],
+        "full_text_with_codes": [],
+        "e43_text_without_codes": [],
+        "related_clauses_only": [],
+        "merged_passage_scope_probe": []
+      },
+      "recovered_in": [],
+      "taxonomy_only_rank": 1,
+      "no_exclusions_admitted": false,
+      "candidate_human_status": "pending_human_review"
+    },
+    {
+      "case_id": "GV1-045",
+      "scenario_type": "paraphrase",
+      "expected_heuristic": "sublease_scope",
+      "assumed_risk_codes": [
+        "A-AUT-01"
+      ],
+      "taxonomy_exact_matches": [
+        "A-AUT-01"
+      ],
+      "taxonomy_group_matches": [
+        "AUT"
+      ],
+      "root_cause": "no_positive_trigger_group",
+      "rejection_stage": "lexical_admission_before_candidate_rank",
+      "baseline": {
+        "trigger_groups": [
+          [
+            "cho thuê lại",
+            "hợp đồng thuê gốc",
+            "thuê lại"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "hợp đồng thuê chính",
+            "cho người khác thuê",
+            "cho bên thứ ba thuê"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " người thuê giao phần đang sử dụng cho hộ khác có trả tiền đều mỗi tuần chủ nhà chỉ chấp thuận cho dùng buồng dưới thỏa thuận mới gồm cả phòng chứa đồ ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "selective": {
+        "trigger_groups": [
+          [
+            "cho thuê lại",
+            "hợp đồng thuê gốc",
+            "thuê lại"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "hợp đồng thuê chính",
+            "cho người khác thuê",
+            "cho bên thứ ba thuê"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " người thuê giao phần đang sử dụng cho hộ khác có trả tiền đều mỗi tuần chủ nhà chỉ chấp thuận cho dùng buồng dưới thỏa thuận mới gồm cả phòng chứa đồ ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "counterfactual_rankings": {
+        "unicode_nfd_same_clauses": [],
+        "same_clauses_without_codes": [],
+        "full_text_with_codes": [],
+        "e43_text_without_codes": [],
+        "related_clauses_only": [],
+        "merged_passage_scope_probe": []
+      },
+      "recovered_in": [],
+      "taxonomy_only_rank": 2,
+      "no_exclusions_admitted": false,
+      "candidate_human_status": "pending_human_review"
+    },
+    {
+      "case_id": "GV1-048",
+      "scenario_type": "paraphrase",
+      "expected_heuristic": "repair_disruption",
+      "assumed_risk_codes": [
+        "B-MNT-03"
+      ],
+      "taxonomy_exact_matches": [
+        "B-MNT-03"
+      ],
+      "taxonomy_group_matches": [
+        "MNT"
+      ],
+      "root_cause": "no_positive_trigger_group",
+      "rejection_stage": "lexical_admission_before_candidate_rank",
+      "baseline": {
+        "trigger_groups": [
+          [
+            "bảo trì",
+            "cải tạo"
+          ],
+          [
+            "gián đoạn",
+            "không sử dụng được",
+            "tạm ngừng sử dụng"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "sửa chữa",
+            "thi công"
+          ],
+          [
+            "không thể ở",
+            "không ở được",
+            "mất công năng"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " trong đợt chống thấm sàn căn buộc đóng cửa và người thuê ở nhờ chỗ khác phiếu thu vẫn tính tiền cho những ngày chủ nhà dặn không vào ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              },
+              {
+                "group": 2,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              [],
+              []
+            ],
+            "unmatched_groups": [
+              1,
+              2
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "selective": {
+        "trigger_groups": [
+          [
+            "bảo trì",
+            "cải tạo"
+          ],
+          [
+            "gián đoạn",
+            "không sử dụng được",
+            "tạm ngừng sử dụng"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "sửa chữa",
+            "thi công"
+          ],
+          [
+            "không thể ở",
+            "không ở được",
+            "mất công năng"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " trong đợt chống thấm sàn căn buộc đóng cửa và người thuê ở nhờ chỗ khác phiếu thu vẫn tính tiền cho những ngày chủ nhà dặn không vào ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              },
+              {
+                "group": 2,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              [],
+              []
+            ],
+            "unmatched_groups": [
+              1,
+              2
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "counterfactual_rankings": {
+        "unicode_nfd_same_clauses": [],
+        "same_clauses_without_codes": [],
+        "full_text_with_codes": [],
+        "e43_text_without_codes": [],
+        "related_clauses_only": [],
+        "merged_passage_scope_probe": []
+      },
+      "recovered_in": [],
+      "taxonomy_only_rank": 1,
+      "no_exclusions_admitted": false,
+      "candidate_human_status": "pending_human_review"
+    },
+    {
+      "case_id": "GV1-050",
+      "scenario_type": "positive",
+      "expected_heuristic": "return_milestones",
+      "assumed_risk_codes": [
+        "A-TRM-05"
+      ],
+      "taxonomy_exact_matches": [
+        "A-TRM-05"
+      ],
+      "taxonomy_group_matches": [
+        "TRM"
+      ],
+      "root_cause": "some_trigger_groups_missing_everywhere",
+      "rejection_stage": "lexical_admission_before_candidate_rank",
+      "baseline": {
+        "trigger_groups": [
+          [
+            "bàn giao",
+            "trả nhà"
+          ],
+          [
+            "chìa khóa",
+            "chìa khoá",
+            "công tơ",
+            "biên bản",
+            "chậm bàn giao"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "trả căn hộ",
+            "bàn giao lại",
+            "giao lại căn hộ"
+          ],
+          [
+            "thẻ ra vào",
+            "xác nhận bàn giao"
+          ]
+        ],
+        "required_groups": [
+          [
+            "trả nhà",
+            "trả căn hộ",
+            "dọn ra",
+            "bàn giao lại",
+            "thu hồi nhà",
+            "hết hạn",
+            "chấm dứt",
+            "thanh lý",
+            "kết thúc kỳ thuê",
+            "giao lại căn hộ"
+          ]
+        ],
+        "link_groups": [
+          [
+            "chìa khóa",
+            "chìa khoá",
+            "thẻ ra vào",
+            "công tơ",
+            "chậm bàn giao"
+          ]
+        ],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " bên thuê cất chìa vào hộp niêm phong và báo thời điểm gửi điều bàn giao ghi quản lý mở hộp sau cuối tuần nhưng không xác định bên nào ký hoặc ngày hoàn tất ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [
+                  "bàn giao"
+                ],
+                "alias_hits": [],
+                "positive_hits": [
+                  "bàn giao"
+                ],
+                "negated_hits": []
+              },
+              {
+                "group": 2,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [
+              []
+            ],
+            "link_hits": [
+              []
+            ],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context"
+            ],
+            "matched_groups": [
+              [
+                "bàn giao"
+              ],
+              []
+            ],
+            "unmatched_groups": [
+              2
+            ],
+            "rejected_at": "required_context"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "selective": {
+        "trigger_groups": [
+          [
+            "bàn giao",
+            "trả nhà"
+          ],
+          [
+            "chìa khóa",
+            "chìa khoá",
+            "công tơ",
+            "biên bản",
+            "chậm bàn giao"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "trả căn hộ",
+            "bàn giao lại",
+            "giao lại căn hộ"
+          ],
+          [
+            "thẻ ra vào",
+            "xác nhận bàn giao"
+          ]
+        ],
+        "required_groups": [
+          [
+            "trả nhà",
+            "trả căn hộ",
+            "dọn ra",
+            "bàn giao lại",
+            "thu hồi nhà",
+            "hết hạn",
+            "chấm dứt",
+            "thanh lý",
+            "kết thúc kỳ thuê",
+            "giao lại căn hộ"
+          ]
+        ],
+        "link_groups": [
+          [
+            "chìa khóa",
+            "chìa khoá",
+            "thẻ ra vào",
+            "công tơ",
+            "chậm bàn giao"
+          ]
+        ],
+        "passages": [
+          {
+            "id": "C01",
+            "normalized": " bên thuê cất chìa vào hộp niêm phong và báo thời điểm gửi điều bàn giao ghi quản lý mở hộp sau cuối tuần nhưng không xác định bên nào ký hoặc ngày hoàn tất ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [
+                  "bàn giao"
+                ],
+                "alias_hits": [],
+                "positive_hits": [
+                  "bàn giao"
+                ],
+                "negated_hits": []
+              },
+              {
+                "group": 2,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [
+              []
+            ],
+            "link_hits": [
+              []
+            ],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "C01"
+            ],
+            "gates_reached": [
+              "required_context"
+            ],
+            "matched_groups": [
+              [
+                "bàn giao"
+              ],
+              []
+            ],
+            "unmatched_groups": [
+              2
+            ],
+            "rejected_at": "required_context"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "counterfactual_rankings": {
+        "unicode_nfd_same_clauses": [],
+        "same_clauses_without_codes": [],
+        "full_text_with_codes": [],
+        "e43_text_without_codes": [],
+        "related_clauses_only": [],
+        "merged_passage_scope_probe": []
+      },
+      "recovered_in": [],
+      "taxonomy_only_rank": 1,
+      "no_exclusions_admitted": false,
+      "candidate_human_status": "pending_human_review"
+    }
+  ],
+  "development_controls": [
+    {
+      "case_id": "E42-013",
+      "mode": "text",
+      "expected_heuristic": "deposit_refund_clock",
+      "baseline": {
+        "trigger_groups": [
+          [
+            "hoàn cọc",
+            "hoàn trả tiền cọc",
+            "trả lại tiền cọc"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "trả cọc",
+            "hoàn lại tiền cọc",
+            "hoàn lại khoản bảo đảm"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "text-1",
+            "normalized": " chủ căn hộ gửi lại khoản bảo chứng trong bốn ngày từ lúc nhận căn ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          },
+          {
+            "id": "text-2",
+            "normalized": "  ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "text-1"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          },
+          {
+            "passages": [
+              "text-2"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            204,
+            205,
+            206,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "selective": {
+        "trigger_groups": [
+          [
+            "hoàn cọc",
+            "hoàn trả tiền cọc",
+            "trả lại tiền cọc",
+            "trả lại khoản bảo chứng",
+            "gửi lại khoản bảo chứng"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "trả cọc",
+            "hoàn lại tiền cọc",
+            "hoàn lại khoản bảo đảm"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "text-1",
+            "normalized": " chủ căn hộ gửi lại khoản bảo chứng trong bốn ngày từ lúc nhận căn ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [
+                  "gửi lại khoản bảo chứng"
+                ],
+                "alias_hits": [],
+                "positive_hits": [
+                  "gửi lại khoản bảo chứng"
+                ],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          },
+          {
+            "id": "text-2",
+            "normalized": "  ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "text-1"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction",
+              "admitted"
+            ],
+            "matched_groups": [
+              [
+                "gửi lại khoản bảo chứng"
+              ]
+            ],
+            "unmatched_groups": [],
+            "rejected_at": null
+          },
+          {
+            "passages": [
+              "text-2"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": false,
+          "matched": false,
+          "executed_lines": []
+        },
+        "admitted": true,
+        "final_rank": {
+          "id": "deposit_refund_clock",
+          "rank": 1,
+          "score": {
+            "code_hits": 0,
+            "category_hits": 0,
+            "vocabulary_hits": 0,
+            "tie_break_id": "deposit_refund_clock"
+          },
+          "support": [
+            "text-1"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E42-013",
+      "mode": "clauses",
+      "expected_heuristic": "deposit_refund_clock",
+      "baseline": {
+        "trigger_groups": [
+          [
+            "hoàn cọc",
+            "hoàn trả tiền cọc",
+            "trả lại tiền cọc"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "trả cọc",
+            "hoàn lại tiền cọc",
+            "hoàn lại khoản bảo đảm"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "part-1",
+            "normalized": " chủ căn hộ gửi lại khoản bảo chứng trong bốn ngày từ lúc nhận căn ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "part-1"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              []
+            ],
+            "unmatched_groups": [
+              1
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            204,
+            205,
+            206,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "selective": {
+        "trigger_groups": [
+          [
+            "hoàn cọc",
+            "hoàn trả tiền cọc",
+            "trả lại tiền cọc",
+            "trả lại khoản bảo chứng",
+            "gửi lại khoản bảo chứng"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "trả cọc",
+            "hoàn lại tiền cọc",
+            "hoàn lại khoản bảo đảm"
+          ]
+        ],
+        "required_groups": [],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "part-1",
+            "normalized": " chủ căn hộ gửi lại khoản bảo chứng trong bốn ngày từ lúc nhận căn ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [
+                  "gửi lại khoản bảo chứng"
+                ],
+                "alias_hits": [],
+                "positive_hits": [
+                  "gửi lại khoản bảo chứng"
+                ],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "part-1"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction",
+              "admitted"
+            ],
+            "matched_groups": [
+              [
+                "gửi lại khoản bảo chứng"
+              ]
+            ],
+            "unmatched_groups": [],
+            "rejected_at": null
+          }
+        ],
+        "structural": {
+          "attempted": false,
+          "matched": false,
+          "executed_lines": []
+        },
+        "admitted": true,
+        "final_rank": {
+          "id": "deposit_refund_clock",
+          "rank": 1,
+          "score": {
+            "code_hits": 0,
+            "category_hits": 0,
+            "vocabulary_hits": 0,
+            "tie_break_id": "deposit_refund_clock"
+          },
+          "support": [
+            "part-1"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E42-041",
+      "mode": "text",
+      "expected_heuristic": "renewal_vs_exit",
+      "baseline": {
+        "trigger_groups": [
+          [
+            "gia hạn",
+            "tự động gia hạn"
+          ],
+          [
+            "hết hạn",
+            "báo trước",
+            "không gia hạn"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "nối tiếp kỳ thuê",
+            "kéo dài thời hạn thuê"
+          ],
+          [
+            "đáo hạn",
+            "kỳ hiện tại",
+            "không báo trước"
+          ]
+        ],
+        "required_groups": [
+          [
+            "hợp đồng",
+            "thuê",
+            "căn hộ",
+            "kỳ thuê",
+            "thời hạn thuê",
+            "tự động gia hạn"
+          ]
+        ],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "text-1",
+            "normalized": " sau ngày chót các bên tiếp tục thuê theo kỳ mới nếu không phản hồi ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              },
+              {
+                "group": 2,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [
+              [
+                "thuê"
+              ]
+            ],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          },
+          {
+            "id": "text-2",
+            "normalized": "  ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              },
+              {
+                "group": 2,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [
+              []
+            ],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "text-1"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              [],
+              []
+            ],
+            "unmatched_groups": [
+              1,
+              2
+            ],
+            "rejected_at": "trigger_conjunction"
+          },
+          {
+            "passages": [
+              "text-2"
+            ],
+            "gates_reached": [
+              "required_context"
+            ],
+            "matched_groups": [
+              [],
+              []
+            ],
+            "unmatched_groups": [
+              1,
+              2
+            ],
+            "rejected_at": "required_context"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "selective": {
+        "trigger_groups": [
+          [
+            "gia hạn",
+            "tự động gia hạn",
+            "tiếp tục kỳ thuê",
+            "tiếp tục thuê"
+          ],
+          [
+            "hết hạn",
+            "báo trước",
+            "không gia hạn",
+            "không phản hồi",
+            "không có ý kiến"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "nối tiếp kỳ thuê",
+            "kéo dài thời hạn thuê"
+          ],
+          [
+            "đáo hạn",
+            "kỳ hiện tại",
+            "không báo trước"
+          ]
+        ],
+        "required_groups": [
+          [
+            "hợp đồng",
+            "thuê",
+            "căn hộ",
+            "kỳ thuê",
+            "thời hạn thuê",
+            "tự động gia hạn"
+          ]
+        ],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "text-1",
+            "normalized": " sau ngày chót các bên tiếp tục thuê theo kỳ mới nếu không phản hồi ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [
+                  "tiếp tục thuê"
+                ],
+                "alias_hits": [],
+                "positive_hits": [
+                  "tiếp tục thuê"
+                ],
+                "negated_hits": []
+              },
+              {
+                "group": 2,
+                "literal_hits": [
+                  "không phản hồi"
+                ],
+                "alias_hits": [],
+                "positive_hits": [
+                  "không phản hồi"
+                ],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [
+              [
+                "thuê"
+              ]
+            ],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          },
+          {
+            "id": "text-2",
+            "normalized": "  ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              },
+              {
+                "group": 2,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [
+              []
+            ],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "text-1"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction",
+              "admitted"
+            ],
+            "matched_groups": [
+              [
+                "tiếp tục thuê"
+              ],
+              [
+                "không phản hồi"
+              ]
+            ],
+            "unmatched_groups": [],
+            "rejected_at": null
+          },
+          {
+            "passages": [
+              "text-2"
+            ],
+            "gates_reached": [
+              "required_context"
+            ],
+            "matched_groups": [
+              [],
+              []
+            ],
+            "unmatched_groups": [
+              1,
+              2
+            ],
+            "rejected_at": "required_context"
+          }
+        ],
+        "structural": {
+          "attempted": false,
+          "matched": false,
+          "executed_lines": []
+        },
+        "admitted": true,
+        "final_rank": {
+          "id": "renewal_vs_exit",
+          "rank": 1,
+          "score": {
+            "code_hits": 0,
+            "category_hits": 0,
+            "vocabulary_hits": 0,
+            "tie_break_id": "renewal_vs_exit"
+          },
+          "support": [
+            "text-1"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E42-041",
+      "mode": "clauses",
+      "expected_heuristic": "renewal_vs_exit",
+      "baseline": {
+        "trigger_groups": [
+          [
+            "gia hạn",
+            "tự động gia hạn"
+          ],
+          [
+            "hết hạn",
+            "báo trước",
+            "không gia hạn"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "nối tiếp kỳ thuê",
+            "kéo dài thời hạn thuê"
+          ],
+          [
+            "đáo hạn",
+            "kỳ hiện tại",
+            "không báo trước"
+          ]
+        ],
+        "required_groups": [
+          [
+            "hợp đồng",
+            "thuê",
+            "căn hộ",
+            "kỳ thuê",
+            "thời hạn thuê",
+            "tự động gia hạn"
+          ]
+        ],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "part-1",
+            "normalized": " sau ngày chót các bên tiếp tục thuê theo kỳ mới nếu không phản hồi ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              },
+              {
+                "group": 2,
+                "literal_hits": [],
+                "alias_hits": [],
+                "positive_hits": [],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [
+              [
+                "thuê"
+              ]
+            ],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "part-1"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction"
+            ],
+            "matched_groups": [
+              [],
+              []
+            ],
+            "unmatched_groups": [
+              1,
+              2
+            ],
+            "rejected_at": "trigger_conjunction"
+          }
+        ],
+        "structural": {
+          "attempted": true,
+          "matched": false,
+          "executed_lines": [
+            202,
+            203,
+            208,
+            216,
+            224,
+            238
+          ]
+        },
+        "admitted": false,
+        "final_rank": null
+      },
+      "selective": {
+        "trigger_groups": [
+          [
+            "gia hạn",
+            "tự động gia hạn",
+            "tiếp tục kỳ thuê",
+            "tiếp tục thuê"
+          ],
+          [
+            "hết hạn",
+            "báo trước",
+            "không gia hạn",
+            "không phản hồi",
+            "không có ý kiến"
+          ]
+        ],
+        "alias_groups": [
+          [
+            "nối tiếp kỳ thuê",
+            "kéo dài thời hạn thuê"
+          ],
+          [
+            "đáo hạn",
+            "kỳ hiện tại",
+            "không báo trước"
+          ]
+        ],
+        "required_groups": [
+          [
+            "hợp đồng",
+            "thuê",
+            "căn hộ",
+            "kỳ thuê",
+            "thời hạn thuê",
+            "tự động gia hạn"
+          ]
+        ],
+        "link_groups": [],
+        "passages": [
+          {
+            "id": "part-1",
+            "normalized": " sau ngày chót các bên tiếp tục thuê theo kỳ mới nếu không phản hồi ",
+            "groups": [
+              {
+                "group": 1,
+                "literal_hits": [
+                  "tiếp tục thuê"
+                ],
+                "alias_hits": [],
+                "positive_hits": [
+                  "tiếp tục thuê"
+                ],
+                "negated_hits": []
+              },
+              {
+                "group": 2,
+                "literal_hits": [
+                  "không phản hồi"
+                ],
+                "alias_hits": [],
+                "positive_hits": [
+                  "không phản hồi"
+                ],
+                "negated_hits": []
+              }
+            ],
+            "required_hits": [
+              [
+                "thuê"
+              ]
+            ],
+            "link_hits": [],
+            "kb_exclusions": [],
+            "rule_distractors": []
+          }
+        ],
+        "windows": [
+          {
+            "passages": [
+              "part-1"
+            ],
+            "gates_reached": [
+              "required_context",
+              "semantic_context",
+              "trigger_conjunction",
+              "admitted"
+            ],
+            "matched_groups": [
+              [
+                "tiếp tục thuê"
+              ],
+              [
+                "không phản hồi"
+              ]
+            ],
+            "unmatched_groups": [],
+            "rejected_at": null
+          }
+        ],
+        "structural": {
+          "attempted": false,
+          "matched": false,
+          "executed_lines": []
+        },
+        "admitted": true,
+        "final_rank": {
+          "id": "renewal_vs_exit",
+          "rank": 1,
+          "score": {
+            "code_hits": 0,
+            "category_hits": 0,
+            "vocabulary_hits": 0,
+            "tie_break_id": "renewal_vs_exit"
+          },
+          "support": [
+            "part-1"
+          ]
+        }
+      }
+    }
+  ],
+  "metric_audit": {
+    "A": {
+      "e6": {
+        "cases": 38,
+        "positive_cases": 19,
+        "empty_cases": 19,
+        "correct_empty": 19,
+        "retrieved": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 19,
+        "precision_at_3": 0.008771929824561403,
+        "recall_at_3": 0.05263157894736842,
+        "returned_precision": 1.0,
+        "micro_recall": 0.05
+      },
+      "e43_formula_on_e6_rankings": {
+        "scenarios": 38,
+        "expected_empty": 19,
+        "correct_empty": 19,
+        "false_positives": 0,
+        "false_negatives": 19,
+        "precision": 0.5263157894736842,
+        "recall": 0.5263157894736842,
+        "hit": 0.5263157894736842
+      }
+    },
+    "C": {
+      "e6": {
+        "cases": 38,
+        "positive_cases": 19,
+        "empty_cases": 19,
+        "correct_empty": 0,
+        "retrieved": 50,
+        "tp": 20,
+        "fp": 30,
+        "fn": 0,
+        "precision_at_3": 0.17543859649122806,
+        "recall_at_3": 1.0,
+        "returned_precision": 0.4,
+        "micro_recall": 1.0
+      },
+      "e43_formula_on_e6_rankings": {
+        "scenarios": 38,
+        "expected_empty": 19,
+        "correct_empty": 0,
+        "false_positives": 30,
+        "false_negatives": 0,
+        "precision": 0.3991228070175439,
+        "recall": 0.5,
+        "hit": 0.5
+      }
+    }
+  }
+}

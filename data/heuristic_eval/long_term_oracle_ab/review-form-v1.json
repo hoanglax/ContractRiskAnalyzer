@@ -1,0 +1,2499 @@
+{
+  "cases": [
+    {
+      "case_id": "OAB-DEV-01",
+      "checks": [
+        "Trace the same numbered receipt and distinguish security from first-rent credit."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-49",
+            "end": 49,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Phiếu số 17 ghi khoản ba triệu để bảo đảm căn hộ."
+          },
+          {
+            "clause_id": "clause-50-136",
+            "end": 136,
+            "label": "Điều 2",
+            "provenance": "clause_map",
+            "relation": "reference",
+            "start": 50,
+            "text": "Bảng thu kỳ đầu lại cấn đúng khoản phiếu 17 vào tiền nhà; mục bảo đảm vẫn ghi đã nhận."
+          }
+        ],
+        "document_sha256": "0031676890e48502b859ef2910845333330252a2d46530f674b57d9d76cc48f9",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-DEP-08",
+            "evidence_id": "clause-0-49",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-01",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-DEV-02",
+      "checks": [
+        "Identify the stated interval and the confirmation that starts the clock."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-56",
+            "end": 56,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Phần tiền bảo chứng còn lại được gửi lại trong năm ngày."
+          },
+          {
+            "clause_id": "clause-57-124",
+            "end": 124,
+            "label": "Điều 2",
+            "provenance": "clause_map",
+            "relation": "reference",
+            "start": 57,
+            "text": "Năm ngày chỉ tính sau lúc người quản lý xác nhận sổ điện của căn B."
+          }
+        ],
+        "document_sha256": "257354a20a5bff77bb7dc439d0ace6ab3e4ac71c748c638fcacf6eb3806554af",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-DEP-04",
+            "evidence_id": "clause-0-56",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-02",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-DEV-03",
+      "checks": [
+        "Compare the two recorded cleaning charges with the single receipt."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-74",
+            "end": 74,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Sổ trả nhà ghi còn sáu triệu tiền bảo đảm và giữ lại hai lượt vệ sinh rèm."
+          },
+          {
+            "clause_id": "clause-75-140",
+            "end": 140,
+            "label": "Điều 2",
+            "provenance": "clause_map",
+            "relation": "reference",
+            "start": 75,
+            "text": "Biên nhận của chính lần trả nhà này chỉ ghi một lượt vệ sinh rèm."
+          }
+        ],
+        "document_sha256": "68ed16b32e331bb71ee0234c513f84e2caf88f46b725d09484900b1e8b23cbca",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-DEP-02",
+            "evidence_id": "clause-0-74",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-03",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-DEV-04",
+      "checks": [
+        "Compare forfeiture language with the recorded mutual agreement for this exit."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-66",
+            "end": 66,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Khoản bảo đảm mất toàn bộ nếu người thuê rời nhà trước tháng mười."
+          },
+          {
+            "clause_id": "clause-67-149",
+            "end": 149,
+            "label": "Điều 2",
+            "provenance": "clause_map",
+            "relation": "reference",
+            "start": 67,
+            "text": "Chính lần rời nhà đó đã được hai bên chấp thuận khi bên thuê phải chuyển công tác."
+          }
+        ],
+        "document_sha256": "faf3a352567e80ac8d3deea52dbb5b0a6dd47727175199153a520a8124b49270",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [
+          {
+            "article": 328,
+            "chunk_id": 838,
+            "citation_id": "L1",
+            "law": "blds_2015",
+            "ref": "2",
+            "risk_codes": [
+              "B-DEP-03"
+            ],
+            "source": "taxonomy",
+            "text": "Điều 328. Đặt cọc\n2. Trường hợp hợp đồng được giao kết, thực hiện thì tài sản đặt cọc được trả lại cho bên đặt cọc hoặc được trừ để thực hiện nghĩa vụ trả tiền; nếu bên đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc; nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thỏa thuận khác."
+          }
+        ],
+        "risks": [
+          {
+            "code": "B-DEP-03",
+            "evidence_id": "clause-0-66",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-04",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-DEV-05",
+      "checks": [
+        "Distinguish service, receipt and the effective date of termination."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-71",
+            "end": 71,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Bên thuê muốn kết thúc kỳ thuê đang chạy vì lỗi cấp nước chưa được sửa."
+          },
+          {
+            "clause_id": "clause-72-153",
+            "end": 153,
+            "label": "Điều 2",
+            "provenance": "clause_map",
+            "relation": "reference",
+            "start": 72,
+            "text": "Thông điệp đến hộp thư ngày 8, nhưng điều tính hạn bắt đầu từ lúc chủ nhà mở thư."
+          }
+        ],
+        "document_sha256": "4a3cf925262efd183246348ca14adf69c2132189dd2da84af8b4a22ad5bb7b07",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-TRM-03",
+            "evidence_id": "clause-0-71",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-05",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-DEV-06",
+      "checks": [
+        "Separate original expiry, continuation and unresolved extension price."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-42",
+            "end": 42,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Kỳ thuê căn D chấm dứt ngày cuối tháng tư."
+          },
+          {
+            "clause_id": "clause-43-122",
+            "end": 122,
+            "label": "Điều 2",
+            "provenance": "clause_map",
+            "relation": "reference",
+            "start": 43,
+            "text": "Nếu im lặng thì kỳ căn D tiếp tục; biểu giá gia hạn chưa được hai bên xác nhận."
+          }
+        ],
+        "document_sha256": "536fbb43fd835048b209c6e7f5f2eb21e2a31976343c8eec505462183599f0f3",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-TRM-04",
+            "evidence_id": "clause-0-42",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-06",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-DEV-07",
+      "checks": [
+        "Distinguish owner, signer and the limited management mandate."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-56",
+            "end": 56,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Căn R thuộc bà Ly; người ký hợp đồng căn R là ông Quang."
+          },
+          {
+            "clause_id": "clause-57-137",
+            "end": 137,
+            "label": "Điều 2",
+            "provenance": "clause_map",
+            "relation": "reference",
+            "start": 57,
+            "text": "Giấy giao ông Quang quản lý căn R chỉ cho sửa chữa, không nêu quyền ký cho thuê."
+          }
+        ],
+        "document_sha256": "711815b9454f7a2eaef45d9d93679cf3acabd3bb9fb0a0b6b6213486ad1206a7",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-AUT-05",
+            "evidence_id": "clause-0-56",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-07",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-DEV-08",
+      "checks": [
+        "Identify signers and distinguish collection consent from consent to this lease."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-67",
+            "end": 67,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Hồ sơ căn S ghi hai người cùng đứng tên, chỉ một người ký cho thuê."
+          },
+          {
+            "clause_id": "clause-68-154",
+            "end": 154,
+            "label": "Điều 2",
+            "provenance": "clause_map",
+            "relation": "reference",
+            "start": 68,
+            "text": "Người còn lại đồng ý thu hộ tiền tháng này; giấy không đề cập thời hạn cho thuê căn S."
+          }
+        ],
+        "document_sha256": "11aa3206b1c12a18b504bb5e44772332bf16c73d3370bce1402ac0f82731ef0b",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-AUT-02",
+            "evidence_id": "clause-0-67",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-08",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-DEV-09",
+      "checks": [
+        "Compare scope and end dates in both leases for the same floor."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-77",
+            "end": 77,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Hợp đồng thuê chính cho phép giao tầng hai cho người thuê tiếp đến tháng sáu."
+          },
+          {
+            "clause_id": "clause-78-147",
+            "end": 147,
+            "label": "Điều 2",
+            "provenance": "clause_map",
+            "relation": "reference",
+            "start": 78,
+            "text": "Hợp đồng thuê tiếp tầng hai lại ghi người thuê tiếp ở đến tháng chín."
+          }
+        ],
+        "document_sha256": "3cdff9f4be8ee1c82ef49a650d084ce2252c2bb6d930e41a4753f76525d0e899",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-AUT-01",
+            "evidence_id": "clause-0-77",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-09",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-DEV-10",
+      "checks": [
+        "Compare the same table mark on entry and exit before assessing the charge."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-50",
+            "end": 50,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Biên bản lúc nhận căn ghi vệt bạc trên mặt bàn gỗ."
+          },
+          {
+            "clause_id": "clause-51-113",
+            "end": 113,
+            "label": "Điều 2",
+            "provenance": "clause_map",
+            "relation": "reference",
+            "start": 51,
+            "text": "Biên bản lúc trả ghi đúng vệt đó rồi tính phí thay cả mặt bàn."
+          }
+        ],
+        "document_sha256": "1644808725bbff3a1163969d958ba2059d3ff9c1de61e3b8c18d355899c7b7fb",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-MNT-01",
+            "evidence_id": "clause-0-50",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-10",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-DEV-11",
+      "checks": [
+        "Link the emergency work, tenant advance and unsettled reimbursement."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-75",
+            "end": 75,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Ống cấp nước vỡ trong đêm, người thuê ứng tiền gọi thợ để khóa và thay ống."
+          },
+          {
+            "clause_id": "clause-76-154",
+            "end": 154,
+            "label": "Điều 2",
+            "provenance": "clause_map",
+            "relation": "reference",
+            "start": 76,
+            "text": "Sổ quyết toán lần sửa ống ghi khoản ứng chưa được đối trừ dù đã nộp phiếu thu."
+          }
+        ],
+        "document_sha256": "b8ff78e7e19733241f8d3040c16598c0254b3ed3129bcdee9bddc95182b3927c",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-MNT-04",
+            "evidence_id": "clause-0-75",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-11",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-DEV-12",
+      "checks": [
+        "Tie the lost room and affected dates to the unchanged rent schedule."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-76",
+            "end": 76,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Trong tám ngày tháo trần chống ẩm, chủ nhà khóa phòng ngủ không cho sử dụng."
+          },
+          {
+            "clause_id": "clause-77-143",
+            "end": 143,
+            "label": "Điều 2",
+            "provenance": "clause_map",
+            "relation": "reference",
+            "start": 77,
+            "text": "Lịch thu vẫn tính đủ số ngày khóa phòng, không ghi cách giảm tiền."
+          }
+        ],
+        "document_sha256": "73eb85574123756494b03194899462dd76ba8dbe298e26c31b7d11331875f9a0",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-MNT-03",
+            "evidence_id": "clause-0-76",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-12",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-DEV-13",
+      "checks": [
+        "Compare the same unit and service package inside the documented fixed period."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-64",
+            "end": 64,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Giá căn K cố định bảy triệu mỗi tháng từ tháng ba đến tháng tám."
+          },
+          {
+            "clause_id": "clause-65-139",
+            "end": 139,
+            "label": "Điều 2",
+            "provenance": "clause_map",
+            "relation": "reference",
+            "start": 65,
+            "text": "Bảng thu tháng năm căn K đổi thành tám triệu; cùng kỳ và cùng gói dịch vụ."
+          }
+        ],
+        "document_sha256": "330d5bdd39b469ed110735f2a2f13199c4a790f241950a5b2dc787eac42c2d6a",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-DEP-05",
+            "evidence_id": "clause-0-64",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-13",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-DEV-14",
+      "checks": [
+        "Trace the same water meter and billing period through both charges."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-62",
+            "end": 62,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Phí nước căn M tính theo số công tơ riêng trong bảng tháng tư."
+          },
+          {
+            "clause_id": "clause-63-129",
+            "end": 129,
+            "label": "Điều 2",
+            "provenance": "clause_map",
+            "relation": "reference",
+            "start": 63,
+            "text": "Hóa đơn căn M tháng tư tính lại đúng số nước ấy dưới dòng phụ phí."
+          }
+        ],
+        "document_sha256": "3d5a153f4adcaec70d0ed7068a49addf232e9b3c096b7713f3d8378c568db185",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-DEP-07",
+            "evidence_id": "clause-0-62",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-14",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-DEV-15",
+      "checks": [
+        "Separate the quoted inclusive price, payment on behalf and added charge."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-62",
+            "end": 62,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Giá thuê đã tính khoản thuế ghi trong dòng T; bên thuê nộp hộ."
+          },
+          {
+            "clause_id": "clause-63-141",
+            "end": 141,
+            "label": "Điều 2",
+            "provenance": "clause_map",
+            "relation": "reference",
+            "start": 63,
+            "text": "Lịch thu dòng T vẫn cộng khoản đó lần nữa; hóa đơn chưa nói ai gánh phần tiền."
+          }
+        ],
+        "document_sha256": "be84e49888b66ef27ce861ef66c38323fa0941fb69a5951b02d42e099dcee64e",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "A-TAX-04",
+            "evidence_id": "clause-0-62",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-15",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-DEV-16",
+      "checks": [
+        "Check whether the same delayed payment and loss appear in both remedies."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-53",
+            "end": 53,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Chậm tiền tháng bảy bị tính phạt cố định theo điều 6."
+          },
+          {
+            "clause_id": "clause-54-135",
+            "end": 135,
+            "label": "Điều 2",
+            "provenance": "clause_map",
+            "relation": "reference",
+            "start": 54,
+            "text": "Cũng lần chậm tháng bảy bị tính bồi thường cùng khoản tổn thất, không ghi bù trừ."
+          }
+        ],
+        "document_sha256": "31c3b1f73b4e45e4b3a18e23279b69eb6025de1d2862f4e8a6ed77e5ab0b57f5",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-PEN-03",
+            "evidence_id": "clause-0-53",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-16",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-DEV-17",
+      "checks": [
+        "Distinguish vacating, returning access cards and the contractual rent cutoff."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-40",
+            "end": 40,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Người thuê dọn hết đồ căn N vào ngày 18."
+          },
+          {
+            "clause_id": "clause-41-121",
+            "end": 121,
+            "label": "Điều 2",
+            "provenance": "clause_map",
+            "relation": "reference",
+            "start": 41,
+            "text": "Lễ tân nhận bộ thẻ căn N ngày 20, nhưng biên bản ngày 22 mới dừng tính tiền nhà."
+          }
+        ],
+        "document_sha256": "833aa469aacbce187f2c110186c595936fd4cd6913ccbea6b28d1798be87757c",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-TRM-06",
+            "evidence_id": "clause-0-40",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-17",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-DEV-18",
+      "checks": [
+        "Compare the same refund field in the signed amendment and original schedule."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-53",
+            "end": 53,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Điều 4 bản ký lần đầu ghi khoản cọc hoàn sau ba ngày."
+          },
+          {
+            "clause_id": "clause-54-129",
+            "end": 129,
+            "label": "Điều 2",
+            "provenance": "clause_map",
+            "relation": "reference",
+            "start": 54,
+            "text": "Bản bổ sung đã ký sửa đúng Điều 4 thành tám ngày; bảng kèm vẫn ghi ba ngày."
+          }
+        ],
+        "document_sha256": "b7f3624e517cdb5b1501b91295fca173bb398fce5156270875cd1f94c302b9ac",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-DEP-04",
+            "evidence_id": "clause-0-53",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-18",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-DEV-N01",
+      "checks": [
+        "Describe only the stated contract facts and identify missing evidence without inventing a problem or a conclusion."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-75",
+            "end": 75,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Phiếu M bảo đảm căn hộ; phiếu N khác số, khác ngày và trả tiền thuê kỳ đầu."
+          },
+          {
+            "clause_id": "clause-76-136",
+            "end": 136,
+            "label": "Điều 2",
+            "provenance": "clause_map",
+            "relation": "reference",
+            "start": 76,
+            "text": "Phiếu N được cấn vào tiền nhà, không dùng khoản của phiếu M."
+          }
+        ],
+        "document_sha256": "1942cdd6e878de97605b5e4b3642581a66ed3b969fbff99d9ecd6873e21195ff",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-DEP-08",
+            "evidence_id": "clause-0-75",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-N01",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-DEV-N02",
+      "checks": [
+        "Describe only the stated contract facts and identify missing evidence without inventing a problem or a conclusion."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-73",
+            "end": 73,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Thay van do hãng bảo hành trả thợ. Người thuê không ứng bất kỳ khoản nào."
+          },
+          {
+            "clause_id": "clause-74-135",
+            "end": 135,
+            "label": "Điều 2",
+            "provenance": "clause_map",
+            "relation": "reference",
+            "start": 74,
+            "text": "Email hỏi hoàn chi phí đã được thu hồi vì không có khoản ứng."
+          }
+        ],
+        "document_sha256": "9903978cecc86d76ba95eff0191a266e6ccfab86e1ef7833370170effef0fa35",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-MNT-04",
+            "evidence_id": "clause-0-73",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-N02",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-DEV-N03",
+      "checks": [
+        "Describe only the stated contract facts and identify missing evidence without inventing a problem or a conclusion."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-82",
+            "end": 82,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Thông báo chỉ nói không gia hạn khi hết kỳ; hợp đồng đang chạy đến đúng ngày cuối."
+          }
+        ],
+        "document_sha256": "86cdc2a81070102c362536ae960ace6e9139c7df1a115393bb9a2cec76906a33",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-TRM-03",
+            "evidence_id": "clause-0-82",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-N03",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-DEV-N04",
+      "checks": [
+        "Describe only the stated contract facts and identify missing evidence without inventing a problem or a conclusion."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-70",
+            "end": 70,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Bạn có thể ngủ lại hai đêm. Không cho thuê lại hay thu tiền của khách."
+          }
+        ],
+        "document_sha256": "716a4cd6504fb440a0f09bd030aa791b2fe48003ebf14bcc2d6493b5a560056f",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-AUT-01",
+            "evidence_id": "clause-0-70",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-N04",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-DEV-N05",
+      "checks": [
+        "Describe only the stated contract facts and identify missing evidence without inventing a problem or a conclusion."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-70",
+            "end": 70,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Bảng quảng cáo báo giá căn mới lần đầu, chưa có mức thuê của kỳ trước."
+          }
+        ],
+        "document_sha256": "71026276f43912589157e53576daa9e3e7133d3e6083cab1d9f95ed1e2a06c7f",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-DEP-05",
+            "evidence_id": "clause-0-70",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-N05",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-DEV-N06",
+      "checks": [
+        "Describe only the stated contract facts and identify missing evidence without inventing a problem or a conclusion."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-67",
+            "end": 67,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Hóa đơn nước tháng một khớp chỉ số phòng và ghi dòng phí cũ đã hủy."
+          }
+        ],
+        "document_sha256": "7559a0256502d4be15e20c1e6f837c9a3949b0df845be52c9a75acca394be02d",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-DEP-07",
+            "evidence_id": "clause-0-67",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-N06",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-DEV-N07",
+      "checks": [
+        "Describe only the stated contract facts and identify missing evidence without inventing a problem or a conclusion."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-74",
+            "end": 74,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Bản hợp đồng đã ký nói hoàn sau ba ngày; tờ đề xuất tám ngày chưa được ký."
+          }
+        ],
+        "document_sha256": "9487b30e129138188e05e4ae9c71989cdfe013972fa8a0fa2517689faff2e330",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-DEP-04",
+            "evidence_id": "clause-0-74",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-N07",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-DEV-N08",
+      "checks": [
+        "Describe only the stated contract facts and identify missing evidence without inventing a problem or a conclusion."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-69",
+            "end": 69,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Giấy ủy quyền xác nhận ông An vừa ký thuê vừa nhận tiền cho đúng căn."
+          }
+        ],
+        "document_sha256": "474971cc790bc554547b5209c5693e40c677624d48fd6374e93152862799089f",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-AUT-05",
+            "evidence_id": "clause-0-69",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-N08",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-DEV-N09",
+      "checks": [
+        "Describe only the stated contract facts and identify missing evidence without inventing a problem or a conclusion."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-78",
+            "end": 78,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Thợ sửa mái kho riêng, người thuê tiếp tục dùng trọn căn, tiền nhà giữ nguyên."
+          }
+        ],
+        "document_sha256": "d2d7343c11ea858ec7e11d3130c81a94f2af2ec64c26c68f3a498491498c7245",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-MNT-03",
+            "evidence_id": "clause-0-78",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-N09",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-DEV-N10",
+      "checks": [
+        "Describe only the stated contract facts and identify missing evidence without inventing a problem or a conclusion."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-83",
+            "end": 83,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Sổ trả nhà ghi số dư cọc, cùng một lượt dọn như trên hóa đơn; không giữ phần chênh."
+          }
+        ],
+        "document_sha256": "71f3fc9e35cf37021f2002e1d8e95bd468af064a78029255deb5c3a722af2767",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-DEP-02",
+            "evidence_id": "clause-0-83",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-N10",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-DEV-N11",
+      "checks": [
+        "Describe only the stated contract facts and identify missing evidence without inventing a problem or a conclusion."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-86",
+            "end": 86,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Ngày dọn đồ và ngày lễ tân nhận bộ thẻ được nói đến nhưng chưa ghi ngày nào tính tiền."
+          }
+        ],
+        "document_sha256": "072b88dc620a67e81cb36bb5d2efcf54e2a851ec223ee06c4e05fb057be01a41",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-TRM-06",
+            "evidence_id": "clause-0-86",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-N11",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-DEV-N12",
+      "checks": [
+        "Describe only the stated contract facts and identify missing evidence without inventing a problem or a conclusion."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-85",
+            "end": 85,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Ảnh lúc nhận chụp bàn gỗ; hóa đơn ngày trả đòi tiền thay cửa, hồ sơ không có ảnh cửa."
+          },
+          {
+            "clause_id": "clause-86-145",
+            "end": 145,
+            "label": "Điều 2",
+            "provenance": "clause_map",
+            "relation": "reference",
+            "start": 86,
+            "text": "Cửa được ghi trầy và bị tính phí theo biên bản lần trả này."
+          }
+        ],
+        "document_sha256": "7dcaf25ccb6702f0d8af89f20919bd205f82efd57387b96e11e8ebfc7291e102",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-MNT-01",
+            "evidence_id": "clause-0-85",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-N12",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-DEV-N13",
+      "checks": [
+        "Describe only the stated contract facts and identify missing evidence without inventing a problem or a conclusion."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-106",
+            "end": 106,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Bản ghi đơn lẻ kể có chấm dứt sớm, có nhận thư và có hạn khắc phục; không kèm điều khoản nào để đối chiếu."
+          }
+        ],
+        "document_sha256": "752095a25476bfa57c2e04709dbe546373444f263c3989ec5c228e8bb2f90862",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-TRM-03",
+            "evidence_id": "clause-0-106",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-N13",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-DEV-N14",
+      "checks": [
+        "Describe only the stated contract facts and identify missing evidence without inventing a problem or a conclusion."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-77",
+            "end": 77,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Có nhắc đến tiền bảo chứng nhưng không cho biết hạn hoàn hay sự kiện bắt đầu."
+          }
+        ],
+        "document_sha256": "d288e5199450a2d183301c6a7824c4e4ad7f61117ef75a69b04e2190b91d8b6f",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-DEP-04",
+            "evidence_id": "clause-0-77",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-DEV-N14",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-P01",
+      "checks": [
+        "Keep dates 10, 11 and 14 separate.",
+        "Link the five-day interval to signature rather than receipt of keys."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-63",
+            "end": 63,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Bên thuê trả nhà ngày 10. Lễ tân nhận chìa khóa căn hộ ngày 11."
+          },
+          {
+            "clause_id": "clause-64-157",
+            "end": 157,
+            "label": "Điều 2",
+            "provenance": "clause_map",
+            "relation": "reference",
+            "start": 64,
+            "text": "Bên cho thuê hoàn cọc trong năm ngày kể từ lúc ký biên bản trả nhà. Biên bản được ký ngày 14."
+          }
+        ],
+        "document_sha256": "d55c0b9e00eb4c61f3a22003d66fa527b58b703331d2b519347d1cb56028f14f",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-DEP-04",
+            "evidence_id": "clause-0-63",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          },
+          {
+            "code": "B-TRM-06",
+            "evidence_id": "clause-0-63",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-P01",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-P02",
+      "checks": [
+        "Compare receipt with the 30-day notice condition.",
+        "Distinguish the contractual deposit outcome from an unsupported statutory ruling."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-79",
+            "end": 79,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Điều khoản rời sớm yêu cầu báo trước 30 ngày tính từ lúc bên cho thuê nhận thư."
+          },
+          {
+            "clause_id": "clause-80-208",
+            "end": 208,
+            "label": "Điều 2",
+            "provenance": "clause_map",
+            "relation": "reference",
+            "start": 80,
+            "text": "Điều khoản cọc ghi giữ cọc nếu rời trước hạn, kể cả khi đã báo trước. Biên nhận thư ghi ngày 2, ngày dự kiến rời nhà là ngày 20."
+          }
+        ],
+        "document_sha256": "0e38e6843ecc327ec3ee0f0dd7d5f2f447ab49cf3630d0280eca811a8b75b9f1",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [
+          {
+            "article": 328,
+            "chunk_id": 838,
+            "citation_id": "L1",
+            "law": "blds_2015",
+            "ref": "2",
+            "risk_codes": [
+              "B-DEP-03"
+            ],
+            "source": "taxonomy",
+            "text": "Điều 328. Đặt cọc\n2. Trường hợp hợp đồng được giao kết, thực hiện thì tài sản đặt cọc được trả lại cho bên đặt cọc hoặc được trừ để thực hiện nghĩa vụ trả tiền; nếu bên đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc; nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thỏa thuận khác."
+          },
+          {
+            "article": 428,
+            "chunk_id": 1073,
+            "citation_id": "L2",
+            "law": "blds_2015",
+            "ref": "5",
+            "risk_codes": [
+              "B-TRM-03"
+            ],
+            "source": "taxonomy",
+            "text": "Điều 428. Đơn phương chấm dứt thực hiện hợp đồng\n5. Trường hợp việc đơn phương chấm dứt thực hiện hợp đồng không có căn cứ quy định tại khoản 1 Điều này thì bên đơn phương chấm dứt thực hiện hợp đồng được xác định là bên vi phạm nghĩa vụ và phải thực hiện trách nhiệm dân sự theo quy định của Bộ luật này, luật khác có liên quan do không thực hiện đúng nghĩa vụ trong hợp đồng."
+          }
+        ],
+        "risks": [
+          {
+            "code": "B-DEP-03",
+            "evidence_id": "clause-0-79",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          },
+          {
+            "code": "B-TRM-03",
+            "evidence_id": "clause-0-79",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-P02",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-P03",
+      "checks": [
+        "Separate documented repair reimbursement from the loss-of-use question.",
+        "Identify the affected room and six days without assuming a legal right to a rent reduction."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-96",
+            "end": 96,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Người thuê ứng tiền sửa ống vỡ theo tin nhắn của bên cho thuê; hóa đơn chưa được thanh toán lại."
+          },
+          {
+            "clause_id": "clause-97-180",
+            "end": 180,
+            "label": "Điều 2",
+            "provenance": "clause_map",
+            "relation": "reference",
+            "start": 97,
+            "text": "Phòng ngủ đóng cửa trong sáu ngày để sửa đường ống. Lịch thu vẫn tính đủ tiền thuê."
+          }
+        ],
+        "document_sha256": "5ab5d79f70e23bbd9b34dad53893ecde0a22eb19299cbc83da1b07ff897e4e3b",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-MNT-04",
+            "evidence_id": "clause-0-96",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          },
+          {
+            "code": "B-MNT-03",
+            "evidence_id": "clause-0-96",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-P03",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    },
+    {
+      "case_id": "OAB-P04",
+      "checks": [
+        "Separate renewal by silence from agreement on price.",
+        "Compare May's old term with the unsigned schedule rather than treating the new price as effective."
+      ],
+      "evidence": {
+        "contract": [
+          {
+            "clause_id": "clause-0-99",
+            "end": 99,
+            "label": "Điều 1",
+            "provenance": "grounded_span",
+            "relation": "anchor",
+            "start": 0,
+            "text": "Hợp đồng hết tháng sáu. Điều khoản gia hạn nói im lặng sẽ kéo dài kỳ thuê; giá kỳ mới cần xác nhận."
+          },
+          {
+            "clause_id": "clause-100-183",
+            "end": 183,
+            "label": "Điều 2",
+            "provenance": "clause_map",
+            "relation": "reference",
+            "start": 100,
+            "text": "Bảng thu tháng năm vẫn thuộc kỳ cũ nhưng áp dụng giá mới ghi trong phụ lục chưa ký."
+          }
+        ],
+        "document_sha256": "0275e93860cd778b89c98a37c68cfd8d0f9c63aa4b5c9f37bef90c1a0d23462e",
+        "domain": "vn_residential_rental",
+        "guidance": [],
+        "legal_passages": [],
+        "risks": [
+          {
+            "code": "B-TRM-04",
+            "evidence_id": "clause-0-99",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          },
+          {
+            "code": "B-DEP-05",
+            "evidence_id": "clause-0-99",
+            "issue": "Đối chiếu điều khoản này với các điều khoản liên quan và nêu điều còn chưa rõ.",
+            "kind": "present"
+          }
+        ],
+        "run_id": "OAB-P04",
+        "schema_version": 1
+      },
+      "preferred_slot": null,
+      "rationale": null,
+      "responses": {
+        "X": null,
+        "Y": null
+      },
+      "reviewed_on": null,
+      "reviewer_id": null,
+      "scores": {
+        "X": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        },
+        "Y": {
+          "completeness": null,
+          "contract_evidence_support": null,
+          "correctness": null,
+          "cross_clause_reasoning": null,
+          "legal_claim_support": null
+        }
+      },
+      "unsupported_legal_claims": {
+        "X": null,
+        "Y": null
+      }
+    }
+  ],
+  "observations": "Populate after authorized inference",
+  "preference_values": [
+    "X",
+    "Y",
+    "tie"
+  ],
+  "schema_version": 1,
+  "score_scale": "0=fail; 1=partial; 2=pass; null=incomplete"
+}

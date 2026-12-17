@@ -1,0 +1,1 @@
+{"command":".\\.venv\\Scripts\\python.exe backend/tools/validate_golden_v1.py","environment":{"PYTHONDONTWRITEBYTECODE":"1","PYTHONIOENCODING":"utf-8","EXPLANATION_SHORT_TERM_CONTEXT":"0","PYTHONPATH":"backend"},"exit_code":0,"output":"PASS: 50 provisional cases, 18 heuristics, 7 types, 13575 comparisons without a duplicate flag; no retrieval run.\r\n"}

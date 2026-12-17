@@ -44,7 +44,10 @@ def test_paired_outcomes_cover_enhanced_fallback_and_budget_paths():
     assert cases["AB-04-cross-clause"]["enhanced"]["checks"]["packet_completeness"]
 
 
-def test_reports_reproduce_and_detect_wrong_expectation():
+def test_reports_reproduce_and_detect_wrong_expectation(monkeypatch):
+    monkeypatch.setenv(packet_context.FLAG, "1")
+    monkeypatch.setenv(packet_context.SHORT_TERM_FLAG, "1")
+    monkeypatch.delenv(packet_context.RELEASE_PROFILE, raising=False)
     result = evaluate()
     assert result == evaluate()
     saved = DATASET.parent / "explanation_ab_results_v1.json"
@@ -52,6 +55,15 @@ def test_reports_reproduce_and_detect_wrong_expectation():
     # The frozen replay checks legacy outcomes across Builder and runtime changes.
     for module in (builder, explain, packet_context):
         expected["input_digests_lf"][module.__name__.rsplit(".", 1)[-1]] = digest(module.__file__)
+    # Release tracing adds these warnings to the historical replay outcomes.
+    release_warnings = {
+        "AB-08-budget-overflow": "short-term context: selected_context_not_packed",
+        "AB-09-retrieval-error": "short-term context: short_term_context_error; using existing explanation path",
+        "AB-10-missing-term": "short-term context: invalid_primary; using existing explanation path",
+    }
+    for case in expected["cases"]:
+        if case["case_id"] in release_warnings:
+            case["enhanced"]["warnings"].insert(0, release_warnings[case["case_id"]])
     assert result == expected
     assert markdown(result) == saved.with_suffix(".md").read_text(encoding="utf-8")
     dataset = json.loads(DATASET.read_bytes())

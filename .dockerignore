@@ -1,8 +1,16 @@
-# Build context is the repo root, but the backend image needs only these
+# Allow only production build inputs from the repository root.
 *
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/vite.config.ts
+!frontend/tsconfig*.json
+!frontend/public
+!frontend/src
 !backend/requirements.txt
 !backend/application
 !backend/llm.openrouter.toml
+!backend/llm.openrouter.free.toml
 !data/legal_corpus/*.txt
 !data/legal_vectors
 !data/taxonomy

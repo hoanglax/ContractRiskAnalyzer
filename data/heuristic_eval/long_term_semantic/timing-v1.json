@@ -1,0 +1,25 @@
+{
+  "methods": {
+    "exact_v2": {
+      "cases": 50,
+      "median_ms": 1.525,
+      "p95_ms": 2.938,
+      "total_ms": 99.026
+    },
+    "hybrid": {
+      "cases": 50,
+      "median_ms": 75.615,
+      "p95_ms": 234.754,
+      "total_ms": 5722.653
+    },
+    "taxonomy_only": {
+      "cases": 50,
+      "median_ms": 0.14,
+      "p95_ms": 0.334,
+      "total_ms": 8.595
+    }
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.7",
+  "setup_and_index_ms": 17427.141
+}

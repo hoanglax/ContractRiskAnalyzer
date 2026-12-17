@@ -1,0 +1,1 @@
+{"command":".\\.venv\\Scripts\\python.exe backend/evaluate_e4_heuristic_revisions.py --check","environment":{"PYTHONDONTWRITEBYTECODE":"1","PYTHONIOENCODING":"utf-8","EXPLANATION_SHORT_TERM_CONTEXT":"0","PYTHONPATH":"backend"},"exit_code":0,"output":"Schema valid. 35 changes, 126 scenarios, K=(1, 3, 5), modes=('text', 'clauses').\r\n"}

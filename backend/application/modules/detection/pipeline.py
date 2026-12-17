@@ -36,4 +36,4 @@ def run(doc: Document, *, mode: str | None = None, tax: taxonomy.Taxonomy | None
              len(res["warnings"]), time.monotonic() - t, f", error: {res['error']}" if res["error"] else "")
     findings = sorted(res["kept"], key=lambda f: (f.kind != "present", f.char_start or 0, f.code))
     return {"mode": mode, "findings": findings, "warnings": res["warnings"], "error": res["error"],
-            "attempts": res["attempts"]}
+            "attempts": res["attempts"], "incomplete": res["incomplete"]}

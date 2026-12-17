@@ -95,6 +95,18 @@ class Check(unittest.TestCase):
 
 
 class Explain(unittest.TestCase):
+    def test_supported_items_dispatch_first_without_reordering_results(self):
+        d = doc()
+        fs = [Finding(kind="missing", issue="First", code="B-TRM-06"),
+              Finding(kind="missing", issue="Second", code="B-DEP-06")]
+        good = LLMResult(json.dumps({"summary": "Check [L1].", "recommendation": "Review."}), "stop", {}, "p", "m")
+        with mock.patch.object(ex.llm, "concurrency", return_value=1), \
+             mock.patch.object(ex.llm, "chat", side_effect=[good, LLMError("Budget exhausted")]):
+            out = ex.explain(d, fs, [{"basis": []}, {"basis": [B468]}], tax=TAX, prioritize_supported=True)
+        self.assertEqual([item.codes for item in out["items"]], [["B-TRM-06"], ["B-DEP-06"]])
+        self.assertIsNone(out["items"][0].explanation)
+        self.assertIsNotNone(out["items"][1].explanation)
+
     def test_one_call_per_item_and_failures_keep_the_item(self):
         d = doc()
         fs = [present(d, "B-DEP-06", "chịu lãi 2% mỗi ngày", "lessee"),

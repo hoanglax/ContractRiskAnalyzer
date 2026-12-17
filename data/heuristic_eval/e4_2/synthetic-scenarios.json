@@ -1,0 +1,1547 @@
+{
+  "schema_version": 1,
+  "source": "synthetic",
+  "domain": "vn_residential_rental",
+  "label_status": "provisional_requires_human_review",
+  "authorship": "Tình huống và nhãn do AI soạn sau khi đọc đề xuất. Chưa có thẩm định độc lập.",
+  "usage": "Tập đánh giá ứng viên E4.2, tách khỏi Golden Set.",
+  "scenarios": [
+    {
+      "id": "E42-001",
+      "type": "positive",
+      "focus_id": "deposit_identity",
+      "passages": [
+        "Biên nhận gọi khoản 4 triệu là tiền giữ chỗ, lịch ghi cấn trừ vào tháng đầu nhưng điều ký ghi khoản đó là đặt cọc"
+      ],
+      "text": "Biên nhận gọi khoản 4 triệu là tiền giữ chỗ, lịch ghi cấn trừ vào tháng đầu nhưng điều ký ghi khoản đó là đặt cọc.",
+      "expected_ids": [
+        "deposit_identity"
+      ],
+      "explanation": "Co tinh tiet truc tiep"
+    },
+    {
+      "id": "E42-002",
+      "type": "negative",
+      "focus_id": "deposit_identity",
+      "passages": [
+        "Tiền thuê tháng đầu trả vào ngày nhận nhà"
+      ],
+      "text": "Tiền thuê tháng đầu trả vào ngày nhận nhà.",
+      "expected_ids": [],
+      "explanation": "Doi chung ro"
+    },
+    {
+      "id": "E42-003",
+      "type": "negation",
+      "focus_id": "deposit_identity",
+      "passages": [
+        "Không có khoản đặt cọc, số đã ứng trước chỉ là tiền thuê"
+      ],
+      "text": "Không có khoản đặt cọc, số đã ứng trước chỉ là tiền thuê.",
+      "expected_ids": [],
+      "explanation": "Kiem tra phu dinh"
+    },
+    {
+      "id": "E42-004",
+      "type": "mixed_topic",
+      "focus_id": "deposit_identity",
+      "passages": [
+        "Phiếu xem nhà ghi không có khoản đặt cọc lúc xem, nhưng khi ký cùng tiền giữ chỗ 4 triệu vừa được ghi cấn trừ kỳ đầu vừa làm bảo đảm"
+      ],
+      "text": "Phiếu xem nhà ghi không có khoản đặt cọc lúc xem, nhưng khi ký cùng tiền giữ chỗ 4 triệu vừa được ghi cấn trừ kỳ đầu vừa làm bảo đảm.",
+      "expected_ids": [
+        "deposit_identity"
+      ],
+      "explanation": "Kiem tra nhieu chu de"
+    },
+    {
+      "id": "E42-005",
+      "type": "cross_clause",
+      "focus_id": "deposit_identity",
+      "passages": [
+        "Điều 2 ghi tiền giữ chỗ 4 triệu căn 7B",
+        "Điều 4 ghi khoản trên được cấn trừ vào tiền thuê"
+      ],
+      "text": "Điều 2 ghi tiền giữ chỗ 4 triệu căn 7B. Điều 4 ghi khoản trên được cấn trừ vào tiền thuê.",
+      "expected_ids": [
+        "deposit_identity"
+      ],
+      "explanation": "Bang chung nam o nhieu doan"
+    },
+    {
+      "id": "E42-006",
+      "type": "paraphrased",
+      "focus_id": "deposit_identity",
+      "passages": [
+        "Tiền giữ căn sẽ được trừ vào tiền thuê kỳ đầu nhưng bảng kê gọi là khoản bảo đảm"
+      ],
+      "text": "Tiền giữ căn sẽ được trừ vào tiền thuê kỳ đầu nhưng bảng kê gọi là khoản bảo đảm.",
+      "expected_ids": [
+        "deposit_identity"
+      ],
+      "explanation": "Bien the cach dien dat"
+    },
+    {
+      "id": "E42-007",
+      "type": "ambiguous",
+      "focus_id": "deposit_identity",
+      "passages": [
+        "Bảng chuyển tiền chỉ ghi ứng trước, thiếu căn và mục đích"
+      ],
+      "text": "Bảng chuyển tiền chỉ ghi ứng trước, thiếu căn và mục đích.",
+      "expected_ids": [],
+      "explanation": "Thieu du kien"
+    },
+    {
+      "id": "E42-008",
+      "type": "positive",
+      "focus_id": "deposit_refund_clock",
+      "passages": [
+        "Bên cho thuê hoàn cọc trong bảy ngày sau khi nhận thẻ"
+      ],
+      "text": "Bên cho thuê hoàn cọc trong bảy ngày sau khi nhận thẻ.",
+      "expected_ids": [
+        "deposit_refund_clock"
+      ],
+      "explanation": "Co tinh tiet truc tiep"
+    },
+    {
+      "id": "E42-009",
+      "type": "negative",
+      "focus_id": "deposit_refund_clock",
+      "passages": [
+        "Bên thuê đóng phí bảo trì cuối kỳ theo hóa đơn"
+      ],
+      "text": "Bên thuê đóng phí bảo trì cuối kỳ theo hóa đơn.",
+      "expected_ids": [],
+      "explanation": "Doi chung ro"
+    },
+    {
+      "id": "E42-010",
+      "type": "negation",
+      "focus_id": "deposit_refund_clock",
+      "passages": [
+        "Mục này không quy định về việc hoàn cọc"
+      ],
+      "text": "Mục này không quy định về việc hoàn cọc.",
+      "expected_ids": [],
+      "explanation": "Kiem tra phu dinh"
+    },
+    {
+      "id": "E42-011",
+      "type": "mixed_topic",
+      "focus_id": "deposit_refund_clock",
+      "passages": [
+        "Cọc giữ chỗ mua nhà thuộc mục khác, còn căn thuê được hoàn trả tiền cọc trong tám ngày sau khi giao thẻ"
+      ],
+      "text": "Cọc giữ chỗ mua nhà thuộc mục khác, còn căn thuê được hoàn trả tiền cọc trong tám ngày sau khi giao thẻ.",
+      "expected_ids": [
+        "deposit_refund_clock"
+      ],
+      "explanation": "Kiem tra nhieu chu de"
+    },
+    {
+      "id": "E42-012",
+      "type": "cross_clause",
+      "focus_id": "deposit_refund_clock",
+      "passages": [
+        "Điều 5 hoàn cọc trong tám ngày kể từ sự kiện tại Điều 9",
+        "Điều 9 xác định nhận đủ thẻ"
+      ],
+      "text": "Điều 5 hoàn cọc trong tám ngày kể từ sự kiện tại Điều 9. Điều 9 xác định nhận đủ thẻ.",
+      "expected_ids": [
+        "deposit_refund_clock"
+      ],
+      "explanation": "Bang chung nam o nhieu doan"
+    },
+    {
+      "id": "E42-013",
+      "type": "paraphrased",
+      "focus_id": "deposit_refund_clock",
+      "passages": [
+        "Chủ căn hộ gửi lại khoản bảo chứng trong bốn ngày từ lúc nhận căn"
+      ],
+      "text": "Chủ căn hộ gửi lại khoản bảo chứng trong bốn ngày từ lúc nhận căn.",
+      "expected_ids": [
+        "deposit_refund_clock"
+      ],
+      "explanation": "Bien the cach dien dat"
+    },
+    {
+      "id": "E42-014",
+      "type": "ambiguous",
+      "focus_id": "deposit_refund_clock",
+      "passages": [
+        "Tin nhắn chỉ viết sẽ trả sau, thiếu khoản và mốc"
+      ],
+      "text": "Tin nhắn chỉ viết sẽ trả sau, thiếu khoản và mốc.",
+      "expected_ids": [],
+      "explanation": "Thieu du kien"
+    },
+    {
+      "id": "E42-015",
+      "type": "positive",
+      "focus_id": "deposit_deductions",
+      "passages": [
+        "Bảng chốt ghi khấu trừ tiền cọc vì cửa hỏng, chưa có ảnh"
+      ],
+      "text": "Bảng chốt ghi khấu trừ tiền cọc vì cửa hỏng, chưa có ảnh.",
+      "expected_ids": [
+        "deposit_deductions"
+      ],
+      "explanation": "Co tinh tiet truc tiep"
+    },
+    {
+      "id": "E42-016",
+      "type": "negative",
+      "focus_id": "deposit_deductions",
+      "passages": [
+        "Hai khoản điện nước nộp thẳng cho nhà cung cấp"
+      ],
+      "text": "Hai khoản điện nước nộp thẳng cho nhà cung cấp.",
+      "expected_ids": [],
+      "explanation": "Doi chung ro"
+    },
+    {
+      "id": "E42-017",
+      "type": "negation",
+      "focus_id": "deposit_deductions",
+      "passages": [
+        "Hai bên không được khấu trừ tiền cọc cho vệ sinh"
+      ],
+      "text": "Hai bên không được khấu trừ tiền cọc cho vệ sinh.",
+      "expected_ids": [],
+      "explanation": "Kiem tra phu dinh"
+    },
+    {
+      "id": "E42-018",
+      "type": "mixed_topic",
+      "focus_id": "deposit_deductions",
+      "passages": [
+        "Tiền giữ thẻ thư viện được trừ vào cọc dịch vụ riêng; tiền thuê nhà độc lập"
+      ],
+      "text": "Tiền giữ thẻ thư viện được trừ vào cọc dịch vụ riêng; tiền thuê nhà độc lập.",
+      "expected_ids": [],
+      "explanation": "Kiem tra nhieu chu de"
+    },
+    {
+      "id": "E42-019",
+      "type": "cross_clause",
+      "focus_id": "deposit_deductions",
+      "passages": [
+        "Điều 4 khấu trừ tiền cọc với khoản tại Điều 8",
+        "Điều 8 ghi nợ phí khóa cửa kỳ cuối"
+      ],
+      "text": "Điều 4 khấu trừ tiền cọc với khoản tại Điều 8. Điều 8 ghi nợ phí khóa cửa kỳ cuối.",
+      "expected_ids": [
+        "deposit_deductions"
+      ],
+      "explanation": "Bang chung nam o nhieu doan"
+    },
+    {
+      "id": "E42-020",
+      "type": "paraphrased",
+      "focus_id": "deposit_deductions",
+      "passages": [
+        "Bên cho thuê trừ vào khoản bảo đảm phần phí vệ sinh thiếu chứng từ"
+      ],
+      "text": "Bên cho thuê trừ vào khoản bảo đảm phần phí vệ sinh thiếu chứng từ.",
+      "expected_ids": [
+        "deposit_deductions"
+      ],
+      "explanation": "Bien the cach dien dat"
+    },
+    {
+      "id": "E42-021",
+      "type": "ambiguous",
+      "focus_id": "deposit_deductions",
+      "passages": [
+        "Tin nhắn chỉ ghi gửi phần dư, thiếu khoản gốc và chi phí"
+      ],
+      "text": "Tin nhắn chỉ ghi gửi phần dư, thiếu khoản gốc và chi phí.",
+      "expected_ids": [],
+      "explanation": "Thieu du kien"
+    },
+    {
+      "id": "E42-022",
+      "type": "positive",
+      "focus_id": "deposit_forfeiture",
+      "passages": [
+        "Rời trước hạn trái cam kết thì mất cọc, hai bên vẫn có thể ký kết thúc sớm"
+      ],
+      "text": "Rời trước hạn trái cam kết thì mất cọc, hai bên vẫn có thể ký kết thúc sớm.",
+      "expected_ids": [
+        "deposit_forfeiture"
+      ],
+      "explanation": "Co tinh tiet truc tiep"
+    },
+    {
+      "id": "E42-023",
+      "type": "negative",
+      "focus_id": "deposit_forfeiture",
+      "passages": [
+        "Thuê hết kỳ và trả chìa ngày đã định"
+      ],
+      "text": "Thuê hết kỳ và trả chìa ngày đã định.",
+      "expected_ids": [],
+      "explanation": "Doi chung ro"
+    },
+    {
+      "id": "E42-024",
+      "type": "negation",
+      "focus_id": "deposit_forfeiture",
+      "passages": [
+        "Rời theo thỏa thuận thì không mất cọc"
+      ],
+      "text": "Rời theo thỏa thuận thì không mất cọc.",
+      "expected_ids": [],
+      "explanation": "Kiem tra phu dinh"
+    },
+    {
+      "id": "E42-025",
+      "type": "mixed_topic",
+      "focus_id": "deposit_forfeiture",
+      "passages": [
+        "Điều thẻ xe ghi riêng, còn tiền cọc thuê bị giữ toàn bộ khi bỏ nhà trái cam kết"
+      ],
+      "text": "Điều thẻ xe ghi riêng, còn tiền cọc thuê bị giữ toàn bộ khi bỏ nhà trái cam kết.",
+      "expected_ids": [
+        "deposit_forfeiture"
+      ],
+      "explanation": "Kiem tra nhieu chu de"
+    },
+    {
+      "id": "E42-026",
+      "type": "cross_clause",
+      "focus_id": "deposit_forfeiture",
+      "passages": [
+        "Điều 3 ghi mất cọc nếu bỏ hợp đồng",
+        "Điều 10 cho rời sớm theo xác nhận của hai bên"
+      ],
+      "text": "Điều 3 ghi mất cọc nếu bỏ hợp đồng. Điều 10 cho rời sớm theo xác nhận của hai bên.",
+      "expected_ids": [
+        "deposit_forfeiture"
+      ],
+      "explanation": "Bang chung nam o nhieu doan"
+    },
+    {
+      "id": "E42-027",
+      "type": "paraphrased",
+      "focus_id": "deposit_forfeiture",
+      "passages": [
+        "Bên cho thuê giữ toàn bộ tiền cọc nếu người thuê tự bỏ giữa kỳ"
+      ],
+      "text": "Bên cho thuê giữ toàn bộ tiền cọc nếu người thuê tự bỏ giữa kỳ.",
+      "expected_ids": [
+        "deposit_forfeiture"
+      ],
+      "explanation": "Bien the cach dien dat"
+    },
+    {
+      "id": "E42-028",
+      "type": "ambiguous",
+      "focus_id": "deposit_forfeiture",
+      "passages": [
+        "Bên cho thuê nói sẽ giữ nhưng thiếu đối tượng"
+      ],
+      "text": "Bên cho thuê nói sẽ giữ nhưng thiếu đối tượng.",
+      "expected_ids": [],
+      "explanation": "Thieu du kien"
+    },
+    {
+      "id": "E42-029",
+      "type": "positive",
+      "focus_id": "termination_notice_clock",
+      "passages": [
+        "Chấm dứt hợp đồng sau khi hết hạn khắc phục tính từ ngày bên kia nhận thông báo"
+      ],
+      "text": "Chấm dứt hợp đồng sau khi hết hạn khắc phục tính từ ngày bên kia nhận thông báo.",
+      "expected_ids": [
+        "termination_notice_clock"
+      ],
+      "explanation": "Co tinh tiet truc tiep"
+    },
+    {
+      "id": "E42-030",
+      "type": "negative",
+      "focus_id": "termination_notice_clock",
+      "passages": [
+        "Thông báo lịch kiểm tra nhà khi có người ở"
+      ],
+      "text": "Thông báo lịch kiểm tra nhà khi có người ở.",
+      "expected_ids": [],
+      "explanation": "Doi chung ro"
+    },
+    {
+      "id": "E42-031",
+      "type": "negation",
+      "focus_id": "termination_notice_clock",
+      "passages": [
+        "Điều này không quy định về chấm dứt hợp đồng và không quy định về báo trước"
+      ],
+      "text": "Điều này không quy định về chấm dứt hợp đồng và không quy định về báo trước.",
+      "expected_ids": [],
+      "explanation": "Kiem tra phu dinh"
+    },
+    {
+      "id": "E42-032",
+      "type": "mixed_topic",
+      "focus_id": "termination_notice_clock",
+      "passages": [
+        "Ngoài chấm dứt hợp đồng môi giới, chủ nhà chỉ được thu hồi nhà thuê sau khi báo trước bằng thư"
+      ],
+      "text": "Ngoài chấm dứt hợp đồng môi giới, chủ nhà chỉ được thu hồi nhà thuê sau khi báo trước bằng thư.",
+      "expected_ids": [
+        "termination_notice_clock"
+      ],
+      "explanation": "Kiem tra nhieu chu de"
+    },
+    {
+      "id": "E42-033",
+      "type": "cross_clause",
+      "focus_id": "termination_notice_clock",
+      "passages": [
+        "Điều 3 cho thu hồi nhà nếu vi phạm Điều 8",
+        "Điều 8 cho khắc phục trong mười ngày từ lúc nhận thông báo"
+      ],
+      "text": "Điều 3 cho thu hồi nhà nếu vi phạm Điều 8. Điều 8 cho khắc phục trong mười ngày từ lúc nhận thông báo.",
+      "expected_ids": [
+        "termination_notice_clock"
+      ],
+      "explanation": "Bang chung nam o nhieu doan"
+    },
+    {
+      "id": "E42-034",
+      "type": "paraphrased",
+      "focus_id": "termination_notice_clock",
+      "passages": [
+        "Người thuê muốn rời nhà trước hạn phải gửi văn bản trước hai tuần"
+      ],
+      "text": "Người thuê muốn rời nhà trước hạn phải gửi văn bản trước hai tuần.",
+      "expected_ids": [
+        "termination_notice_clock"
+      ],
+      "explanation": "Bien the cach dien dat"
+    },
+    {
+      "id": "E42-035",
+      "type": "ambiguous",
+      "focus_id": "termination_notice_clock",
+      "passages": [
+        "Có thông báo đóng phí nhưng không rõ hợp đồng có bị dừng"
+      ],
+      "text": "Có thông báo đóng phí nhưng không rõ hợp đồng có bị dừng.",
+      "expected_ids": [],
+      "explanation": "Thieu du kien"
+    },
+    {
+      "id": "E42-036",
+      "type": "positive",
+      "focus_id": "renewal_vs_exit",
+      "passages": [
+        "Hợp đồng thuê tự động gia hạn nếu không báo trước ngày hết hạn hai mươi ngày"
+      ],
+      "text": "Hợp đồng thuê tự động gia hạn nếu không báo trước ngày hết hạn hai mươi ngày.",
+      "expected_ids": [
+        "renewal_vs_exit"
+      ],
+      "explanation": "Co tinh tiet truc tiep"
+    },
+    {
+      "id": "E42-037",
+      "type": "negative",
+      "focus_id": "renewal_vs_exit",
+      "passages": [
+        "Thẻ thang máy gia hạn khi người dùng xác nhận"
+      ],
+      "text": "Thẻ thang máy gia hạn khi người dùng xác nhận.",
+      "expected_ids": [],
+      "explanation": "Doi chung ro"
+    },
+    {
+      "id": "E42-038",
+      "type": "negation",
+      "focus_id": "renewal_vs_exit",
+      "passages": [
+        "Hợp đồng không tự động gia hạn khi hết hạn"
+      ],
+      "text": "Hợp đồng không tự động gia hạn khi hết hạn.",
+      "expected_ids": [],
+      "explanation": "Kiem tra phu dinh"
+    },
+    {
+      "id": "E42-039",
+      "type": "mixed_topic",
+      "focus_id": "renewal_vs_exit",
+      "passages": [
+        "Gia hạn thẻ là việc riêng, hợp đồng thuê tự động gia hạn nếu hết hạn mà không báo trước"
+      ],
+      "text": "Gia hạn thẻ là việc riêng, hợp đồng thuê tự động gia hạn nếu hết hạn mà không báo trước.",
+      "expected_ids": [
+        "renewal_vs_exit"
+      ],
+      "explanation": "Kiem tra nhieu chu de"
+    },
+    {
+      "id": "E42-040",
+      "type": "cross_clause",
+      "focus_id": "renewal_vs_exit",
+      "passages": [
+        "Điều 4 ghi hết hạn ngày ba mươi và dẫn Điều 8",
+        "Điều 8 quy định gia hạn theo phụ lục ký tháng trước"
+      ],
+      "text": "Điều 4 ghi hết hạn ngày ba mươi và dẫn Điều 8. Điều 8 quy định gia hạn theo phụ lục ký tháng trước.",
+      "expected_ids": [
+        "renewal_vs_exit"
+      ],
+      "explanation": "Bang chung nam o nhieu doan"
+    },
+    {
+      "id": "E42-041",
+      "type": "paraphrased",
+      "focus_id": "renewal_vs_exit",
+      "passages": [
+        "Sau ngày chót các bên tiếp tục thuê theo kỳ mới nếu không phản hồi"
+      ],
+      "text": "Sau ngày chót các bên tiếp tục thuê theo kỳ mới nếu không phản hồi.",
+      "expected_ids": [
+        "renewal_vs_exit"
+      ],
+      "explanation": "Bien the cach dien dat"
+    },
+    {
+      "id": "E42-042",
+      "type": "ambiguous",
+      "focus_id": "renewal_vs_exit",
+      "passages": [
+        "Hai bên sẽ bàn lại khi đến hạn, chưa ghi kỳ mới"
+      ],
+      "text": "Hai bên sẽ bàn lại khi đến hạn, chưa ghi kỳ mới.",
+      "expected_ids": [],
+      "explanation": "Thieu du kien"
+    },
+    {
+      "id": "E42-043",
+      "type": "positive",
+      "focus_id": "lessor_identity",
+      "passages": [
+        "Bên cho thuê ký hộ nhưng giấy ủy quyền chỉ cho thu tiền căn A"
+      ],
+      "text": "Bên cho thuê ký hộ nhưng giấy ủy quyền chỉ cho thu tiền căn A.",
+      "expected_ids": [
+        "lessor_identity"
+      ],
+      "explanation": "Co tinh tiet truc tiep"
+    },
+    {
+      "id": "E42-044",
+      "type": "negative",
+      "focus_id": "lessor_identity",
+      "passages": [
+        "Phiếu bàn giao liệt kê tủ và khóa"
+      ],
+      "text": "Phiếu bàn giao liệt kê tủ và khóa.",
+      "expected_ids": [],
+      "explanation": "Doi chung ro"
+    },
+    {
+      "id": "E42-045",
+      "type": "negation",
+      "focus_id": "lessor_identity",
+      "passages": [
+        "Biên bản không xác nhận bên cho thuê đứng tên giấy chứng nhận"
+      ],
+      "text": "Biên bản không xác nhận bên cho thuê đứng tên giấy chứng nhận.",
+      "expected_ids": [],
+      "explanation": "Kiem tra phu dinh"
+    },
+    {
+      "id": "E42-046",
+      "type": "mixed_topic",
+      "focus_id": "lessor_identity",
+      "passages": [
+        "Chủ nhà đứng tên hóa đơn máy giặt, không có giấy tờ về quyền đối với căn"
+      ],
+      "text": "Chủ nhà đứng tên hóa đơn máy giặt, không có giấy tờ về quyền đối với căn.",
+      "expected_ids": [],
+      "explanation": "Kiem tra nhieu chu de"
+    },
+    {
+      "id": "E42-047",
+      "type": "cross_clause",
+      "focus_id": "lessor_identity",
+      "passages": [
+        "Mục chủ nhà ghi người A và dẫn phụ lục",
+        "Phụ lục ủy quyền người B ký cho thuê căn đã nêu"
+      ],
+      "text": "Mục chủ nhà ghi người A và dẫn phụ lục. Phụ lục ủy quyền người B ký cho thuê căn đã nêu.",
+      "expected_ids": [
+        "lessor_identity"
+      ],
+      "explanation": "Bang chung nam o nhieu doan"
+    },
+    {
+      "id": "E42-048",
+      "type": "paraphrased",
+      "focus_id": "lessor_identity",
+      "passages": [
+        "Người cho thuê ký với danh nghĩa đại diện theo ủy quyền, sổ hồng đứng tên người khác"
+      ],
+      "text": "Người cho thuê ký với danh nghĩa đại diện theo ủy quyền, sổ hồng đứng tên người khác.",
+      "expected_ids": [
+        "lessor_identity"
+      ],
+      "explanation": "Bien the cach dien dat"
+    },
+    {
+      "id": "E42-049",
+      "type": "ambiguous",
+      "focus_id": "lessor_identity",
+      "passages": [
+        "Tài khoản nhận tiền có tên nhưng không có người ký hoặc giấy tờ"
+      ],
+      "text": "Tài khoản nhận tiền có tên nhưng không có người ký hoặc giấy tờ.",
+      "expected_ids": [],
+      "explanation": "Thieu du kien"
+    },
+    {
+      "id": "E42-050",
+      "type": "positive",
+      "focus_id": "co_owner_consent",
+      "passages": [
+        "Hai người đồng sở hữu căn nhà, văn bản đồng ý chỉ nêu tầng trệt nhưng hợp đồng thuê cả nhà"
+      ],
+      "text": "Hai người đồng sở hữu căn nhà, văn bản đồng ý chỉ nêu tầng trệt nhưng hợp đồng thuê cả nhà.",
+      "expected_ids": [
+        "co_owner_consent"
+      ],
+      "explanation": "Co tinh tiet truc tiep"
+    },
+    {
+      "id": "E42-051",
+      "type": "negative",
+      "focus_id": "co_owner_consent",
+      "passages": [
+        "Hai người ở chung và cùng nhận chìa"
+      ],
+      "text": "Hai người ở chung và cùng nhận chìa.",
+      "expected_ids": [],
+      "explanation": "Doi chung ro"
+    },
+    {
+      "id": "E42-052",
+      "type": "negation",
+      "focus_id": "co_owner_consent",
+      "passages": [
+        "Giấy chứng nhận ghi căn nhà không phải tài sản chung"
+      ],
+      "text": "Giấy chứng nhận ghi căn nhà không phải tài sản chung.",
+      "expected_ids": [],
+      "explanation": "Kiem tra phu dinh"
+    },
+    {
+      "id": "E42-053",
+      "type": "mixed_topic",
+      "focus_id": "co_owner_consent",
+      "passages": [
+        "Hành lang là khu vực chung, còn căn thuê do hai người cùng đứng tên nhưng một người ký"
+      ],
+      "text": "Hành lang là khu vực chung, còn căn thuê do hai người cùng đứng tên nhưng một người ký.",
+      "expected_ids": [
+        "co_owner_consent"
+      ],
+      "explanation": "Kiem tra nhieu chu de"
+    },
+    {
+      "id": "E42-054",
+      "type": "cross_clause",
+      "focus_id": "co_owner_consent",
+      "passages": [
+        "Hợp đồng thuê cả căn dẫn Điều 8",
+        "Điều 8 ghi hai người cùng đứng tên, thư đồng ý chỉ ghi một phòng"
+      ],
+      "text": "Hợp đồng thuê cả căn dẫn Điều 8. Điều 8 ghi hai người cùng đứng tên, thư đồng ý chỉ ghi một phòng.",
+      "expected_ids": [
+        "co_owner_consent"
+      ],
+      "explanation": "Bang chung nam o nhieu doan"
+    },
+    {
+      "id": "E42-055",
+      "type": "paraphrased",
+      "focus_id": "co_owner_consent",
+      "passages": [
+        "Căn nhà có hai người cùng đứng tên, chỉ một người ký cho thuê"
+      ],
+      "text": "Căn nhà có hai người cùng đứng tên, chỉ một người ký cho thuê.",
+      "expected_ids": [
+        "co_owner_consent"
+      ],
+      "explanation": "Bien the cach dien dat"
+    },
+    {
+      "id": "E42-056",
+      "type": "ambiguous",
+      "focus_id": "co_owner_consent",
+      "passages": [
+        "Có hai chữ ký không ghi vai trò"
+      ],
+      "text": "Có hai chữ ký không ghi vai trò.",
+      "expected_ids": [],
+      "explanation": "Thieu du kien"
+    },
+    {
+      "id": "E42-057",
+      "type": "positive",
+      "focus_id": "sublease_scope",
+      "passages": [
+        "Người thuê được cho thuê lại phòng sau, hợp đồng mới ghi cả hai phòng"
+      ],
+      "text": "Người thuê được cho thuê lại phòng sau, hợp đồng mới ghi cả hai phòng.",
+      "expected_ids": [
+        "sublease_scope"
+      ],
+      "explanation": "Co tinh tiet truc tiep"
+    },
+    {
+      "id": "E42-058",
+      "type": "negative",
+      "focus_id": "sublease_scope",
+      "passages": [
+        "Chủ nhà giao thêm một chìa để khách đến thăm"
+      ],
+      "text": "Chủ nhà giao thêm một chìa để khách đến thăm.",
+      "expected_ids": [],
+      "explanation": "Doi chung ro"
+    },
+    {
+      "id": "E42-059",
+      "type": "negation",
+      "focus_id": "sublease_scope",
+      "passages": [
+        "Bên thuê không được cho thuê lại, không có giao dịch với người khác"
+      ],
+      "text": "Bên thuê không được cho thuê lại, không có giao dịch với người khác.",
+      "expected_ids": [],
+      "explanation": "Kiem tra phu dinh"
+    },
+    {
+      "id": "E42-060",
+      "type": "mixed_topic",
+      "focus_id": "sublease_scope",
+      "passages": [
+        "Hợp đồng cấm cho thuê lại chỗ đỗ xe, còn cho thuê lại phòng sau được phép nhưng giấy cho người mới ghi cả tầng"
+      ],
+      "text": "Hợp đồng cấm cho thuê lại chỗ đỗ xe, còn cho thuê lại phòng sau được phép nhưng giấy cho người mới ghi cả tầng.",
+      "expected_ids": [
+        "sublease_scope"
+      ],
+      "explanation": "Kiem tra nhieu chu de"
+    },
+    {
+      "id": "E42-061",
+      "type": "cross_clause",
+      "focus_id": "sublease_scope",
+      "passages": [
+        "Điều 2 của hợp đồng thuê gốc hết tháng tư",
+        "Phụ lục ghi cho thuê lại phòng trên đến tháng sáu"
+      ],
+      "text": "Điều 2 của hợp đồng thuê gốc hết tháng tư. Phụ lục ghi cho thuê lại phòng trên đến tháng sáu.",
+      "expected_ids": [
+        "sublease_scope"
+      ],
+      "explanation": "Bang chung nam o nhieu doan"
+    },
+    {
+      "id": "E42-062",
+      "type": "paraphrased",
+      "focus_id": "sublease_scope",
+      "passages": [
+        "Bên thuê cho bên thứ ba thuê phòng để ở, giấy đồng ý chỉ nêu phòng bên cạnh"
+      ],
+      "text": "Bên thuê cho bên thứ ba thuê phòng để ở, giấy đồng ý chỉ nêu phòng bên cạnh.",
+      "expected_ids": [
+        "sublease_scope"
+      ],
+      "explanation": "Bien the cach dien dat"
+    },
+    {
+      "id": "E42-063",
+      "type": "ambiguous",
+      "focus_id": "sublease_scope",
+      "passages": [
+        "Phụ lục nói có người ở ghép, không nêu giao dịch"
+      ],
+      "text": "Phụ lục nói có người ở ghép, không nêu giao dịch.",
+      "expected_ids": [],
+      "explanation": "Thieu du kien"
+    },
+    {
+      "id": "E42-064",
+      "type": "positive",
+      "focus_id": "wear_baseline",
+      "passages": [
+        "Ảnh lúc nhận đã có vết sàn xước nhưng khi trả bị tính thay sàn vì hao mòn tự nhiên"
+      ],
+      "text": "Ảnh lúc nhận đã có vết sàn xước nhưng khi trả bị tính thay sàn vì hao mòn tự nhiên.",
+      "expected_ids": [
+        "wear_baseline"
+      ],
+      "explanation": "Co tinh tiet truc tiep"
+    },
+    {
+      "id": "E42-065",
+      "type": "negative",
+      "focus_id": "wear_baseline",
+      "passages": [
+        "Thay bóng đèn theo lựa chọn màu của người thuê"
+      ],
+      "text": "Thay bóng đèn theo lựa chọn màu của người thuê.",
+      "expected_ids": [],
+      "explanation": "Doi chung ro"
+    },
+    {
+      "id": "E42-066",
+      "type": "negation",
+      "focus_id": "wear_baseline",
+      "passages": [
+        "Không yêu cầu đền hao mòn tự nhiên khi trả nhà"
+      ],
+      "text": "Không yêu cầu đền hao mòn tự nhiên khi trả nhà.",
+      "expected_ids": [],
+      "explanation": "Kiem tra phu dinh"
+    },
+    {
+      "id": "E42-067",
+      "type": "mixed_topic",
+      "focus_id": "wear_baseline",
+      "passages": [
+        "Phiếu xe đạp ghi riêng, còn biên bản trả nhà yêu cầu khôi phục nguyên trạng mặt sàn đã xước lúc nhận"
+      ],
+      "text": "Phiếu xe đạp ghi riêng, còn biên bản trả nhà yêu cầu khôi phục nguyên trạng mặt sàn đã xước lúc nhận.",
+      "expected_ids": [
+        "wear_baseline"
+      ],
+      "explanation": "Kiem tra nhieu chu de"
+    },
+    {
+      "id": "E42-068",
+      "type": "cross_clause",
+      "focus_id": "wear_baseline",
+      "passages": [
+        "Ảnh đầu kỳ ghi vết sàn phòng sau có sẵn",
+        "Điều trả nhà ghi chi phí thay ván tại cùng vị trí"
+      ],
+      "text": "Ảnh đầu kỳ ghi vết sàn phòng sau có sẵn. Điều trả nhà ghi chi phí thay ván tại cùng vị trí.",
+      "expected_ids": [
+        "wear_baseline"
+      ],
+      "explanation": "Bang chung nam o nhieu doan"
+    },
+    {
+      "id": "E42-069",
+      "type": "paraphrased",
+      "focus_id": "wear_baseline",
+      "passages": [
+        "Lúc nhận vách đã bạc màu, biên bản bàn giao lại tính tiền sơn mới"
+      ],
+      "text": "Lúc nhận vách đã bạc màu, biên bản bàn giao lại tính tiền sơn mới.",
+      "expected_ids": [
+        "wear_baseline"
+      ],
+      "explanation": "Bien the cach dien dat"
+    },
+    {
+      "id": "E42-070",
+      "type": "ambiguous",
+      "focus_id": "wear_baseline",
+      "passages": [
+        "Chỉ có ảnh vết xước nhưng thiếu ngày và vị trí"
+      ],
+      "text": "Chỉ có ảnh vết xước nhưng thiếu ngày và vị trí.",
+      "expected_ids": [],
+      "explanation": "Thieu du kien"
+    },
+    {
+      "id": "E42-071",
+      "type": "positive",
+      "focus_id": "repair_reimbursement",
+      "passages": [
+        "Sau khi thông báo sửa chữa không có phản hồi, người thuê ứng tiền sửa ống nước và yêu cầu hoàn trả chi phí"
+      ],
+      "text": "Sau khi thông báo sửa chữa không có phản hồi, người thuê ứng tiền sửa ống nước và yêu cầu hoàn trả chi phí.",
+      "expected_ids": [
+        "repair_reimbursement"
+      ],
+      "explanation": "Co tinh tiet truc tiep"
+    },
+    {
+      "id": "E42-072",
+      "type": "negative",
+      "focus_id": "repair_reimbursement",
+      "passages": [
+        "Bên thuê báo lịch thay rèm tự chọn, chưa có đề nghị hoàn tiền"
+      ],
+      "text": "Bên thuê báo lịch thay rèm tự chọn, chưa có đề nghị hoàn tiền.",
+      "expected_ids": [],
+      "explanation": "Doi chung ro"
+    },
+    {
+      "id": "E42-073",
+      "type": "negation",
+      "focus_id": "repair_reimbursement",
+      "passages": [
+        "Văn bản không xác định ai được quyền yêu cầu hoàn trả chi phí sửa chữa"
+      ],
+      "text": "Văn bản không xác định ai được quyền yêu cầu hoàn trả chi phí sửa chữa.",
+      "expected_ids": [],
+      "explanation": "Kiem tra phu dinh"
+    },
+    {
+      "id": "E42-074",
+      "type": "mixed_topic",
+      "focus_id": "repair_reimbursement",
+      "passages": [
+        "Chi phí sửa chữa xe ghi riêng, căn thuê cần sửa chữa khẩn cấp và bên thuê đã gửi hóa đơn yêu cầu thanh toán lại"
+      ],
+      "text": "Chi phí sửa chữa xe ghi riêng, căn thuê cần sửa chữa khẩn cấp và bên thuê đã gửi hóa đơn yêu cầu thanh toán lại.",
+      "expected_ids": [
+        "repair_reimbursement"
+      ],
+      "explanation": "Kiem tra nhieu chu de"
+    },
+    {
+      "id": "E42-075",
+      "type": "cross_clause",
+      "focus_id": "repair_reimbursement",
+      "passages": [
+        "Điều 6 nói bảo trì ống nước",
+        "Điều 11 quy định thanh toán lại cho người đã ứng sau khi báo chủ nhà"
+      ],
+      "text": "Điều 6 nói bảo trì ống nước. Điều 11 quy định thanh toán lại cho người đã ứng sau khi báo chủ nhà.",
+      "expected_ids": [
+        "repair_reimbursement"
+      ],
+      "explanation": "Bang chung nam o nhieu doan"
+    },
+    {
+      "id": "E42-076",
+      "type": "paraphrased",
+      "focus_id": "repair_reimbursement",
+      "passages": [
+        "Người thuê gọi thợ xử lý ống vỡ rồi chủ nhà hoàn lại tiền sửa"
+      ],
+      "text": "Người thuê gọi thợ xử lý ống vỡ rồi chủ nhà hoàn lại tiền sửa.",
+      "expected_ids": [
+        "repair_reimbursement"
+      ],
+      "explanation": "Bien the cach dien dat"
+    },
+    {
+      "id": "E42-077",
+      "type": "ambiguous",
+      "focus_id": "repair_reimbursement",
+      "passages": [
+        "Người thuê hỏi có gọi thợ được không, chưa có thông báo hoặc chi phí"
+      ],
+      "text": "Người thuê hỏi có gọi thợ được không, chưa có thông báo hoặc chi phí.",
+      "expected_ids": [],
+      "explanation": "Thieu du kien"
+    },
+    {
+      "id": "E42-078",
+      "type": "positive",
+      "focus_id": "repair_disruption",
+      "passages": [
+        "Bảo trì mái làm căn nhà không sử dụng được hai tuần nhưng lịch thu vẫn tính cả tháng"
+      ],
+      "text": "Bảo trì mái làm căn nhà không sử dụng được hai tuần nhưng lịch thu vẫn tính cả tháng.",
+      "expected_ids": [
+        "repair_disruption"
+      ],
+      "explanation": "Co tinh tiet truc tiep"
+    },
+    {
+      "id": "E42-079",
+      "type": "negative",
+      "focus_id": "repair_disruption",
+      "passages": [
+        "Sửa đèn sân trong một giờ, căn thuê vẫn dùng bình thường"
+      ],
+      "text": "Sửa đèn sân trong một giờ, căn thuê vẫn dùng bình thường.",
+      "expected_ids": [],
+      "explanation": "Doi chung ro"
+    },
+    {
+      "id": "E42-080",
+      "type": "negation",
+      "focus_id": "repair_disruption",
+      "passages": [
+        "Việc cải tạo không làm gián đoạn sử dụng nhà"
+      ],
+      "text": "Việc cải tạo không làm gián đoạn sử dụng nhà.",
+      "expected_ids": [],
+      "explanation": "Kiem tra phu dinh"
+    },
+    {
+      "id": "E42-081",
+      "type": "mixed_topic",
+      "focus_id": "repair_disruption",
+      "passages": [
+        "Bảo trì xe làm gián đoạn lối xe nhưng người thuê vẫn ở căn hộ bình thường"
+      ],
+      "text": "Bảo trì xe làm gián đoạn lối xe nhưng người thuê vẫn ở căn hộ bình thường.",
+      "expected_ids": [],
+      "explanation": "Kiem tra nhieu chu de"
+    },
+    {
+      "id": "E42-082",
+      "type": "cross_clause",
+      "focus_id": "repair_disruption",
+      "passages": [
+        "Điều 4 quy định sửa chữa tầng trên",
+        "Điều 9 yêu cầu chuyển chỗ ở mười ngày và vẫn tính tiền thuê cả kỳ"
+      ],
+      "text": "Điều 4 quy định sửa chữa tầng trên. Điều 9 yêu cầu chuyển chỗ ở mười ngày và vẫn tính tiền thuê cả kỳ.",
+      "expected_ids": [
+        "repair_disruption"
+      ],
+      "explanation": "Bang chung nam o nhieu doan"
+    },
+    {
+      "id": "E42-083",
+      "type": "paraphrased",
+      "focus_id": "repair_disruption",
+      "passages": [
+        "Thi công làm căn không thể ở, người thuê đã nộp đủ tháng"
+      ],
+      "text": "Thi công làm căn không thể ở, người thuê đã nộp đủ tháng.",
+      "expected_ids": [
+        "repair_disruption"
+      ],
+      "explanation": "Bien the cach dien dat"
+    },
+    {
+      "id": "E42-084",
+      "type": "ambiguous",
+      "focus_id": "repair_disruption",
+      "passages": [
+        "Thông báo có thi công mà chưa nêu căn hay thời gian bị ảnh hưởng"
+      ],
+      "text": "Thông báo có thi công mà chưa nêu căn hay thời gian bị ảnh hưởng.",
+      "expected_ids": [],
+      "explanation": "Thieu du kien"
+    },
+    {
+      "id": "E42-085",
+      "type": "positive",
+      "focus_id": "rent_increase",
+      "passages": [
+        "Điều giá cố định mười hai tháng nhưng điều khác cho chủ nhà điều chỉnh giá thuê bất kỳ tháng nào"
+      ],
+      "text": "Điều giá cố định mười hai tháng nhưng điều khác cho chủ nhà điều chỉnh giá thuê bất kỳ tháng nào.",
+      "expected_ids": [
+        "rent_increase"
+      ],
+      "explanation": "Co tinh tiet truc tiep"
+    },
+    {
+      "id": "E42-086",
+      "type": "negative",
+      "focus_id": "rent_increase",
+      "passages": [
+        "Mức thuê tháng sau là báo giá lần đầu cho căn B chưa có hợp đồng"
+      ],
+      "text": "Mức thuê tháng sau là báo giá lần đầu cho căn B chưa có hợp đồng.",
+      "expected_ids": [],
+      "explanation": "Doi chung ro"
+    },
+    {
+      "id": "E42-087",
+      "type": "negation",
+      "focus_id": "rent_increase",
+      "passages": [
+        "Chủ nhà không được tăng giá thuê trong kỳ đã ký"
+      ],
+      "text": "Chủ nhà không được tăng giá thuê trong kỳ đã ký.",
+      "expected_ids": [],
+      "explanation": "Kiem tra phu dinh"
+    },
+    {
+      "id": "E42-088",
+      "type": "mixed_topic",
+      "focus_id": "rent_increase",
+      "passages": [
+        "Hóa đơn nội thất có giá mới, còn chủ nhà ấn định tiền nhà giữa kỳ cho chính căn đang thuê"
+      ],
+      "text": "Hóa đơn nội thất có giá mới, còn chủ nhà ấn định tiền nhà giữa kỳ cho chính căn đang thuê.",
+      "expected_ids": [
+        "rent_increase"
+      ],
+      "explanation": "Kiem tra nhieu chu de"
+    },
+    {
+      "id": "E42-089",
+      "type": "cross_clause",
+      "focus_id": "rent_increase",
+      "passages": [
+        "Điều 4 giữ giá sáu tháng",
+        "Phụ lục ghi điều chỉnh giá thuê từ tháng thứ ba"
+      ],
+      "text": "Điều 4 giữ giá sáu tháng. Phụ lục ghi điều chỉnh giá thuê từ tháng thứ ba.",
+      "expected_ids": [
+        "rent_increase"
+      ],
+      "explanation": "Bang chung nam o nhieu doan"
+    },
+    {
+      "id": "E42-090",
+      "type": "paraphrased",
+      "focus_id": "rent_increase",
+      "passages": [
+        "Chủ nhà được tự ấn định tiền nhà vào đầu kỳ tiếp theo"
+      ],
+      "text": "Chủ nhà được tự ấn định tiền nhà vào đầu kỳ tiếp theo.",
+      "expected_ids": [
+        "rent_increase"
+      ],
+      "explanation": "Bien the cach dien dat"
+    },
+    {
+      "id": "E42-091",
+      "type": "ambiguous",
+      "focus_id": "rent_increase",
+      "passages": [
+        "Ảnh quảng cáo ghi mức thuê tháng sau nhưng chưa rõ căn hoặc kỳ cũ"
+      ],
+      "text": "Ảnh quảng cáo ghi mức thuê tháng sau nhưng chưa rõ căn hoặc kỳ cũ.",
+      "expected_ids": [],
+      "explanation": "Thieu du kien"
+    },
+    {
+      "id": "E42-092",
+      "type": "positive",
+      "focus_id": "utility_service_fees",
+      "passages": [
+        "Giá đã gồm phí quản lý nhưng hóa đơn tháng lại thu riêng cùng khoản"
+      ],
+      "text": "Giá đã gồm phí quản lý nhưng hóa đơn tháng lại thu riêng cùng khoản.",
+      "expected_ids": [
+        "utility_service_fees"
+      ],
+      "explanation": "Co tinh tiet truc tiep"
+    },
+    {
+      "id": "E42-093",
+      "type": "negative",
+      "focus_id": "utility_service_fees",
+      "passages": [
+        "Mặt bằng có chỗ để xe khách nhưng không có thỏa thuận thu phí"
+      ],
+      "text": "Mặt bằng có chỗ để xe khách nhưng không có thỏa thuận thu phí.",
+      "expected_ids": [],
+      "explanation": "Doi chung ro"
+    },
+    {
+      "id": "E42-094",
+      "type": "negation",
+      "focus_id": "utility_service_fees",
+      "passages": [
+        "Bên thuê không phải trả phí dịch vụ cho ban quản lý"
+      ],
+      "text": "Bên thuê không phải trả phí dịch vụ cho ban quản lý.",
+      "expected_ids": [],
+      "explanation": "Kiem tra phu dinh"
+    },
+    {
+      "id": "E42-095",
+      "type": "mixed_topic",
+      "focus_id": "utility_service_fees",
+      "passages": [
+        "Phí dịch vụ môi giới thuộc giao dịch riêng, còn tiền điện của căn thuê tính trùng ở hai hóa đơn"
+      ],
+      "text": "Phí dịch vụ môi giới thuộc giao dịch riêng, còn tiền điện của căn thuê tính trùng ở hai hóa đơn.",
+      "expected_ids": [
+        "utility_service_fees"
+      ],
+      "explanation": "Kiem tra nhieu chu de"
+    },
+    {
+      "id": "E42-096",
+      "type": "cross_clause",
+      "focus_id": "utility_service_fees",
+      "passages": [
+        "Điều 3 ghi phí quản lý đã gồm giá thuê",
+        "Phụ lục 2 thu cùng phí tháng đó"
+      ],
+      "text": "Điều 3 ghi phí quản lý đã gồm giá thuê. Phụ lục 2 thu cùng phí tháng đó.",
+      "expected_ids": [
+        "utility_service_fees"
+      ],
+      "explanation": "Bang chung nam o nhieu doan"
+    },
+    {
+      "id": "E42-097",
+      "type": "paraphrased",
+      "focus_id": "utility_service_fees",
+      "passages": [
+        "Chi phí điện nước được chia từ đồng hồ tổng theo số căn"
+      ],
+      "text": "Chi phí điện nước được chia từ đồng hồ tổng theo số căn.",
+      "expected_ids": [
+        "utility_service_fees"
+      ],
+      "explanation": "Bien the cach dien dat"
+    },
+    {
+      "id": "E42-098",
+      "type": "ambiguous",
+      "focus_id": "utility_service_fees",
+      "passages": [
+        "Tin nhắn ghi thu phí nhưng thiếu tên dịch vụ và kỳ"
+      ],
+      "text": "Tin nhắn ghi thu phí nhưng thiếu tên dịch vụ và kỳ.",
+      "expected_ids": [],
+      "explanation": "Thieu du kien"
+    },
+    {
+      "id": "E42-099",
+      "type": "positive",
+      "focus_id": "tax_incidence",
+      "passages": [
+        "Giá thuê đã bao gồm thuế, điều hóa đơn lại yêu cầu bên thuê nộp thay ngoài giá"
+      ],
+      "text": "Giá thuê đã bao gồm thuế, điều hóa đơn lại yêu cầu bên thuê nộp thay ngoài giá.",
+      "expected_ids": [
+        "tax_incidence"
+      ],
+      "explanation": "Co tinh tiet truc tiep"
+    },
+    {
+      "id": "E42-100",
+      "type": "negative",
+      "focus_id": "tax_incidence",
+      "passages": [
+        "Phiếu giao đồ không nêu giá thuê hoặc thuế"
+      ],
+      "text": "Phiếu giao đồ không nêu giá thuê hoặc thuế.",
+      "expected_ids": [],
+      "explanation": "Doi chung ro"
+    },
+    {
+      "id": "E42-101",
+      "type": "negation",
+      "focus_id": "tax_incidence",
+      "passages": [
+        "Điều này không yêu cầu bên thuê nộp thay thuế cho chủ nhà"
+      ],
+      "text": "Điều này không yêu cầu bên thuê nộp thay thuế cho chủ nhà.",
+      "expected_ids": [],
+      "explanation": "Kiem tra phu dinh"
+    },
+    {
+      "id": "E42-102",
+      "type": "mixed_topic",
+      "focus_id": "tax_incidence",
+      "passages": [
+        "Hóa đơn mua két sắt ghi đã bao gồm thuế, bảng giá thuê nằm kế bên nhưng độc lập"
+      ],
+      "text": "Hóa đơn mua két sắt ghi đã bao gồm thuế, bảng giá thuê nằm kế bên nhưng độc lập.",
+      "expected_ids": [],
+      "explanation": "Kiem tra nhieu chu de"
+    },
+    {
+      "id": "E42-103",
+      "type": "cross_clause",
+      "focus_id": "tax_incidence",
+      "passages": [
+        "Điều 3 ghi giá thuê đã bao gồm thuế",
+        "Điều 7 yêu cầu nộp thay và không nêu hồ sơ chủ nhà cung cấp"
+      ],
+      "text": "Điều 3 ghi giá thuê đã bao gồm thuế. Điều 7 yêu cầu nộp thay và không nêu hồ sơ chủ nhà cung cấp.",
+      "expected_ids": [
+        "tax_incidence"
+      ],
+      "explanation": "Bang chung nam o nhieu doan"
+    },
+    {
+      "id": "E42-104",
+      "type": "paraphrased",
+      "focus_id": "tax_incidence",
+      "passages": [
+        "Giá là số chủ nhà thực nhận, đơn vị thuê kê khai thay phần thuế phát sinh"
+      ],
+      "text": "Giá là số chủ nhà thực nhận, đơn vị thuê kê khai thay phần thuế phát sinh.",
+      "expected_ids": [
+        "tax_incidence"
+      ],
+      "explanation": "Bien the cach dien dat"
+    },
+    {
+      "id": "E42-105",
+      "type": "ambiguous",
+      "focus_id": "tax_incidence",
+      "passages": [
+        "Chỉ ghi thuế theo quy định, chưa có giá hoặc phân bổ hồ sơ"
+      ],
+      "text": "Chỉ ghi thuế theo quy định, chưa có giá hoặc phân bổ hồ sơ.",
+      "expected_ids": [],
+      "explanation": "Thieu du kien"
+    },
+    {
+      "id": "E42-106",
+      "type": "positive",
+      "focus_id": "overlapping_remedies",
+      "passages": [
+        "Cùng kỳ trả muộn chịu lãi chậm trả đồng thời chịu khoản phạt vi phạm riêng"
+      ],
+      "text": "Cùng kỳ trả muộn chịu lãi chậm trả đồng thời chịu khoản phạt vi phạm riêng.",
+      "expected_ids": [
+        "overlapping_remedies"
+      ],
+      "explanation": "Co tinh tiet truc tiep"
+    },
+    {
+      "id": "E42-107",
+      "type": "negative",
+      "focus_id": "overlapping_remedies",
+      "passages": [
+        "Phạt trả muộn và bồi thường vỡ kính phát sinh từ hai việc khác nhau"
+      ],
+      "text": "Phạt trả muộn và bồi thường vỡ kính phát sinh từ hai việc khác nhau.",
+      "expected_ids": [],
+      "explanation": "Doi chung ro"
+    },
+    {
+      "id": "E42-108",
+      "type": "negation",
+      "focus_id": "overlapping_remedies",
+      "passages": [
+        "Hợp đồng không cho cộng dồn phạt vi phạm và bồi thường cho cùng lần"
+      ],
+      "text": "Hợp đồng không cho cộng dồn phạt vi phạm và bồi thường cho cùng lần.",
+      "expected_ids": [],
+      "explanation": "Kiem tra phu dinh"
+    },
+    {
+      "id": "E42-109",
+      "type": "mixed_topic",
+      "focus_id": "overlapping_remedies",
+      "passages": [
+        "Tiền phạt một triệu cấn trừ tiền cọc và không phát sinh khoản thứ hai"
+      ],
+      "text": "Tiền phạt một triệu cấn trừ tiền cọc và không phát sinh khoản thứ hai.",
+      "expected_ids": [],
+      "explanation": "Kiem tra nhieu chu de"
+    },
+    {
+      "id": "E42-110",
+      "type": "cross_clause",
+      "focus_id": "overlapping_remedies",
+      "passages": [
+        "Điều 5 phạt vi phạm cho lần trả muộn",
+        "Điều 8 nói khoản phạt đó cộng dồn với bồi thường cùng kỳ"
+      ],
+      "text": "Điều 5 phạt vi phạm cho lần trả muộn. Điều 8 nói khoản phạt đó cộng dồn với bồi thường cùng kỳ.",
+      "expected_ids": [
+        "overlapping_remedies"
+      ],
+      "explanation": "Bang chung nam o nhieu doan"
+    },
+    {
+      "id": "E42-111",
+      "type": "paraphrased",
+      "focus_id": "overlapping_remedies",
+      "passages": [
+        "Khoản phạt trả trễ được ghi có và cùng hành vi còn chịu lãi chậm trả riêng"
+      ],
+      "text": "Khoản phạt trả trễ được ghi có và cùng hành vi còn chịu lãi chậm trả riêng.",
+      "expected_ids": [
+        "overlapping_remedies"
+      ],
+      "explanation": "Bien the cach dien dat"
+    },
+    {
+      "id": "E42-112",
+      "type": "ambiguous",
+      "focus_id": "overlapping_remedies",
+      "passages": [
+        "Hai dòng tiền không ghi căn cứ hay sự kiện"
+      ],
+      "text": "Hai dòng tiền không ghi căn cứ hay sự kiện.",
+      "expected_ids": [],
+      "explanation": "Thieu du kien"
+    },
+    {
+      "id": "E42-113",
+      "type": "positive",
+      "focus_id": "return_milestones",
+      "passages": [
+        "Trả nhà ngày mười nhưng giao chìa khóa ngày mười hai, biên bản muộn một ngày"
+      ],
+      "text": "Trả nhà ngày mười nhưng giao chìa khóa ngày mười hai, biên bản muộn một ngày.",
+      "expected_ids": [
+        "return_milestones"
+      ],
+      "explanation": "Co tinh tiet truc tiep"
+    },
+    {
+      "id": "E42-114",
+      "type": "negative",
+      "focus_id": "return_milestones",
+      "passages": [
+        "Biên bản nhận nhà đầu kỳ ghi số công tơ và chìa khóa"
+      ],
+      "text": "Biên bản nhận nhà đầu kỳ ghi số công tơ và chìa khóa.",
+      "expected_ids": [],
+      "explanation": "Doi chung ro"
+    },
+    {
+      "id": "E42-115",
+      "type": "negation",
+      "focus_id": "return_milestones",
+      "passages": [
+        "Không tính phạt chậm bàn giao nếu chỉ chờ chữ ký bên nhận"
+      ],
+      "text": "Không tính phạt chậm bàn giao nếu chỉ chờ chữ ký bên nhận.",
+      "expected_ids": [],
+      "explanation": "Kiem tra phu dinh"
+    },
+    {
+      "id": "E42-116",
+      "type": "mixed_topic",
+      "focus_id": "return_milestones",
+      "passages": [
+        "Thẻ xe đầu kỳ đã cấp, khi trả nhà biên bản và chìa khóa ghi hai ngày khác nhau"
+      ],
+      "text": "Thẻ xe đầu kỳ đã cấp, khi trả nhà biên bản và chìa khóa ghi hai ngày khác nhau.",
+      "expected_ids": [
+        "return_milestones"
+      ],
+      "explanation": "Kiem tra nhieu chu de"
+    },
+    {
+      "id": "E42-117",
+      "type": "cross_clause",
+      "focus_id": "return_milestones",
+      "passages": [
+        "Điều 2 ghi trả nhà theo Điều 8",
+        "Điều 8 có ngày giao chìa và ngày ký khác nhau"
+      ],
+      "text": "Điều 2 ghi trả nhà theo Điều 8. Điều 8 có ngày giao chìa và ngày ký khác nhau.",
+      "expected_ids": [
+        "return_milestones"
+      ],
+      "explanation": "Bang chung nam o nhieu doan"
+    },
+    {
+      "id": "E42-118",
+      "type": "paraphrased",
+      "focus_id": "return_milestones",
+      "passages": [
+        "Giao lại phòng cùng thẻ ra vào, biên bản hẹn ký hôm sau"
+      ],
+      "text": "Giao lại phòng cùng thẻ ra vào, biên bản hẹn ký hôm sau.",
+      "expected_ids": [
+        "return_milestones"
+      ],
+      "explanation": "Bien the cach dien dat"
+    },
+    {
+      "id": "E42-119",
+      "type": "ambiguous",
+      "focus_id": "return_milestones",
+      "passages": [
+        "Một bên nói đã dọn nhưng chưa rõ có giao chìa"
+      ],
+      "text": "Một bên nói đã dọn nhưng chưa rõ có giao chìa.",
+      "expected_ids": [],
+      "explanation": "Thieu du kien"
+    },
+    {
+      "id": "E42-120",
+      "type": "positive",
+      "focus_id": "annex_conflict",
+      "passages": [
+        "Phụ lục thay thế giá thuê từ tháng tư nhưng bảng thu tháng tư giữ giá cũ"
+      ],
+      "text": "Phụ lục thay thế giá thuê từ tháng tư nhưng bảng thu tháng tư giữ giá cũ.",
+      "expected_ids": [
+        "annex_conflict"
+      ],
+      "explanation": "Co tinh tiet truc tiep"
+    },
+    {
+      "id": "E42-121",
+      "type": "negative",
+      "focus_id": "annex_conflict",
+      "passages": [
+        "Phụ lục chỉ đổi số điện thoại liên hệ"
+      ],
+      "text": "Phụ lục chỉ đổi số điện thoại liên hệ.",
+      "expected_ids": [],
+      "explanation": "Doi chung ro"
+    },
+    {
+      "id": "E42-122",
+      "type": "negation",
+      "focus_id": "annex_conflict",
+      "passages": [
+        "Phụ lục không thay thế giá thuê hoặc tiền cọc"
+      ],
+      "text": "Phụ lục không thay thế giá thuê hoặc tiền cọc.",
+      "expected_ids": [],
+      "explanation": "Kiem tra phu dinh"
+    },
+    {
+      "id": "E42-123",
+      "type": "mixed_topic",
+      "focus_id": "annex_conflict",
+      "passages": [
+        "Phụ lục sửa phí đỗ xe kỳ sau nhưng bảng kỳ trước đúng giá cũ"
+      ],
+      "text": "Phụ lục sửa phí đỗ xe kỳ sau nhưng bảng kỳ trước đúng giá cũ.",
+      "expected_ids": [],
+      "explanation": "Kiem tra nhieu chu de"
+    },
+    {
+      "id": "E42-124",
+      "type": "cross_clause",
+      "focus_id": "annex_conflict",
+      "passages": [
+        "Hợp đồng chính ghi phí quản lý đã gồm giá thuê",
+        "Phụ lục 2",
+        "Dòng dưới tiêu đề thay thế mức phí quản lý ngay kỳ này"
+      ],
+      "text": "Hợp đồng chính ghi phí quản lý đã gồm giá thuê. Phụ lục 2. Dòng dưới tiêu đề thay thế mức phí quản lý ngay kỳ này.",
+      "expected_ids": [
+        "annex_conflict"
+      ],
+      "explanation": "Bang chung nam o nhieu doan"
+    },
+    {
+      "id": "E42-125",
+      "type": "paraphrased",
+      "focus_id": "annex_conflict",
+      "passages": [
+        "Văn bản bổ sung sửa đổi tiền thuê, bảng thanh toán cùng kỳ ghi mức cũ"
+      ],
+      "text": "Văn bản bổ sung sửa đổi tiền thuê, bảng thanh toán cùng kỳ ghi mức cũ.",
+      "expected_ids": [
+        "annex_conflict"
+      ],
+      "explanation": "Bien the cach dien dat"
+    },
+    {
+      "id": "E42-126",
+      "type": "ambiguous",
+      "focus_id": "annex_conflict",
+      "passages": [
+        "Hai giá khác nhau nhưng thiếu ngày hoặc chữ ký"
+      ],
+      "text": "Hai giá khác nhau nhưng thiếu ngày hoặc chữ ký.",
+      "expected_ids": [],
+      "explanation": "Thieu du kien"
+    }
+  ]
+}

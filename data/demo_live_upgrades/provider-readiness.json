@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "local": {"endpoint": "127.0.0.1:11434", "configured_model": "qwen2.5:3b", "models_api_returned_configured_model": true},
+    "openrouter": {"endpoint": "openrouter.ai", "configured_model": "z-ai/glm-5.3-flash:nitro", "credential_available": true, "synthetic_chat_probe_succeeded": true}
+  },
+  "chosen_profile": "openrouter",
+  "initial_sandbox_probe": "WinError 10013",
+  "approved_probe_output": "provider_verified openrouter z-ai/glm-5.3-flash:nitro True",
+  "probe_input": "Reply with OK."
+}

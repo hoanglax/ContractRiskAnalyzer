@@ -28,7 +28,7 @@ def http_error(code, retry_after=None):
 
 class Retries(unittest.TestCase):
     def call(self, effects):
-        with mock.patch.object(llm.urllib.request, "urlopen", side_effect=effects) as up, \
+        with mock.patch.object(llm._OPENER, "open", side_effect=effects) as up, \
                 mock.patch.object(llm.time, "sleep") as sleep:
             try:
                 return llm.chat("t", [{"role": "user", "content": "x"}], cfg=CFG), up, sleep

@@ -1,0 +1,68 @@
+{
+  "strict_messages_checked": 8,
+  "messages_with_guidance": 0,
+  "runtime_matcher_calls": 0,
+  "candidate_rules_inspected_from_file": [
+    {
+      "id": "deposit_deductions",
+      "status": "draft",
+      "triggers": [
+        [
+          "khấu trừ tiền cọc",
+          "trừ vào cọc",
+          "cấn trừ tiền cọc"
+        ]
+      ],
+      "exclusions": []
+    },
+    {
+      "id": "deposit_forfeiture",
+      "status": "draft",
+      "triggers": [
+        [
+          "mất cọc",
+          "tịch thu tiền cọc",
+          "không hoàn cọc"
+        ]
+      ],
+      "exclusions": []
+    },
+    {
+      "id": "termination_notice_clock",
+      "status": "draft",
+      "triggers": [
+        [
+          "chấm dứt",
+          "thu hồi nhà"
+        ],
+        [
+          "thông báo",
+          "báo trước",
+          "khắc phục"
+        ]
+      ],
+      "exclusions": [
+        "chấm dứt hợp đồng môi giới"
+      ]
+    },
+    {
+      "id": "overlapping_remedies",
+      "status": "draft",
+      "triggers": [
+        [
+          "phạt vi phạm",
+          "bồi thường",
+          "lãi chậm trả"
+        ],
+        [
+          "mất cọc",
+          "khấu trừ",
+          "cộng dồn",
+          "đồng thời",
+          "cấn trừ"
+        ]
+      ],
+      "exclusions": []
+    }
+  ]
+}

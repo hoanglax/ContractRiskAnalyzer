@@ -66,10 +66,11 @@ details { margin-top: 4px } summary { cursor: pointer; font-size: 14px }
   <div class="sub">Bản demo: phát hiện điều khoản rủi ro, căn cứ pháp luật và khuyến nghị. Kết quả do mô hình tạo ra, chỉ mang tính tham khảo, không thay thế tư vấn pháp lý.</div>
 
   <section class="panel">
+    <p id="privacy">Đang tải thông tin xử lý dữ liệu…</p>
     <form id="form" class="upload">
       <p>TXT, DOCX, DOC hoặc PDF có lớp chữ. Không hỗ trợ PDF scan và ảnh.</p>
       <input id="file" type="file" accept=".pdf,.docx,.doc,.txt" required>
-      <button id="go" type="submit">Phân tích</button>
+      <button id="go" type="submit" disabled>Phân tích</button>
       <span id="elapsed" class="sub"></span>
     </form>
     <div id="steps" class="steps hidden"></div>
@@ -97,28 +98,48 @@ const ERR_VI = {
   empty: "Tệp rỗng.", too_large: "Tệp quá lớn.", unsupported_type: "Định dạng tệp chưa được hỗ trợ.",
   encrypted: "Tệp được đặt mật khẩu.", no_text: "Không đọc được nội dung chữ trong tệp.",
   conversion_failed: "Không chuyển đổi được tệp.", not_implemented: "Định dạng này chưa được hỗ trợ.",
+  interrupted: "Phiên bị gián đoạn. Hãy tải lại hợp đồng để thử lại.",
+  provider_unavailable: "Chưa cấu hình được dịch vụ mô hình.",
   llm_error: "Không kết nối được mô hình ngôn ngữ.", detection_failed: "Mô hình trả lời không đúng định dạng.",
   internal: "Lỗi hệ thống."
 };
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 let timer = null, started = 0;
+let processing = null, busy = false;
+
+fetch("/privacy").then(async r => {
+  if (!r.ok) throw new Error();
+  processing = await r.json();
+  const providers = processing.providers.filter(provider => provider.external).map(provider => provider.name);
+  const transfer = providers.length ? `Văn bản có thể được gửi đến ${providers.join(", ")} và nhà cung cấp mô hình của họ.`
+    : "Ứng dụng sử dụng dịch vụ mô hình trên máy này.";
+  $("privacy").textContent = (processing.available ? transfer : "Chưa cấu hình được dịch vụ mô hình. ") +
+    (processing.retention_days ? ` Tệp và kết quả được lưu trên máy và tự động xóa sau ${processing.retention_days} ngày kể từ khi kết thúc.`
+      : " Tệp và kết quả được giữ trên máy đến khi bạn xóa.") +
+    " Mở phiên trong giao diện chính để xóa. Việc xóa tại đây không ảnh hưởng đến bản sao ở nhà cung cấp bên ngoài.";
+  $("go").disabled = busy || !processing.available;
+}).catch(() => { $("privacy").textContent = "Không tải được thông tin xử lý dữ liệu. Hãy tải lại trang."; });
 
 $("form").addEventListener("submit", async e => {
   e.preventDefault();
   const f = $("file").files[0];
-  if (!f) return;
+  if (!f || busy || !processing?.available) return;
+  const external = processing.providers.some(provider => provider.external);
+  if (external && !window.confirm("Bạn đồng ý gửi hợp đồng đến nhà cung cấp bên ngoài được nêu ở trên?")) return;
   const body = new FormData();
   body.append("file", f);
   reset();
+  busy = true;
   $("go").disabled = true;
   try {
-    const r = await fetch("analyses", {method: "POST", body});
+    const r = await fetch("analyses", {method: "POST", body,
+      headers: external ? {"X-Contract-Processing": "external"} : {}});
     if (!r.ok) throw new Error((await r.json()).detail || `HTTP ${r.status}`);
     const {id} = await r.json();
     history.replaceState(null, "", `?id=${id}`);
     poll(id);
-  } catch (err) { showError(`Không gửi được tệp: ${err.message}`); $("go").disabled = false; }
+  } catch (err) { showError(`Không gửi được tệp: ${err.message}`); finish(); }
 });
 
 function reset() {
@@ -138,13 +159,13 @@ async function poll(id) {
   showSteps(rec);
   if (rec.status === "done") { render(rec); return finish(); }
   if (rec.status === "failed") {
-    showError(`${ERR_VI[rec.error.code] || "Phân tích thất bại."} (${rec.error.code}: ${rec.error.message})`);
+    showError(ERR_VI[rec.error.code] || "Phân tích thất bại.");
     return finish();
   }
   setTimeout(() => poll(id), 2500);
 }
 
-function finish() { clearInterval(timer); $("go").disabled = false; }
+function finish() { clearInterval(timer); busy = false; $("go").disabled = !processing?.available; }
 function showError(msg) { $("err").textContent = msg; $("err").classList.remove("hidden"); }
 
 function showSteps(rec) {
@@ -193,6 +214,7 @@ function render(rec) {
 function card(it) {
   const parties = [...new Set(it.risks.map(r => PARTY_VI[r.party]))].join(", ");
   const ex = it.explanation;
+  const verified = it.basis.filter(b => b.provenance?.status === "text_verified");
   const cons = [...new Set(it.risks.flatMap(r => r.consequences))];
   return `<div class="card ${it.severity}" id="c${it.n}">
     <div class="head"><span class="sev ${it.severity}">${SEV_VI[it.severity]}</span>
@@ -207,8 +229,11 @@ function card(it) {
             <div class="note">Chưa có giải thích tự động cho mục này.</div>`}
     ${it.kind !== "present" ? '<div class="note">Mục "còn thiếu" có thể sai nếu nội dung nằm ở phụ lục hoặc diễn đạt khác; hãy tự kiểm tra lại hợp đồng.</div>' : ""}
     <div class="label">Căn cứ pháp luật</div>
-    ${it.basis.length ? it.basis.map(b => `<details><summary>${esc(b.label)}</summary><div class="law">${esc(b.text)}</div></details>`).join("")
-                      : '<div class="sub">Chưa tìm thấy căn cứ phù hợp trong cơ sở dữ liệu.</div>'}
+    ${verified.length ? '<div class="note">Đã đối chiếu văn bản nguồn. Việc áp dụng cho hợp đồng này cần được kiểm tra riêng.</div>' +
+       verified.map(b => `<details><summary>${esc(b.label)}</summary><div class="law">${esc(b.text)}</div>
+       <div>${esc(b.provenance.document_number)} · ${esc(b.provenance.version)}</div>
+       <a href="${esc(b.provenance.official_url)}" rel="noreferrer" target="_blank">Văn bản chính thức</a></details>`).join("")
+       : '<div class="sub">Chưa có trích đoạn pháp luật được đối chiếu nguồn chính thức cho mục này.</div>'}
   </div>`;
 }
 

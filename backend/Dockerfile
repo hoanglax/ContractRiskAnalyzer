@@ -1,4 +1,12 @@
-# Backend image: API + pipeline, with the legal KB, the vector index and the query embedder baked in.
+# Build React once. The runtime image serves the resulting files through FastAPI.
+FROM node:24-bookworm-slim AS frontend
+WORKDIR /build/frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+RUN npm run build
+
+# API + pipeline, with the legal KB, vector index and query embedder baked in.
 # Build context is the repo root (it needs data/):  docker compose build backend
 FROM python:3.12-slim
 
@@ -39,7 +47,9 @@ RUN python -m application.modules.legal_retrieval.kb build \
  && cp -r /dev/shm/qdrant cache/qdrant && rm -rf /dev/shm/qdrant
 
 COPY backend/llm.openrouter.toml llm.openrouter.toml
+COPY backend/llm.openrouter.free.toml llm.openrouter.free.toml
+COPY --from=frontend /build/frontend/dist /app/frontend/dist
 ENV PIPELINE_LLM_CONFIG=/app/backend/llm.openrouter.toml HF_HUB_OFFLINE=1 RUNS_DIR=/app/runs
 
 EXPOSE 8000
-CMD ["uvicorn", "application.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "application.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]

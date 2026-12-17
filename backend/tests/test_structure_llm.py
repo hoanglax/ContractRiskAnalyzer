@@ -109,7 +109,7 @@ class Config(unittest.TestCase):
             seen["body"] = json.loads(req.data)
             seen["url"] = req.full_url
             return R()
-        with mock.patch.dict("os.environ", {"PIPE_TEST_KEY": "sekret"}), mock.patch("urllib.request.urlopen", urlopen):
+        with mock.patch.dict("os.environ", {"PIPE_TEST_KEY": "sekret"}), mock.patch.object(llm._OPENER, "open", urlopen):
             r = llm.chat("t", [{"role": "user", "content": "hi"}], sampling={"max_tokens": 5}, cfg=cfg)
         self.assertEqual(r.text, "ok")
         self.assertEqual(seen["auth"], "Bearer sekret")

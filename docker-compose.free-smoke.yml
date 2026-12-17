@@ -1,0 +1,17 @@
+services:
+  backend:
+    container_name: !reset null
+    image: contract-risk-backend:free-smoke
+    ports: !override
+      - "127.0.0.1:${FREE_SMOKE_PORT:-18164}:8000"
+    env_file: !override
+      - path: .env.example
+        required: true
+    environment:
+      PIPELINE_LLM_CONFIG: /app/backend/llm.openrouter.free.toml
+      RELEASE_SMOKE_MODE: free
+      OPENROUTER_API_KEY: ""
+      OPENROUTER_FREE_SMOKE_API_KEY: "${OPENROUTER_FREE_SMOKE_API_KEY:-}"
+      FREE_SMOKE_MAX_ATTEMPTS: "${FREE_SMOKE_MAX_ATTEMPTS:-20}"
+      FREE_SMOKE_REMAINING_TODAY: "${FREE_SMOKE_REMAINING_TODAY:-}"
+      FREE_SMOKE_QUOTA_UTC_DATE: "${FREE_SMOKE_QUOTA_UTC_DATE:-}"

@@ -27,6 +27,7 @@ from application.modules.detection.finding import Finding
 from application.modules.legal_retrieval.kb import DEFAULT_DB, LexicalRetriever
 from application.modules.legal_retrieval.retriever import Hit, Retriever
 from application.modules.taxonomy import taxonomy
+from . import provenance
 
 log = logging.getLogger(__name__)
 RETRIEVED = 6           # passages from whole-KB retrieval per finding
@@ -90,6 +91,7 @@ class LegalBasis:
     why: str                   # "" now: legal_pick returns ids only
     source: str                # taxonomy | retrieval: how the passage became a candidate
     chunk_id: int
+    provenance: dict | None = None
 
     @property
     def label(self) -> str:
@@ -102,6 +104,7 @@ class Candidate:
     id: str
     hit: Hit
     source: str
+    provenance: dict | None = None
 
 
 @functools.lru_cache(maxsize=None)
@@ -119,7 +122,7 @@ def warm() -> None:
         retriever, warnings = default_retriever()
         log.info("retriever warmed in %.1fs%s", time.monotonic() - t, f" ({warnings[0]})" if warnings else "")
     except Exception as e:      # warming is an optimisation; the first run will report the real problem
-        log.warning("retriever warm-up failed: %s", e)
+        log.warning("retriever warm-up failed: %s", type(e).__name__)
 
 
 def default_retriever(db_path=DEFAULT_DB) -> tuple[Retriever, list[str]]:
@@ -135,8 +138,8 @@ def default_retriever(db_path=DEFAULT_DB) -> tuple[Retriever, list[str]]:
         log.info("retriever: dense side (Qdrant + %s embedder) %.1fs", DENSE_TAG, time.monotonic() - t)
         return HybridRetriever(lex, dense), []
     except Exception as e:     # missing torch/qdrant, no index: still usable, just weaker
-        log.warning("dense retrieval unavailable (%s); using BM25 only", e)
-        return lex, [f"dense retrieval unavailable ({e}); legal basis uses BM25 only"]
+        log.warning("dense retrieval unavailable (%s); using BM25 only", type(e).__name__)
+        return lex, ["Dense retrieval unavailable; legal basis uses BM25 only."]
 
 
 def query_for(f: Finding, risk: taxonomy.Risk) -> str:
@@ -151,13 +154,15 @@ def _article_hits(con: sqlite3.Connection, law: str, dieu: int) -> list[Hit]:
 
 
 def candidates(f: Finding, risk: taxonomy.Risk, retriever: Retriever, con: sqlite3.Connection,
-               k: int = RETRIEVED) -> tuple[list[Candidate], list[str]]:
+               k: int = RETRIEVED, *, issues: list[str] | None = None) -> tuple[list[Candidate], list[str]]:
     q = query_for(f, risk)
     found: list[tuple[Hit, str]] = []
     warnings = []
     for c in risk.citations:
         if c["law"] is None:
             warnings.append(f"{risk.code}: cited law not in the KB, skipped: {c['text']}")
+            if issues is not None:
+                issues.append("instrument_absent")
             continue
         if not c["dieu"]:
             found += [(h, "taxonomy") for h in retriever.search(q, PER_LAW, law=c["law"])]
@@ -166,6 +171,8 @@ def candidates(f: Finding, risk: taxonomy.Risk, retriever: Retriever, con: sqlit
             art = _article_hits(con, c["law"], d)
             if not art:
                 warnings.append(f"{risk.code}: {c['law']} Điều {d} is not in the KB, skipped")
+                if issues is not None:
+                    issues.append("article_absent")
                 continue
             # an article can run to a dozen khoản: keep the ones retrieval ranks highest for this finding
             rank = {h.chunk_id: i for i, h in enumerate(retriever.search(q, 50, law=c["law"]))}
@@ -213,22 +220,27 @@ def pick(f: Finding, risk: taxonomy.Risk, cands: list[Candidate], *, task: str =
     items = parse_ids(r.text)
     if not isinstance(items, list):
         return {"basis": [], "warnings": [f"{f.code}: unparseable legal_pick reply; finish={r.finish_reason}"],
-                "attempt": attempt}
+                "attempt": attempt, "grounding_issues": ["invalid_picker_response"]}
     by_id = {c.id: c for c in cands}
     basis, warnings, used = [], [], set()
+    issues = []
     for i in items[:MAX_PICKS]:
         # ids only (the explanation step says why); an older {"id", "why"} reply shape still reads
         cid = str(i.get("id", "") if isinstance(i, dict) else i).strip()
         c = by_id.get(cid)
         if c is None:
-            warnings.append(f"{f.code}: picked {cid or i!r}, which is not a candidate; dropped")
+            label = cid if re.fullmatch(r"C[0-9]{1,4}", cid) else "an invalid candidate ID"
+            warnings.append(f"{f.code}: picked {label}, which is not a candidate; dropped")
+            issues.append("invalid_model_reference")
             continue
         if cid in used:
             continue
         used.add(cid)
-        why = str(i.get("why") or "").strip() if isinstance(i, dict) else ""
-        basis.append(LegalBasis(c.hit.law, c.hit.dieu_no, c.hit.ref, c.hit.text, why, c.source, c.hit.chunk_id))
-    return {"basis": basis, "warnings": warnings, "attempt": attempt}
+        basis.append(LegalBasis(c.hit.law, c.hit.dieu_no, c.hit.ref, c.hit.text, "", c.source, c.hit.chunk_id,
+                                c.provenance))
+    if not items:
+        issues.append("no_applicable_passage_selected")
+    return {"basis": basis, "warnings": warnings, "attempt": attempt, "grounding_issues": issues}
 
 
 def attach(findings: list[Finding], *, retriever: Retriever | None = None, tax: taxonomy.Taxonomy | None = None,
@@ -242,6 +254,7 @@ def attach(findings: list[Finding], *, retriever: Retriever | None = None, tax: 
         retriever, run_warnings = default_retriever(db_path)
     con = sqlite3.connect(db_path)
     try:
+        register = provenance.load_register()
         out = []
         t = time.monotonic()
         log.info("legal basis start: %d findings, retriever %s", len(findings), type(retriever).__name__)
@@ -249,22 +262,45 @@ def attach(findings: list[Finding], *, retriever: Retriever | None = None, tax: 
         # finding's model call starts as soon as its candidates are ready, so retrieval overlaps the calls
         def prepared():
             for f in findings:
-                yield (f, tax.by_code[f.code], *candidates(f, tax.by_code[f.code], retriever, con))
+                risk = tax.by_code[f.code]
+                issues = []
+                found, warnings = candidates(f, risk, retriever, con, issues=issues)
+                eligible = []
+                for candidate in found:
+                    hit = candidate.hit
+                    source = provenance.verified_source(
+                        con, register, chunk_id=hit.chunk_id, law=hit.law, article=hit.dieu_no,
+                        ref=hit.ref, text=hit.text,
+                    )
+                    if source:
+                        eligible.append(Candidate(f"C{len(eligible) + 1}", hit, candidate.source, source))
+                if not eligible:
+                    if found:
+                        issues.append("source_verification_excluded")
+                        warnings.append(f"{f.code}: no source-verified legal passage in scope")
+                    else:
+                        issues.append("no_passage_retrieved")
+                        warnings.append(f"{f.code}: no legal passage retrieved")
+                yield f, risk, eligible, warnings, issues
 
         def one(p):
-            f, risk, cands, _ = p
+            f, risk, cands, _, _ = p
+            if not cands:
+                return {"basis": [], "warnings": [], "attempt": None, "grounding_issues": []}
             try:
                 return pick(f, risk, cands)
             except llm.LLMError as e:     # one failed call costs this finding its basis, not the run
-                return {"basis": [], "warnings": [f"{f.code}: legal_pick failed ({e})"], "attempt": None}
+                return {"basis": [], "warnings": [f"{f.code}: legal_pick failed ({e})"], "attempt": None,
+                        "grounding_issues": ["picker_unavailable"]}
 
-        for (f, risk, cands, warnings), res in llm.map_calls("legal_pick", one, prepared(), with_inputs=True):
+        for (f, risk, cands, warnings, issues), res in llm.map_calls("legal_pick", one, prepared(), with_inputs=True):
             log.debug("%s: %d candidates -> %s", f.code, len(cands),
                       ", ".join(f"{b.law} Đ{b.dieu} {b.ref}".strip() for b in res["basis"]) or "none")
             for w in warnings + res["warnings"]:
                 log.warning(w)
             out.append({"code": f.code, "basis": res["basis"], "candidates": [_label(c.hit) for c in cands],
                         "warnings": warnings + res["warnings"],
+                        "grounding_issues": list(dict.fromkeys(issues + res.get("grounding_issues", []))),
                         "attempt": res["attempt"]})
         log.info("legal basis done: %d findings, %d with no basis, %.0fs", len(out),
                  sum(not i["basis"] for i in out), time.monotonic() - t)

@@ -104,6 +104,7 @@ class Pick(unittest.TestCase):
         self.assertEqual(out["basis"][1].text, CHUNKS[0][3])
         self.assertEqual(len(out["warnings"]), 1)
         self.assertIn("C9", out["warnings"][0])
+        self.assertEqual(out["grounding_issues"], ["invalid_model_reference"])
         prompt = chat.call_args.args[1][0]["content"]
         self.assertIn("[C1] luat_nha_o_2023, Điều 172, khoản 1", prompt)
         self.assertEqual(chat.call_args.args[0], "legal_pick")
@@ -120,6 +121,7 @@ class Pick(unittest.TestCase):
     def test_none_fit_is_an_empty_basis_and_garbage_is_a_warning(self):
         out, _ = self.run_pick({"basis": []})
         self.assertEqual((out["basis"], out["warnings"]), ([], []))
+        self.assertEqual(out["grounding_issues"], ["no_applicable_passage_selected"])
         out, _ = self.run_pick("không biết")
         self.assertEqual(out["basis"], [])
         self.assertIn("unparseable", out["warnings"][0])
@@ -137,11 +139,35 @@ class Attach(unittest.TestCase):
             db = Path(d) / "kb.db"
             make_kb(db)
             tax = Taxonomy({}, {}, [], [risk([{"law": "luat_nha_o_2023", "dieu": [172], "text": "x"}])], [])
-            with mock.patch.object(basis.llm, "chat", return_value=reply({"basis": [{"id": "C1", "why": "w"}]})):
+            with mock.patch.object(basis.provenance, "verified_source", return_value={"status": "text_verified"}), \
+                 mock.patch.object(basis.llm, "chat", return_value=reply({"basis": [{"id": "C1", "why": "w"}]})):
                 out = basis.attach([FINDING, FINDING], retriever=FakeRetriever([0, 1, 2, 3]), tax=tax, db_path=db)
         self.assertEqual(out["warnings"], [])
         self.assertEqual([len(i["basis"]) for i in out["items"]], [1, 1])
         self.assertEqual(out["items"][0]["candidates"][0], "luat_nha_o_2023, Điều 172, khoản 1")
+
+    def test_unverified_passages_never_reach_picker(self):
+        with tempfile.TemporaryDirectory() as d:
+            db = Path(d) / "kb.db"
+            make_kb(db)
+            tax = Taxonomy({}, {}, [], [risk([])], [])
+            with mock.patch.object(basis.llm, "chat") as chat:
+                out = basis.attach([FINDING], retriever=FakeRetriever([0, 1, 2, 3]), tax=tax, db_path=db)
+            chat.assert_not_called()
+            self.assertEqual(out["items"][0]["basis"], [])
+            self.assertIn("no source-verified", out["items"][0]["warnings"][0])
+            self.assertEqual(out["items"][0]["grounding_issues"], ["source_verification_excluded"])
+            self.assertEqual(len(out["items"][0]["warnings"]), 1)
+
+    def test_empty_retrieval_and_absent_instrument_are_distinct(self):
+        with tempfile.TemporaryDirectory() as d:
+            db = Path(d) / "kb.db"
+            make_kb(db)
+            tax = Taxonomy({}, {}, [], [risk([{"law": None, "dieu": [], "text": "Unknown instrument"}])], [])
+            with mock.patch.object(basis.llm, "chat") as chat:
+                out = basis.attach([FINDING], retriever=FakeRetriever([]), tax=tax, db_path=db)
+            chat.assert_not_called()
+            self.assertEqual(out["items"][0]["grounding_issues"], ["instrument_absent", "no_passage_retrieved"])
 
 
 if __name__ == "__main__":

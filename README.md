@@ -2,8 +2,32 @@
 
 Hệ thống phân tích rủi ro hợp đồng.
 
-> **Chạy pipeline phân tích (Docker, kèm giao diện demo):** xem [docs/setup.md](docs/setup.md). Các mục bên dưới là
-> hướng dẫn môi trường phát triển chung; backend hiện chạy bằng `application.main:app`.
+## Ch?y ?ng d?ng v?i Docker Compose
+
+Kh?i ??ng Docker Desktop ? ch? ?? Linux containers. T?i th? m?c g?c, t?o c?u h?nh c?c b? m?t l?n trong PowerShell.
+
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+notepad .env
+```
+
+?i?n `OPENROUTER_API_KEY` trong `.env` ?? ch?y ph?n t?ch. Sau ?? kh?i ??ng React v? API c?ng l?c.
+
+```powershell
+docker compose up --build --wait
+```
+
+Before upload, the app identifies the configured processing provider. With OpenRouter or another remote profile, approve external processing only for contracts you may share. Uploads and results stay in the application's local volume until you delete the analysis or enable expiration with `RUN_RETENTION_DAYS`. Local deletion leaves any provider-held copies subject to the provider's policy. Interrupted runs appear as failed after startup and can be retried by uploading again. [Privacy, retention and recovery](docs/finalization/08-privacy-lifecycle-integration.md)
+
+Compose enables Short-term Memory with the bundled Explanation budget and metadata-only tracing. The Long-term Memory approval gate leaves the current draft heuristics inactive. [Memory release profile](docs/finalization/09-memory-release-profile.md)
+
+The v1.0 release candidate is blocked pending packaged verification and the remaining release gates. [Release verification](docs/finalization/13-release-verification-report.md) · [Windows setup, recovery and shutdown](docs/finalization/15-release-runbook.md)
+
+To reopen an analysis, keep its result URL. Use **Kiểm tra lại phiên** when a result temporarily fails to load, or **Phân tích hợp đồng khác** to start a separate analysis. From a risk card, **Xem vị trí trong hợp đồng** jumps to the verified quote position in the extracted contract. [React workflow](docs/finalization/11-react-core-workflow.md)
+
+M? **http://127.0.0.1:8000/**. N?u ?? ??t `PORT`, d?ng c?ng t??ng ?ng. Ki?m tra s?n s?ng ? `/ready`, xem log b?ng `docker compose logs -f backend` v? d?ng b?ng `docker compose down`. Volume k?t qu? ???c gi? l?i. [H??ng d?n v?n h?nh v? ki?m th?](docs/finalization/04-unified-app-integration.md)
+
+C?c m?c ti?p theo d?nh cho m?i tr??ng ph?t tri?n c?c b?.
 
 Đầu vào hiện hỗ trợ TXT, DOCX, DOC và PDF có lớp chữ; không hỗ trợ ảnh hoặc OCR PDF scan.
 Xem [kiến trúc hiện hành](docs/architecture/overview.md) và [API hiện hành](docs/api/README.md).

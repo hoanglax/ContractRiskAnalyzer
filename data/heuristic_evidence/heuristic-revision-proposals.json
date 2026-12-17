@@ -1,0 +1,1781 @@
+{
+  "schema_version": "1.0.0",
+  "review_stage": "preliminary_ai_review",
+  "source_snapshot_version": "1.0.0",
+  "input_sha256": {
+    "data/heuristics/vn_residential_rental.json": "110a3d323211c9e7d1031ad216669c0350b057b7a73ee6a62766a018c23f7884",
+    "data/heuristic_evidence/registry.json": "98d1ef4cf1c05bf40a0beab0b2359528a2e56460be889e440807555d65368595",
+    "data/taxonomy/taxonomy.json": "0800de52f5f06c15b95640e8f6270d2f518d6cf891a4e4b7e19c5eb80f0b33d6"
+  },
+  "proposals": [
+    {
+      "heuristic_id": "deposit_identity",
+      "title_vi": "Phân biệt cọc và tiền thuê trả trước",
+      "preliminary_recommendation": "REVISE",
+      "human_review_priority": 1,
+      "purpose_and_synthetic_example": "Biên nhận giữ chỗ 5 triệu và lịch ghi có kỳ đầu có thể chỉ cùng một khoản hoặc hai khoản khác nhau.",
+      "taxonomy_alignment": "B-DEP-08 hợp khi giá hoặc cách thanh toán mơ hồ. B-DEP-04 chỉ hợp nếu cơ chế hoàn cọc cũng chưa rõ.",
+      "trigger_vocabulary_and_exclusion_review": "Hai nhóm từ khóa có thể ghép hai khoản. «Cấn trừ» cũng dùng khi thanh lý. Veto «không có khoản đặt cọc» có thể che khoản giữ chỗ trước đó.",
+      "cross_clause_and_expected_behavior_review": "Checklist cần ghép đúng khoản trước khi phân loại. Cụm «refundable security» trong đầu ra dễ gợi rằng khoản đó mặc nhiên được hoàn.",
+      "rationale": "Điều 328 và 404 hỗ trợ đọc theo chức năng. Án 49/2021 chỉ minh họa hai khoản cọc khác mục đích.",
+      "potential_false_positive": "Cọc kỳ cuối và tiền thuê tháng đầu cùng đoạn nhưng có hai biên nhận.",
+      "potential_false_negative": "«Giữ căn» và bút toán ghi có nằm xa nhau.",
+      "legal_expert_review": "Xác định bản chất khoản giữ chỗ, quyền nhận tiền và hệ quả khi không ký.",
+      "reviewer_follow_up": "Thử đối chứng cùng số tiền nhưng khác ngày hoặc người nhận, kể cả đoạn trộn giữ chỗ và quyết toán.",
+      "claim_ids": [
+        "deposit_identity-01",
+        "deposit_identity-02"
+      ],
+      "source_ids": [
+        "blds_2015",
+        "luat_kdbds_2023",
+        "ban_an_49_2021_ds_pt"
+      ],
+      "evidence_ids": [
+        "e2-deposit-01",
+        "e2-deposit-02",
+        "e2-deposit-03"
+      ],
+      "proposed_field_changes": [
+        {
+          "field": "exclusions",
+          "before": [
+            "không có khoản đặt cọc"
+          ],
+          "after": [],
+          "rationale": "Thử bỏ veto theo đoạn và chuyển kiểm tra phủ định sang cùng giao dịch; đo nhiễu trước khi áp dụng.",
+          "evidence_ids": [],
+          "basis_kind": "retrieval_hypothesis",
+          "evaluation_note": "Thử đối chứng cùng số tiền nhưng khác ngày hoặc người nhận, kể cả đoạn trộn giữ chỗ và quyết toán."
+        },
+        {
+          "field": "cross_clause_checks",
+          "before": [
+            "Compare the receipt with the signing and rent-credit clauses"
+          ],
+          "after": [
+            "Đối chiếu biên nhận, điều cọc và lịch thanh toán theo căn, số tiền, người nhận, ngày, giai đoạn và kỳ được ghi có. Xác định câu phủ định đang nói về khoản nào."
+          ],
+          "rationale": "Kiểm tra cùng giao dịch trước khi nối điều khoản.",
+          "evidence_ids": [
+            "e2-deposit-01",
+            "e2-deposit-02",
+            "e2-deposit-03"
+          ],
+          "basis_kind": "editorial_proposal"
+        },
+        {
+          "field": "expected_behavior",
+          "before": "Report ambiguous allocation and keep advance rent separate from refundable security.",
+          "after": "Mô tả mục đích từng khoản, chỗ mâu thuẫn hoặc thiếu và căn cứ hợp đồng cho việc hoàn hoặc ghi có nếu có.",
+          "rationale": "Tránh suy khả năng hoàn từ nhãn khoản tiền.",
+          "evidence_ids": [
+            "e2-deposit-01",
+            "e2-deposit-02",
+            "e2-deposit-03"
+          ],
+          "basis_kind": "editorial_proposal"
+        }
+      ],
+      "evidence_review": [
+        {
+          "claim_id": "deposit_identity-01",
+          "claim_status": "pending",
+          "verified_support_ids": [
+            "e2-deposit-01"
+          ],
+          "verified_context_ids": [],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Chưa xác nhận hiệu quả của từ khóa, loại trừ hoặc checklist qua đánh giá độc lập."
+        },
+        {
+          "claim_id": "deposit_identity-02",
+          "claim_status": "pending",
+          "verified_support_ids": [],
+          "verified_context_ids": [
+            "e2-deposit-02",
+            "e2-deposit-03"
+          ],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Xác định bản chất khoản giữ chỗ, quyền nhận tiền và hệ quả khi không ký."
+        }
+      ]
+    },
+    {
+      "heuristic_id": "deposit_refund_clock",
+      "title_vi": "Mốc và hạn hoàn cọc",
+      "preliminary_recommendation": "REVISE",
+      "human_review_priority": 1,
+      "purpose_and_synthetic_example": "Chìa khóa đã giao nhưng biên bản vẫn chưa ký, trong khi hợp đồng ghi hoàn cọc sau ngày ký.",
+      "taxonomy_alignment": "B-DEP-04 là cơ chế chưa rõ. A-DEP-04 cần căn cứ nghĩa vụ đã phát sinh mà chưa hoàn.",
+      "trigger_vocabulary_and_exclusion_review": "Từ khóa bỏ «trả lại khoản bảo chứng». Loại trừ cọc mua nhà có thể che điều hoàn cọc thuê trong cùng đoạn.",
+      "cross_clause_and_expected_behavior_review": "So bàn giao và điện nước đúng hướng. Đầu ra cần tách mốc theo điều khoản, sự kiện thực tế, hạn và tình trạng trả.",
+      "rationale": "Án 972/2024 hỗ trợ đọc mốc hợp đồng và hành vi. Điều 278, 328 chỉ cung cấp ngữ cảnh cho thời hạn và xử lý cọc.",
+      "potential_false_positive": "Hoàn bảo chứng ngoài giao dịch thuê nhà.",
+      "potential_false_negative": "Thanh lý chỉ ghi «gửi lại phần dư» và không nói đến cọc.",
+      "legal_expert_review": "Xem điều kiện chữ ký, hóa đơn, phần tranh chấp và hạn khi hợp đồng chưa định.",
+      "reviewer_follow_up": "Thử HO-13 với khoản bảo chứng thuê nhà và khoản bảo chứng ngoài thuê.",
+      "claim_ids": [
+        "deposit_refund_clock-01",
+        "deposit_refund_clock-02"
+      ],
+      "source_ids": [
+        "ban_an_972_2024_ds_pt",
+        "blds_2015"
+      ],
+      "evidence_ids": [
+        "e2-deposit-04",
+        "e2-deposit-05"
+      ],
+      "proposed_field_changes": [
+        {
+          "field": "triggers",
+          "before": [
+            [
+              "hoàn cọc",
+              "hoàn trả tiền cọc",
+              "trả lại tiền cọc"
+            ]
+          ],
+          "after": [
+            [
+              "hoàn cọc",
+              "hoàn trả tiền cọc",
+              "trả lại tiền cọc",
+              "trả lại khoản bảo chứng",
+              "gửi lại khoản bảo chứng"
+            ]
+          ],
+          "rationale": "Thử thêm paraphrase có động từ hoàn trả và xác nhận đúng khoản thuê.",
+          "evidence_ids": [],
+          "basis_kind": "retrieval_hypothesis",
+          "evaluation_note": "Thử HO-13 với khoản bảo chứng thuê nhà và khoản bảo chứng ngoài thuê."
+        },
+        {
+          "field": "vocabulary",
+          "before": [
+            "hoàn cọc",
+            "hoàn trả tiền cọc",
+            "trả lại tiền cọc"
+          ],
+          "after": [
+            "hoàn cọc",
+            "hoàn trả tiền cọc",
+            "trả lại tiền cọc",
+            "trả lại khoản bảo chứng",
+            "gửi lại khoản bảo chứng"
+          ],
+          "rationale": "Đồng bộ biến thể với tín hiệu xếp hạng.",
+          "evidence_ids": [],
+          "basis_kind": "retrieval_hypothesis",
+          "evaluation_note": "Thử HO-13 với khoản bảo chứng thuê nhà và khoản bảo chứng ngoài thuê."
+        },
+        {
+          "field": "expected_behavior",
+          "before": "State what starts the clock and flag dependencies that can defer payment.",
+          "after": "Ghi riêng mốc theo hợp đồng, ngày sự kiện được chứng minh, số ngày và tình trạng đã trả. Nêu dữ kiện thiếu nếu chưa rõ nghĩa vụ đã phát sinh.",
+          "rationale": "Tách hai mã rủi ro và tránh tự suy ngày đến hạn.",
+          "evidence_ids": [
+            "e2-deposit-04",
+            "e2-deposit-05"
+          ],
+          "basis_kind": "editorial_proposal"
+        }
+      ],
+      "evidence_review": [
+        {
+          "claim_id": "deposit_refund_clock-01",
+          "claim_status": "pending",
+          "verified_support_ids": [
+            "e2-deposit-04"
+          ],
+          "verified_context_ids": [],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Chưa xác nhận hiệu quả của từ khóa, loại trừ hoặc checklist qua đánh giá độc lập."
+        },
+        {
+          "claim_id": "deposit_refund_clock-02",
+          "claim_status": "pending",
+          "verified_support_ids": [],
+          "verified_context_ids": [
+            "e2-deposit-05"
+          ],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Xem điều kiện chữ ký, hóa đơn, phần tranh chấp và hạn khi hợp đồng chưa định."
+        }
+      ]
+    },
+    {
+      "heuristic_id": "deposit_deductions",
+      "title_vi": "Khoản trừ cọc và chứng từ",
+      "preliminary_recommendation": "KEEP_CANDIDATE",
+      "human_review_priority": 2,
+      "purpose_and_synthetic_example": "Bảng quyết toán trừ tiền sửa cửa. So ảnh lúc nhận với hóa đơn và căn cứ tính.",
+      "taxonomy_alignment": "A/B-DEP-02 phù hợp với khoản giữ hoặc trừ thiếu căn cứ, theo từng bên.",
+      "trigger_vocabulary_and_exclusion_review": "Cụm khấu trừ khá sát. «Cấn trừ» cũng dùng cho ghi có tiền thuê. Danh sách loại trừ rỗng giúp giữ đoạn có nhiều khoản.",
+      "cross_clause_and_expected_behavior_review": "Kiểm tra công nợ, sửa chữa, bàn giao và chứng từ đã đúng hướng. Đầu ra cần giữ mức độ chắc chắn theo hồ sơ.",
+      "rationale": "Hai bản án hỗ trợ tách khoản và kiểm chứng chứng từ. Giữ bản hiện tại để thử cặp đối chứng trước khi sửa.",
+      "potential_false_positive": "Ghi có tiền giữ chỗ vào tháng đầu bị xem là trừ cọc thiếu căn cứ.",
+      "potential_false_negative": "Chỉ ghi «trả phần còn lại sau khi tính chi phí».",
+      "legal_expert_review": "Phân biệt bù trừ theo luật, thỏa thuận thanh toán và khoản đang tranh chấp.",
+      "reviewer_follow_up": "Giữ nguyên trường và thử ghi có theo thỏa thuận, khoản trừ có hóa đơn và khoản trừ không có chứng từ.",
+      "claim_ids": [
+        "deposit_deductions-01",
+        "deposit_deductions-02"
+      ],
+      "source_ids": [
+        "ban_an_49_2021_ds_pt",
+        "blds_2015",
+        "ban_an_972_2024_ds_pt",
+        "ban_an_302_2023_ds_pt"
+      ],
+      "evidence_ids": [
+        "e2-deposit-06",
+        "e2-deposit-07",
+        "e2-deposit-12",
+        "e2-deposit-13"
+      ],
+      "proposed_field_changes": [],
+      "evidence_review": [
+        {
+          "claim_id": "deposit_deductions-01",
+          "claim_status": "pending",
+          "verified_support_ids": [
+            "e2-deposit-06",
+            "e2-deposit-12"
+          ],
+          "verified_context_ids": [],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Chưa xác nhận hiệu quả của từ khóa, loại trừ hoặc checklist qua đánh giá độc lập."
+        },
+        {
+          "claim_id": "deposit_deductions-02",
+          "claim_status": "pending",
+          "verified_support_ids": [],
+          "verified_context_ids": [
+            "e2-deposit-07",
+            "e2-deposit-13"
+          ],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Phân biệt bù trừ theo luật, thỏa thuận thanh toán và khoản đang tranh chấp."
+        }
+      ]
+    },
+    {
+      "heuristic_id": "deposit_forfeiture",
+      "title_vi": "Mất cọc và kết thúc sớm",
+      "preliminary_recommendation": "REVISE",
+      "human_review_priority": 1,
+      "purpose_and_synthetic_example": "Một điều cho rời sớm nếu báo trước, điều khác ghi rời sớm thì mất cọc.",
+      "taxonomy_alignment": "A/B-DEP-03 phù hợp theo từng bên khi xét điều kiện mất cọc gắn với vi phạm.",
+      "trigger_vocabulary_and_exclusion_review": "«Không hoàn cọc» có thể chỉ hoãn hoàn. JSON không có loại trừ, nhưng v2 lọc cọc xe hoặc mua nhà theo đoạn.",
+      "cross_clause_and_expected_behavior_review": "Đường đối chiếu đúng chủ đề. Đầu ra cần gắn nghĩa vụ được bảo đảm, loại kết thúc và hậu quả cho đúng khoản.",
+      "rationale": "Hai kết quả phúc thẩm hỗ trợ đọc theo tình tiết và thỏa thuận trong từng hồ sơ.",
+      "potential_false_positive": "Giữ đến khi chốt hóa đơn bị đọc là mất cọc.",
+      "potential_false_negative": "Văn bản thanh lý miễn giữ cọc nằm ngoài đoạn chế tài.",
+      "legal_expert_review": "Đánh giá rời sớm đúng quyền, chấm dứt đồng thuận, vi phạm của bên cho thuê và tương tác với phạt.",
+      "reviewer_follow_up": "Thử các loại kết thúc và đoạn có đồng thời cọc xe, cọc thuê.",
+      "claim_ids": [
+        "deposit_forfeiture-01",
+        "deposit_forfeiture-02"
+      ],
+      "source_ids": [
+        "ban_an_49_2021_ds_pt",
+        "ban_an_972_2024_ds_pt",
+        "blds_2015",
+        "luat_nha_o_2023"
+      ],
+      "evidence_ids": [
+        "e2-deposit-08",
+        "e2-deposit-09",
+        "e2-deposit-10",
+        "e2-deposit-11"
+      ],
+      "proposed_field_changes": [
+        {
+          "field": "cross_clause_checks",
+          "before": [
+            "Compare forfeiture language with tenant exit, mutual termination and landlord recovery clauses"
+          ],
+          "after": [
+            "Ghép khoản cọc với nghĩa vụ được bảo đảm, bên khởi xướng, căn cứ rời sớm, mốc báo trước và bằng chứng thanh lý."
+          ],
+          "rationale": "Giới hạn kết quả theo từng sự kiện.",
+          "evidence_ids": [
+            "e2-deposit-08",
+            "e2-deposit-09",
+            "e2-deposit-10",
+            "e2-deposit-11"
+          ],
+          "basis_kind": "editorial_proposal"
+        },
+        {
+          "field": "expected_behavior",
+          "before": "Describe conditional outcomes and cite the relevant contract clauses.",
+          "after": "Tách giữ toàn bộ, giữ một phần, hoãn hoàn và hoàn theo từng tình huống. Trích điều khoản và nêu căn cứ còn thiếu.",
+          "rationale": "Các án hỗ trợ đọc theo hồ sơ, chưa cho phép kết luận chung.",
+          "evidence_ids": [
+            "e2-deposit-08",
+            "e2-deposit-09",
+            "e2-deposit-10",
+            "e2-deposit-11"
+          ],
+          "basis_kind": "editorial_proposal"
+        }
+      ],
+      "evidence_review": [
+        {
+          "claim_id": "deposit_forfeiture-01",
+          "claim_status": "pending",
+          "verified_support_ids": [
+            "e2-deposit-08",
+            "e2-deposit-09"
+          ],
+          "verified_context_ids": [],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Chưa xác nhận hiệu quả của từ khóa, loại trừ hoặc checklist qua đánh giá độc lập."
+        },
+        {
+          "claim_id": "deposit_forfeiture-02",
+          "claim_status": "pending",
+          "verified_support_ids": [],
+          "verified_context_ids": [
+            "e2-deposit-10",
+            "e2-deposit-11"
+          ],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Đánh giá rời sớm đúng quyền, chấm dứt đồng thuận, vi phạm của bên cho thuê và tương tác với phạt."
+        }
+      ]
+    },
+    {
+      "heuristic_id": "termination_notice_clock",
+      "title_vi": "Báo trước và hạn khắc phục",
+      "preliminary_recommendation": "REVISE",
+      "human_review_priority": 1,
+      "purpose_and_synthetic_example": "Điều chấm dứt tính 10 ngày từ ngày gửi, điều vi phạm cho 15 ngày từ lúc nhận để khắc phục.",
+      "taxonomy_alignment": "B-TRM-01 và B-TRM-03 phù hợp theo phía ảnh hưởng. A-PEN-06 cần gắn với quy trình vi phạm thực sự liên quan.",
+      "trigger_vocabulary_and_exclusion_review": "«Thông báo» có thể thuộc kiểm tra nhà. Loại trừ môi giới và bộ lọc dịch vụ v2 có thể ảnh hưởng đoạn hỗn hợp.",
+      "cross_clause_and_expected_behavior_review": "Cần tách ngày gửi, nhận, hết hạn khắc phục và trả nhà, rồi nêu mâu thuẫn có điều kiện.",
+      "rationale": "Điều 428 hỗ trợ xét việc nhận thông báo. Trình tự biên bản tại Điều 172 có phạm vi riêng.",
+      "potential_false_positive": "Thông báo thu phí và điều thu hồi nhà bị ghép thành một sự kiện.",
+      "potential_false_negative": "Hạn khắc phục trong phụ lục không dùng từ «chấm dứt».",
+      "legal_expert_review": "Kiểm tra căn cứ, hình thức gửi, hiệu lực nhận và phối hợp Điều 428 với 172 theo thời kỳ.",
+      "reviewer_follow_up": "Thử HO-28 khi môi giới và thuê cùng đoạn rồi tách đoạn.",
+      "claim_ids": [
+        "termination_notice_clock-01",
+        "termination_notice_clock-02"
+      ],
+      "source_ids": [
+        "blds_2015",
+        "luat_nha_o_2023",
+        "ban_an_12_2022_ds_st_bac_giang"
+      ],
+      "evidence_ids": [
+        "e3-remaining-01",
+        "e3-remaining-02",
+        "e3-remaining-03"
+      ],
+      "proposed_field_changes": [
+        {
+          "field": "cross_clause_checks",
+          "before": [
+            "Compare the notice, breach, termination and handover clauses"
+          ],
+          "after": [
+            "Ghép điều chấm dứt với thông báo cùng bên và cùng vi phạm. Ghi riêng ngày gửi, ngày nhận, hạn báo trước, hạn khắc phục và ngày trả nhà."
+          ],
+          "rationale": "Ngăn ghép sự kiện chỉ do cùng từ khóa.",
+          "evidence_ids": [
+            "e3-remaining-01",
+            "e3-remaining-02",
+            "e3-remaining-03"
+          ],
+          "basis_kind": "editorial_proposal"
+        },
+        {
+          "field": "expected_behavior",
+          "before": "Flag conflicting start events and express unresolved timelines conditionally.",
+          "after": "Nêu mốc theo điều khoản, chứng từ xác nhận từng mốc và chỗ xung đột. Trình bày có điều kiện khi chưa có chứng cứ nhận hoặc căn cứ khắc phục.",
+          "rationale": "Tách mốc hợp đồng khỏi kết luận hiệu lực.",
+          "evidence_ids": [
+            "e3-remaining-01",
+            "e3-remaining-02",
+            "e3-remaining-03"
+          ],
+          "basis_kind": "editorial_proposal"
+        }
+      ],
+      "evidence_review": [
+        {
+          "claim_id": "termination_notice_clock-01",
+          "claim_status": "pending",
+          "verified_support_ids": [
+            "e3-remaining-01"
+          ],
+          "verified_context_ids": [
+            "e3-remaining-03"
+          ],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Chưa xác nhận hiệu quả của từ khóa, loại trừ hoặc checklist qua đánh giá độc lập."
+        },
+        {
+          "claim_id": "termination_notice_clock-02",
+          "claim_status": "pending",
+          "verified_support_ids": [],
+          "verified_context_ids": [
+            "e3-remaining-02"
+          ],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Kiểm tra căn cứ, hình thức gửi, hiệu lực nhận và phối hợp Điều 428 với 172 theo thời kỳ."
+        }
+      ]
+    },
+    {
+      "heuristic_id": "renewal_vs_exit",
+      "title_vi": "Không gia hạn và rời trước hạn",
+      "preliminary_recommendation": "REVISE",
+      "human_review_priority": 2,
+      "purpose_and_synthetic_example": "Báo không nối kỳ trước 30 ngày và báo rời giữa kỳ trước 60 ngày là hai hạn riêng.",
+      "taxonomy_alignment": "A-TRM-03 và B-TRM-04 cùng chủ đề, chọn theo phía ảnh hưởng.",
+      "trigger_vocabulary_and_exclusion_review": "Hai nhóm hợp lý nhưng bỏ cách nói tiếp tục nếu im lặng. JSON không loại trừ; v2 lọc thẻ và bảo hành theo đoạn.",
+      "cross_clause_and_expected_behavior_review": "So điều thời hạn và phụ lục đúng hướng. Đầu ra cần phân biệt hết kỳ với rời giữa kỳ.",
+      "rationale": "Nguồn hỗ trợ tách các loại kết thúc. Việc tiếp tục ở chỉ có ngữ cảnh pháp lý.",
+      "potential_false_positive": "Tự gia hạn thẻ bị hiểu thành gia hạn hợp đồng.",
+      "potential_false_negative": "«Sang kỳ sau vẫn ở nếu không bên nào phản hồi».",
+      "legal_expert_review": "Kiểm tra hiệu lực tự gia hạn, hình thức và giá sau kỳ khi chỉ có hành vi sử dụng.",
+      "reviewer_follow_up": "Thử HO-18 và trường hợp gia hạn thẻ xuất hiện cùng đoạn.",
+      "claim_ids": [
+        "renewal_vs_exit-01",
+        "renewal_vs_exit-02"
+      ],
+      "source_ids": [
+        "luat_nha_o_2023",
+        "blds_2015"
+      ],
+      "evidence_ids": [
+        "e3-remaining-04",
+        "e3-remaining-05"
+      ],
+      "proposed_field_changes": [
+        {
+          "field": "triggers",
+          "before": [
+            [
+              "gia hạn",
+              "tự động gia hạn"
+            ],
+            [
+              "hết hạn",
+              "báo trước",
+              "không gia hạn"
+            ]
+          ],
+          "after": [
+            [
+              "gia hạn",
+              "tự động gia hạn",
+              "tiếp tục kỳ thuê",
+              "tiếp tục thuê"
+            ],
+            [
+              "hết hạn",
+              "báo trước",
+              "không gia hạn",
+              "không phản hồi",
+              "không có ý kiến"
+            ]
+          ],
+          "rationale": "Thử paraphrase vẫn yêu cầu hai nhóm.",
+          "evidence_ids": [],
+          "basis_kind": "retrieval_hypothesis",
+          "evaluation_note": "Thử HO-18 và trường hợp gia hạn thẻ xuất hiện cùng đoạn."
+        },
+        {
+          "field": "expected_behavior",
+          "before": "Describe the operative deadline and the consequence of missing it.",
+          "after": "Tách hạn không gia hạn và hạn báo rời giữa kỳ. Ghi giá và thời hạn kỳ mới nếu đã quy định; nêu dữ kiện thiếu nếu chỉ có chứng cứ tiếp tục ở hoặc trả tiền.",
+          "rationale": "Tránh suy hình thành kỳ mới từ việc tiếp tục sử dụng.",
+          "evidence_ids": [
+            "e3-remaining-04",
+            "e3-remaining-05"
+          ],
+          "basis_kind": "editorial_proposal"
+        }
+      ],
+      "evidence_review": [
+        {
+          "claim_id": "renewal_vs_exit-01",
+          "claim_status": "pending",
+          "verified_support_ids": [
+            "e3-remaining-04"
+          ],
+          "verified_context_ids": [],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Chưa xác nhận hiệu quả của từ khóa, loại trừ hoặc checklist qua đánh giá độc lập."
+        },
+        {
+          "claim_id": "renewal_vs_exit-02",
+          "claim_status": "pending",
+          "verified_support_ids": [],
+          "verified_context_ids": [
+            "e3-remaining-05"
+          ],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Kiểm tra hiệu lực tự gia hạn, hình thức và giá sau kỳ khi chỉ có hành vi sử dụng."
+        }
+      ]
+    },
+    {
+      "heuristic_id": "lessor_identity",
+      "title_vi": "Chuỗi thẩm quyền cho thuê",
+      "preliminary_recommendation": "REVISE",
+      "human_review_priority": 1,
+      "purpose_and_synthetic_example": "Một người đứng tên giấy tờ, người khác ký, người thứ ba nhận tiền.",
+      "taxonomy_alignment": "A/B-AUT-01 phù hợp với nghi vấn thẩm quyền. B-AUT-05 phù hợp khi thông tin chủ thể hoặc ủy quyền chưa đủ.",
+      "trigger_vocabulary_and_exclusion_review": "«Đứng tên» có thể thuộc hóa đơn nội thất. JSON không loại trừ; v2 có thể nối hai đoạn gần về các chứng từ khác loại.",
+      "cross_clause_and_expected_behavior_review": "Đối chiếu chữ ký và tài khoản hữu ích, nhưng cần gắn riêng quyền ký và nhận tiền với đúng căn.",
+      "rationale": "Điều 141 hỗ trợ kiểm tra phạm vi. Điều 142–143 và ngoại lệ Điều 160 cần kiểm tra theo hồ sơ.",
+      "potential_false_positive": "Hóa đơn nội thất bị xem như giấy sở hữu.",
+      "potential_false_negative": "Người ký ghi «đại diện» nhưng ủy quyền nằm xa.",
+      "legal_expert_review": "Kiểm tra công nhận sau giao dịch, thẩm quyền nhận tiền và ngoại lệ về giấy tờ.",
+      "reviewer_follow_up": "Thử HO-11 với hai loại giấy tờ và mã căn cụ thể.",
+      "claim_ids": [
+        "lessor_identity-01",
+        "lessor_identity-02"
+      ],
+      "source_ids": [
+        "blds_2015",
+        "luat_nha_o_2023",
+        "ban_an_12_2022_ds_st_bac_giang"
+      ],
+      "evidence_ids": [
+        "e3-remaining-06",
+        "e3-remaining-07",
+        "e3-remaining-08",
+        "e3-remaining-40"
+      ],
+      "proposed_field_changes": [
+        {
+          "field": "required_context",
+          "before": [
+            "Property identifier, title holder, signer, mandate and payee"
+          ],
+          "after": [
+            "Mã căn, loại giấy tờ, người đứng tên, người ký, phạm vi và thời hạn đại diện, người nhận tiền và chứng cứ công nhận nếu có."
+          ],
+          "rationale": "Tách vai trò và chứng từ theo căn.",
+          "evidence_ids": [
+            "e3-remaining-06",
+            "e3-remaining-07",
+            "e3-remaining-08",
+            "e3-remaining-40"
+          ],
+          "basis_kind": "editorial_proposal"
+        },
+        {
+          "field": "expected_behavior",
+          "before": "Identify missing links and request the corresponding documents.",
+          "after": "Liệt kê từng vai trò, chứng từ và khoảng trống. Tách thiếu thông tin khỏi nghi vấn vượt quyền. Chuyển đánh giá hiệu lực cho chuyên gia.",
+          "rationale": "Tránh kết luận vô hiệu từ khác tên hoặc thiếu giấy.",
+          "evidence_ids": [
+            "e3-remaining-06",
+            "e3-remaining-07",
+            "e3-remaining-08",
+            "e3-remaining-40"
+          ],
+          "basis_kind": "editorial_proposal"
+        }
+      ],
+      "evidence_review": [
+        {
+          "claim_id": "lessor_identity-01",
+          "claim_status": "pending",
+          "verified_support_ids": [
+            "e3-remaining-06"
+          ],
+          "verified_context_ids": [
+            "e3-remaining-08",
+            "e3-remaining-40"
+          ],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Chưa xác nhận hiệu quả của từ khóa, loại trừ hoặc checklist qua đánh giá độc lập."
+        },
+        {
+          "claim_id": "lessor_identity-02",
+          "claim_status": "pending",
+          "verified_support_ids": [],
+          "verified_context_ids": [
+            "e3-remaining-07"
+          ],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Kiểm tra công nhận sau giao dịch, thẩm quyền nhận tiền và ngoại lệ về giấy tờ."
+        }
+      ]
+    },
+    {
+      "heuristic_id": "co_owner_consent",
+      "title_vi": "Phạm vi đồng ý của đồng chủ",
+      "preliminary_recommendation": "KEEP_CANDIDATE",
+      "human_review_priority": 2,
+      "purpose_and_synthetic_example": "Giấy đồng ý chỉ cho thuê tầng trệt, hợp đồng ghi cả nhà có hai đồng chủ.",
+      "taxonomy_alignment": "A/B-AUT-02 phù hợp. Dẫn Điều 11 Luật Nhà ở cần xem riêng.",
+      "trigger_vocabulary_and_exclusion_review": "«Sở hữu chung» có thể chỉ hành lang. JSON không loại trừ; v2 có thể lọc cả đoạn có hành lang và căn thuê.",
+      "cross_clause_and_expected_behavior_review": "So giấy tờ và chữ ký đúng hướng. Đầu ra hiện chỉ yêu cầu xác minh.",
+      "rationale": "Giữ checklist có điều kiện trong khi thử phạm vi đồng ý giới hạn và xác nhận nhãn đánh giá.",
+      "potential_false_positive": "Hai người cùng ở bị hiểu là đồng chủ.",
+      "potential_false_negative": "Hai tên trên giấy tờ nhưng hợp đồng không ghi «tài sản chung».",
+      "legal_expert_review": "Xác định chế độ sở hữu, hình thức đồng ý và phân biệt sử dụng với định đoạt.",
+      "reviewer_follow_up": "Giữ nguyên trường và thử người ở ghép, đồng ý theo tầng và hành lang chung trong cùng đoạn.",
+      "claim_ids": [
+        "co_owner_consent-01",
+        "co_owner_consent-02"
+      ],
+      "source_ids": [
+        "blds_2015",
+        "luat_nha_o_2023",
+        "ban_an_12_2022_ds_st_bac_giang"
+      ],
+      "evidence_ids": [
+        "e3-remaining-09",
+        "e3-remaining-10",
+        "e3-remaining-11",
+        "e3-remaining-41"
+      ],
+      "proposed_field_changes": [],
+      "evidence_review": [
+        {
+          "claim_id": "co_owner_consent-01",
+          "claim_status": "pending",
+          "verified_support_ids": [
+            "e3-remaining-09"
+          ],
+          "verified_context_ids": [
+            "e3-remaining-41"
+          ],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Chưa xác nhận hiệu quả của từ khóa, loại trừ hoặc checklist qua đánh giá độc lập."
+        },
+        {
+          "claim_id": "co_owner_consent-02",
+          "claim_status": "pending",
+          "verified_support_ids": [],
+          "verified_context_ids": [
+            "e3-remaining-10",
+            "e3-remaining-11"
+          ],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Xác định chế độ sở hữu, hình thức đồng ý và phân biệt sử dụng với định đoạt."
+        }
+      ]
+    },
+    {
+      "heuristic_id": "sublease_scope",
+      "title_vi": "Phạm vi cho thuê lại",
+      "preliminary_recommendation": "REVISE",
+      "human_review_priority": 2,
+      "purpose_and_synthetic_example": "Hợp đồng gốc đến tháng 6, thuê lại đến tháng 9, giấy đồng ý chỉ nêu một phòng.",
+      "taxonomy_alignment": "A/B-AUT-01 đúng cấp chủ đề nhưng các điều đại diện chỉ liên quan một phần.",
+      "trigger_vocabulary_and_exclusion_review": "«Thuê lại» có thể chỉ thuê tiếp. Loại trừ bãi xe theo đoạn có thể che giao dịch căn hộ.",
+      "cross_clause_and_expected_behavior_review": "Đầu ra cần đối chiếu vai trò, đối tượng, hạn và chấp thuận trước khi nói vượt phạm vi.",
+      "rationale": "Điều 475 và Điều 170 khoản 4 hỗ trợ xem sự đồng ý. Án Bắc Giang minh họa phân loại theo chứng cứ.",
+      "potential_false_positive": "Người ở ghép hoặc đối tác kinh doanh bị xem là người thuê lại.",
+      "potential_false_negative": "Cho bên thứ ba ở có thu tiền mà không dùng từ «cho thuê lại».",
+      "legal_expert_review": "Kiểm tra điều kiện đồng ý, hết thuê gốc và quyền bên thứ ba.",
+      "reviewer_follow_up": "Thử HO-30 với bãi xe cùng đoạn, khác đoạn và chỉ có bãi xe.",
+      "claim_ids": [
+        "sublease_scope-01",
+        "sublease_scope-02"
+      ],
+      "source_ids": [
+        "luat_nha_o_2023",
+        "blds_2015",
+        "ban_an_12_2022_ds_st_bac_giang"
+      ],
+      "evidence_ids": [
+        "e3-remaining-12",
+        "e3-remaining-13",
+        "e3-remaining-14"
+      ],
+      "proposed_field_changes": [
+        {
+          "field": "exclusions",
+          "before": [
+            "cho thuê lại chỗ đỗ xe"
+          ],
+          "after": [],
+          "rationale": "Thử tránh veto cả đoạn và chuyển phân biệt đối tượng vào checklist; đo nhiễu bãi xe.",
+          "evidence_ids": [],
+          "basis_kind": "retrieval_hypothesis",
+          "evaluation_note": "Thử HO-30 với bãi xe cùng đoạn, khác đoạn và chỉ có bãi xe."
+        },
+        {
+          "field": "cross_clause_checks",
+          "before": [
+            "Compare the head lease prohibition or consent clause to the sublease and attached approval"
+          ],
+          "after": [
+            "Ghép hợp đồng gốc, hợp đồng thuê lại và văn bản đồng ý theo vai trò, căn hoặc phần nhà, mục đích, thời hạn và điều kiện. Nếu đối tượng chỉ là chỗ đỗ xe, ghi ngoài phạm vi nhà ở."
+          ],
+          "rationale": "Kiểm tra cùng tài sản và phạm vi đồng ý.",
+          "evidence_ids": [
+            "e3-remaining-12",
+            "e3-remaining-13",
+            "e3-remaining-14"
+          ],
+          "basis_kind": "editorial_proposal"
+        }
+      ],
+      "evidence_review": [
+        {
+          "claim_id": "sublease_scope-01",
+          "claim_status": "pending",
+          "verified_support_ids": [
+            "e3-remaining-12"
+          ],
+          "verified_context_ids": [
+            "e3-remaining-14"
+          ],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Chưa xác nhận hiệu quả của từ khóa, loại trừ hoặc checklist qua đánh giá độc lập."
+        },
+        {
+          "claim_id": "sublease_scope-02",
+          "claim_status": "pending",
+          "verified_support_ids": [],
+          "verified_context_ids": [
+            "e3-remaining-13"
+          ],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Kiểm tra điều kiện đồng ý, hết thuê gốc và quyền bên thứ ba."
+        }
+      ]
+    },
+    {
+      "heuristic_id": "wear_baseline",
+      "title_vi": "Hao mòn và hiện trạng ban đầu",
+      "preliminary_recommendation": "REVISE",
+      "human_review_priority": 1,
+      "purpose_and_synthetic_example": "Sàn đã xước lúc nhận, nhưng bảng quyết toán tính thay cả sàn khi trả.",
+      "taxonomy_alignment": "B-MNT-01 liên quan sửa chữa, B-TRM-05 liên quan trả nhà, B-PEN-02 liên quan yêu cầu bồi thường. Chọn theo hành vi đang xét.",
+      "trigger_vocabulary_and_exclusion_review": "«Nguyên trạng» có thể nói về đồ khác. JSON không loại trừ; bộ lọc xe v2 có thể che điều kiểm kê nhà cùng đoạn.",
+      "cross_clause_and_expected_behavior_review": "Checklist hiện yêu cầu so bàn giao và khấu trừ. Cần ghép theo hạng mục, vị trí, thời điểm và nguyên nhân.",
+      "rationale": "Điều 476, 479 và 482 cùng án 49/2021 hỗ trợ đối chiếu hiện trạng. Nguồn chưa xác định chi phí sửa hoặc thay trong từng hồ sơ.",
+      "potential_false_positive": "Vết xước ở hai phòng bị ghép thành cùng hạng mục.",
+      "potential_false_negative": "Bảng trừ ghi «thay ván vì có vết xước» ở điều xa.",
+      "legal_expert_review": "Kiểm tra ranh giới hao mòn, lỗi, cách chứng minh thiệt hại và căn cứ thay mới.",
+      "reviewer_follow_up": "Thử HO-25 với hai phòng khác nhau và cùng một phòng.",
+      "claim_ids": [
+        "wear_baseline-01",
+        "wear_baseline-02"
+      ],
+      "source_ids": [
+        "blds_2015",
+        "ban_an_49_2021_ds_pt"
+      ],
+      "evidence_ids": [
+        "e3-remaining-15",
+        "e3-remaining-16",
+        "e3-remaining-17"
+      ],
+      "proposed_field_changes": [
+        {
+          "field": "cross_clause_checks",
+          "before": [
+            "Compare handover records with repair duties and deposit deductions"
+          ],
+          "after": [
+            "So biên bản nhận, ảnh, biên bản trả và khoản sửa hoặc trừ cọc theo cùng hạng mục, vị trí, ngày và hiện trạng. Ghi phần nguyên nhân hoặc chi phí chưa có chứng từ."
+          ],
+          "rationale": "Tránh dùng bằng chứng của hạng mục khác.",
+          "evidence_ids": [
+            "e3-remaining-15",
+            "e3-remaining-16",
+            "e3-remaining-17"
+          ],
+          "basis_kind": "editorial_proposal"
+        },
+        {
+          "field": "expected_behavior",
+          "before": "Explain baseline gaps before assigning responsibility.",
+          "after": "Tách hư hỏng có sẵn, hao mòn và hư hỏng mới khi có chứng cứ. Ghi khoảng trống trước khi nêu khả năng phát sinh chi phí.",
+          "rationale": "Hỗ trợ đánh giá căn cứ mà không mặc định tiền thay mới.",
+          "evidence_ids": [
+            "e3-remaining-15",
+            "e3-remaining-16",
+            "e3-remaining-17"
+          ],
+          "basis_kind": "editorial_proposal"
+        }
+      ],
+      "evidence_review": [
+        {
+          "claim_id": "wear_baseline-01",
+          "claim_status": "pending",
+          "verified_support_ids": [
+            "e3-remaining-15",
+            "e3-remaining-17"
+          ],
+          "verified_context_ids": [],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Chưa xác nhận hiệu quả của từ khóa, loại trừ hoặc checklist qua đánh giá độc lập."
+        },
+        {
+          "claim_id": "wear_baseline-02",
+          "claim_status": "pending",
+          "verified_support_ids": [],
+          "verified_context_ids": [
+            "e3-remaining-16"
+          ],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Kiểm tra ranh giới hao mòn, lỗi, cách chứng minh thiệt hại và căn cứ thay mới."
+        }
+      ]
+    },
+    {
+      "heuristic_id": "repair_reimbursement",
+      "title_vi": "Tự sửa và hoàn chi phí",
+      "preliminary_recommendation": "REVISE",
+      "human_review_priority": 1,
+      "purpose_and_synthetic_example": "Ống nước vỡ, người thuê báo chủ nhà rồi gọi thợ. Hóa đơn cần được kiểm tra cùng điều về chi phí.",
+      "taxonomy_alignment": "A-MNT-03 và B-MNT-04 phù hợp theo bên chịu ảnh hưởng; tách quyền yêu cầu sửa và yêu cầu hoàn chi phí.",
+      "trigger_vocabulary_and_exclusion_review": "«Thông báo» hoặc «khẩn cấp» có thể không liên quan chi phí. Phủ định lồng HO-21 dễ lọt. Veto sửa xe có thể che việc sửa nhà trong cùng đoạn.",
+      "cross_clause_and_expected_behavior_review": "Ghép điều sửa chữa, thông báo nhận được, phản hồi, sự đồng ý, hóa đơn và loại công việc. Đầu ra hiện cần tách cơ chế chưa ghi với cơ chế đã thỏa thuận.",
+      "rationale": "Điều 477, 479 và án 657/2024 hỗ trợ tách loại công việc và chứng từ. Điều 132 chỉ cho ngữ cảnh theo khoản.",
+      "potential_false_positive": "Câu phủ nhận quyền yêu cầu hoàn bị hiểu là có thủ tục hoàn.",
+      "potential_false_negative": "«Bỏ tiền túi gọi thợ rồi chủ nhà gửi lại» không khớp.",
+      "legal_expert_review": "Rà soát điều kiện tự sửa, hoàn chi phí hợp lý và quan hệ giữa BLDS với Luật Nhà ở.",
+      "reviewer_follow_up": "Thử HO-14 và HO-21 trước khi sửa logic phủ định v2 ở một đợt riêng.",
+      "claim_ids": [
+        "repair_reimbursement-01",
+        "repair_reimbursement-02"
+      ],
+      "source_ids": [
+        "blds_2015",
+        "luat_nha_o_2023",
+        "ban_an_657_2024_ds_pt"
+      ],
+      "evidence_ids": [
+        "e3-remaining-18",
+        "e3-remaining-19",
+        "e3-remaining-20"
+      ],
+      "proposed_field_changes": [
+        {
+          "field": "triggers",
+          "before": [
+            [
+              "sửa chữa",
+              "bảo trì"
+            ],
+            [
+              "hoàn trả chi phí",
+              "chi phí hợp lý",
+              "khẩn cấp",
+              "thông báo"
+            ]
+          ],
+          "after": [
+            [
+              "sửa chữa",
+              "bảo trì",
+              "gọi thợ"
+            ],
+            [
+              "hoàn trả chi phí",
+              "chi phí hợp lý",
+              "khẩn cấp",
+              "hoàn lại tiền sửa",
+              "ứng tiền sửa"
+            ]
+          ],
+          "rationale": "Thử bỏ «thông báo» đơn lẻ khỏi nhóm thứ hai và thêm cách nói về ứng tiền. Phải kiểm tra tác động khi v2 bổ sung biến thể.",
+          "evidence_ids": [],
+          "basis_kind": "retrieval_hypothesis",
+          "evaluation_note": "Thử HO-14 và HO-21 trước khi sửa logic phủ định v2 ở một đợt riêng."
+        },
+        {
+          "field": "expected_behavior",
+          "before": "State the documented steps and surface unresolved reimbursement conditions.",
+          "after": "Phân biệt tự sửa hư hỏng, nâng cấp có đồng ý và trường hợp hợp đồng chưa ghi thủ tục. Nêu phần đã thông báo, chứng từ có thật và điều kiện hoàn còn thiếu.",
+          "rationale": "Tránh biến câu phủ định thành quyền hoặc thủ tục đã được thiết lập.",
+          "evidence_ids": [
+            "e3-remaining-18",
+            "e3-remaining-19",
+            "e3-remaining-20"
+          ],
+          "basis_kind": "editorial_proposal"
+        }
+      ],
+      "evidence_review": [
+        {
+          "claim_id": "repair_reimbursement-01",
+          "claim_status": "pending",
+          "verified_support_ids": [
+            "e3-remaining-18",
+            "e3-remaining-20"
+          ],
+          "verified_context_ids": [],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Chưa xác nhận hiệu quả của từ khóa, loại trừ hoặc checklist qua đánh giá độc lập."
+        },
+        {
+          "claim_id": "repair_reimbursement-02",
+          "claim_status": "pending",
+          "verified_support_ids": [],
+          "verified_context_ids": [
+            "e3-remaining-19"
+          ],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Rà soát điều kiện tự sửa, hoàn chi phí hợp lý và quan hệ giữa BLDS với Luật Nhà ở."
+        }
+      ]
+    },
+    {
+      "heuristic_id": "repair_disruption",
+      "title_vi": "Mất công năng và tiền thuê",
+      "preliminary_recommendation": "REVISE",
+      "human_review_priority": 1,
+      "purpose_and_synthetic_example": "Nhà phải bỏ trống hai tuần để sửa, nhưng lịch thu tiền vẫn tính cả tháng.",
+      "taxonomy_alignment": "B-MNT-03 phù hợp với tiền thuê trong kỳ gián đoạn. A-MNT-05 liên quan nghĩa vụ duy trì công năng.",
+      "trigger_vocabulary_and_exclusion_review": "Hai nhóm v2 ưu tiên cùng đoạn và có thể bắt sửa xe. JSON không loại trừ; phủ định rộng về xe cũng có thể che lối vào duy nhất.",
+      "cross_clause_and_expected_behavior_review": "Cần nối công việc, khu vực, thời gian, việc chuyển chỗ và kỳ tiền thuê. Đầu ra chỉ nên nêu điều chỉnh có căn cứ.",
+      "rationale": "Điều 132 khoản 3 hỗ trợ đối chiếu khi phải chuyển chỗ. Điều 477 cung cấp ngữ cảnh cho giảm công năng.",
+      "potential_false_positive": "Bảo trì xe gây tắc lối ga-ra nhưng căn hộ dùng bình thường.",
+      "potential_false_negative": "Điều sửa, lịch phải dọn đi và kỳ tiền thuê nằm khác đoạn.",
+      "legal_expert_review": "Kiểm tra quyền và mức điều chỉnh khi chỉ mất một phần công năng hoặc không phải chuyển chỗ.",
+      "reviewer_follow_up": "Thử HO-09 và HO-26, dùng cùng căn, ngày và việc tiếp cận làm đối chứng.",
+      "claim_ids": [
+        "repair_disruption-01",
+        "repair_disruption-02"
+      ],
+      "source_ids": [
+        "luat_nha_o_2023",
+        "blds_2015"
+      ],
+      "evidence_ids": [
+        "e3-remaining-21",
+        "e3-remaining-22"
+      ],
+      "proposed_field_changes": [
+        {
+          "field": "required_context",
+          "before": [
+            "Affected area, dates, access plan, temporary accommodation and rent schedule"
+          ],
+          "after": [
+            "Căn hoặc khu vực bị ảnh hưởng, thời gian thực tế, khả năng tiếp cận, việc phải chuyển chỗ, thỏa thuận chỗ ở tạm và kỳ tiền thuê đã trả."
+          ],
+          "rationale": "Xác định đúng đối tượng và thời gian.",
+          "evidence_ids": [
+            "e3-remaining-21",
+            "e3-remaining-22"
+          ],
+          "basis_kind": "editorial_proposal"
+        },
+        {
+          "field": "cross_clause_checks",
+          "before": [
+            "Compare repair access provisions with rent adjustment and early exit terms"
+          ],
+          "after": [
+            "Đối chiếu điều sửa chữa, hạn chế sử dụng và điều tiền thuê theo cùng căn, khu vực, ngày và kỳ. Ghi riêng phần mất công năng và việc phải chuyển chỗ."
+          ],
+          "rationale": "Giữ được hồ sơ có chứng cứ tách đoạn mà không suy từ từ khóa.",
+          "evidence_ids": [
+            "e3-remaining-21",
+            "e3-remaining-22"
+          ],
+          "basis_kind": "editorial_proposal"
+        },
+        {
+          "field": "expected_behavior",
+          "before": "Identify any express rent adjustment or relief and the periods it covers.",
+          "after": "Nêu phần gián đoạn theo hồ sơ, khoản tiền thuê bị ảnh hưởng và điều chỉnh được ghi. Báo thiếu căn cứ nếu chưa có thỏa thuận hoặc dữ kiện.",
+          "rationale": "Tránh áp một công thức cho mọi gián đoạn.",
+          "evidence_ids": [
+            "e3-remaining-21",
+            "e3-remaining-22"
+          ],
+          "basis_kind": "editorial_proposal"
+        }
+      ],
+      "evidence_review": [
+        {
+          "claim_id": "repair_disruption-01",
+          "claim_status": "pending",
+          "verified_support_ids": [
+            "e3-remaining-21"
+          ],
+          "verified_context_ids": [],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Chưa xác nhận hiệu quả của từ khóa, loại trừ hoặc checklist qua đánh giá độc lập."
+        },
+        {
+          "claim_id": "repair_disruption-02",
+          "claim_status": "pending",
+          "verified_support_ids": [],
+          "verified_context_ids": [
+            "e3-remaining-22"
+          ],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Kiểm tra quyền và mức điều chỉnh khi chỉ mất một phần công năng hoặc không phải chuyển chỗ."
+        }
+      ]
+    },
+    {
+      "heuristic_id": "rent_increase",
+      "title_vi": "Tăng giá thuê và kỳ áp dụng",
+      "preliminary_recommendation": "REVISE",
+      "human_review_priority": 1,
+      "purpose_and_synthetic_example": "Bảng giá giữ giá 12 tháng nhưng điều khác cho đổi tiền hàng tháng; cần biết điều nào áp dụng kỳ nào.",
+      "taxonomy_alignment": "A/B-DEP-05 phù hợp với nghi vấn giá đổi thiếu căn cứ. A-MNT-04 chỉ dùng khi liên quan cải tạo.",
+      "trigger_vocabulary_and_exclusion_review": "Cụm «giá thuê mới» v2 có thể bắt giá chào ban đầu. JSON không loại trừ, nên cần xác định cùng căn và hợp đồng đang chạy.",
+      "cross_clause_and_expected_behavior_review": "So điều giá, gia hạn, cải tạo và sửa đổi đúng hướng. Đầu ra cần phân biệt lịch đã thỏa thuận với đề nghị thay đổi.",
+      "rationale": "Luật Nhà ở hỗ trợ tách các cơ chế. Dẫn Điều 68, 72 Luật KDBĐS lệch chủ đề.",
+      "potential_false_positive": "Giá chào căn khác bị coi là tăng giữa kỳ.",
+      "potential_false_negative": "Điều khoản ghi «chủ nhà tự ấn định tiền nhà tháng sau».",
+      "legal_expert_review": "Kiểm tra quan hệ Điều 132 và 170, sự đồng ý cải tạo, điều kiện thông báo và phạm vi luật.",
+      "reviewer_follow_up": "Thử HO-15 với giá chào lần đầu và hai kỳ trong cùng hợp đồng.",
+      "claim_ids": [
+        "rent_increase-01",
+        "rent_increase-02"
+      ],
+      "source_ids": [
+        "luat_nha_o_2023",
+        "luat_kdbds_2023"
+      ],
+      "evidence_ids": [
+        "e3-remaining-23",
+        "e3-remaining-24",
+        "e3-remaining-25"
+      ],
+      "proposed_field_changes": [
+        {
+          "field": "triggers",
+          "before": [
+            [
+              "tăng giá thuê",
+              "điều chỉnh giá thuê",
+              "thay đổi giá thuê"
+            ]
+          ],
+          "after": [
+            [
+              "tăng giá thuê",
+              "điều chỉnh giá thuê",
+              "thay đổi giá thuê",
+              "ấn định tiền nhà",
+              "mức thuê tháng sau"
+            ]
+          ],
+          "rationale": "Thử đường khớp cho cách nói đổi giá gián tiếp, rồi đối chứng với giá kỳ đầu và căn khác.",
+          "evidence_ids": [],
+          "basis_kind": "retrieval_hypothesis",
+          "evaluation_note": "Thử HO-15 với giá chào lần đầu và hai kỳ trong cùng hợp đồng."
+        },
+        {
+          "field": "vocabulary",
+          "before": [
+            "tăng giá thuê",
+            "điều chỉnh giá thuê",
+            "thay đổi giá thuê"
+          ],
+          "after": [
+            "tăng giá thuê",
+            "điều chỉnh giá thuê",
+            "thay đổi giá thuê",
+            "giá thuê mới",
+            "ấn định tiền nhà",
+            "mức thuê tháng sau"
+          ],
+          "rationale": "Thử tăng tín hiệu xếp hạng cho cách nói gián tiếp; từ vựng riêng không mở đường khớp.",
+          "evidence_ids": [],
+          "basis_kind": "retrieval_hypothesis",
+          "evaluation_note": "Thử HO-15 với giá chào lần đầu và hai kỳ trong cùng hợp đồng."
+        },
+        {
+          "field": "expected_behavior",
+          "before": "Show the relevant pricing mechanism and flag incompatible dates or formulas.",
+          "after": "Phân biệt giá ban đầu, lịch tăng đã thỏa thuận, đề nghị đổi giữa kỳ và đổi sau cải tạo. Ghi căn, giá gốc, giá đề nghị, kỳ áp dụng và chứng cứ báo hoặc đồng ý.",
+          "rationale": "Tránh gắn cơ chế tăng sau cải tạo cho mọi lần đổi giá.",
+          "evidence_ids": [
+            "e3-remaining-23",
+            "e3-remaining-24",
+            "e3-remaining-25"
+          ],
+          "basis_kind": "editorial_proposal"
+        }
+      ],
+      "evidence_review": [
+        {
+          "claim_id": "rent_increase-01",
+          "claim_status": "pending",
+          "verified_support_ids": [
+            "e3-remaining-23"
+          ],
+          "verified_context_ids": [],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Chưa xác nhận hiệu quả của từ khóa, loại trừ hoặc checklist qua đánh giá độc lập."
+        },
+        {
+          "claim_id": "rent_increase-02",
+          "claim_status": "pending",
+          "verified_support_ids": [],
+          "verified_context_ids": [
+            "e3-remaining-24",
+            "e3-remaining-25"
+          ],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Kiểm tra quan hệ Điều 132 và 170, sự đồng ý cải tạo, điều kiện thông báo và phạm vi luật."
+        }
+      ]
+    },
+    {
+      "heuristic_id": "utility_service_fees",
+      "title_vi": "Phí dịch vụ và điện nước",
+      "preliminary_recommendation": "REVISE",
+      "human_review_priority": 2,
+      "purpose_and_synthetic_example": "Giá thuê ghi đã gồm phí quản lý nhưng bảng phí tháng lại thu riêng dòng đó.",
+      "taxonomy_alignment": "A/B-DEP-07 phù hợp với khoản thu thiếu căn cứ. B-DEP-08 chỉ hợp khi giá hoặc thanh toán thực sự chưa rõ.",
+      "trigger_vocabulary_and_exclusion_review": "Một tên phí có thể chỉ là mô tả tiện ích. Loại trừ phí môi giới có thể che khoản tiện ích cùng đoạn.",
+      "cross_clause_and_expected_behavior_review": "So giá trọn gói, phụ lục phí và kỳ chốt đúng hướng. Cần ghép tên khoản, dịch vụ, kỳ, công tơ và người thu.",
+      "rationale": "Điều 151 hỗ trợ tách phí quản lý chung cư và khoản riêng. Hai bản án chỉ cho ngữ cảnh về khoản đã ghi trong vụ.",
+      "potential_false_positive": "Dịch vụ ghi trong phần quảng cáo bị xem là khoản thu.",
+      "potential_false_negative": "Tiền điện viết «theo số trên đồng hồ» nằm ngoài bảng phí.",
+      "legal_expert_review": "Kiểm tra biểu giá, phạm vi Điều 151, chủ thể và địa phương theo kỳ.",
+      "reviewer_follow_up": "Thử VN-41 với phí môi giới cùng đoạn và khác đoạn.",
+      "claim_ids": [
+        "utility_service_fees-01",
+        "utility_service_fees-02"
+      ],
+      "source_ids": [
+        "luat_nha_o_2023",
+        "blds_2015",
+        "ban_an_12_2022_ds_st_bac_giang",
+        "ban_an_302_2023_ds_pt"
+      ],
+      "evidence_ids": [
+        "e3-remaining-26",
+        "e3-remaining-27",
+        "e3-remaining-28",
+        "e3-remaining-29"
+      ],
+      "proposed_field_changes": [
+        {
+          "field": "exclusions",
+          "before": [
+            "phí dịch vụ môi giới"
+          ],
+          "after": [],
+          "rationale": "Thử chuyển phân biệt môi giới sang từng khoản, tránh veto đoạn chứa cả điện nước; phải đo tăng nhiễu.",
+          "evidence_ids": [],
+          "basis_kind": "retrieval_hypothesis",
+          "evaluation_note": "Thử VN-41 với phí môi giới cùng đoạn và khác đoạn."
+        },
+        {
+          "field": "cross_clause_checks",
+          "before": [
+            "Compare inclusive rent wording with the fee annex and final utility settlement"
+          ],
+          "after": [
+            "Ghép tên phí, dịch vụ, công tơ, kỳ hóa đơn, đơn giá, đối tượng và người thu giữa hợp đồng, phụ lục và chứng từ. Tách phí môi giới của giao dịch khác."
+          ],
+          "rationale": "Chỉ nêu khả năng thu trùng khi hai dòng cùng một khoản và kỳ.",
+          "evidence_ids": [
+            "e3-remaining-26",
+            "e3-remaining-27",
+            "e3-remaining-28",
+            "e3-remaining-29"
+          ],
+          "basis_kind": "editorial_proposal"
+        },
+        {
+          "field": "expected_behavior",
+          "before": "List charges with their basis and identify unclear or duplicate billing.",
+          "after": "Liệt kê khoản đã gồm, tính riêng hoặc chưa rõ. Nêu hai dòng có thể trùng và dữ kiện cần so; chuyển việc xác minh biểu giá cho chuyên gia.",
+          "rationale": "Tách mâu thuẫn hợp đồng khỏi giá hợp pháp.",
+          "evidence_ids": [
+            "e3-remaining-26",
+            "e3-remaining-27",
+            "e3-remaining-28",
+            "e3-remaining-29"
+          ],
+          "basis_kind": "editorial_proposal"
+        }
+      ],
+      "evidence_review": [
+        {
+          "claim_id": "utility_service_fees-01",
+          "claim_status": "pending",
+          "verified_support_ids": [
+            "e3-remaining-26"
+          ],
+          "verified_context_ids": [
+            "e3-remaining-28",
+            "e3-remaining-29"
+          ],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Chưa xác nhận hiệu quả của từ khóa, loại trừ hoặc checklist qua đánh giá độc lập."
+        },
+        {
+          "claim_id": "utility_service_fees-02",
+          "claim_status": "pending",
+          "verified_support_ids": [],
+          "verified_context_ids": [
+            "e3-remaining-27"
+          ],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Kiểm tra biểu giá, phạm vi Điều 151, chủ thể và địa phương theo kỳ."
+        }
+      ]
+    },
+    {
+      "heuristic_id": "tax_incidence",
+      "title_vi": "Giá, thuế và nộp thay",
+      "preliminary_recommendation": "RESEARCH_MORE",
+      "human_review_priority": 1,
+      "purpose_and_synthetic_example": "Bảng giá ghi đã gồm thuế nhưng điều khác yêu cầu nộp thêm và nộp thay.",
+      "taxonomy_alignment": "A-TAX-04 và A-TAX-05 đúng chủ đề phân bổ và mâu thuẫn. B-TAX-03 chỉ hợp nếu có nghĩa vụ nộp thay và vấn đề phối hợp hồ sơ.",
+      "trigger_vocabulary_and_exclusion_review": "Từ «hóa đơn» có thể thuộc nội thất. JSON không loại trừ; v2 cần dấu hiệu thuế hoặc nộp thay.",
+      "cross_clause_and_expected_behavior_review": "Checklist đã đối chiếu giá, thuế và chứng từ. Cần giữ việc suy nghĩa vụ pháp định ngoài phạm vi giải thích hợp đồng.",
+      "rationale": "Án 657/2024 hỗ trợ sự phân biệt trong vụ cũ. Hỏi đáp 166039 chỉ theo tình huống; điều luật thuế còn chờ đối chiếu.",
+      "potential_false_positive": "Thuế VAT trên hóa đơn nội thất cùng dòng gần giá thuê.",
+      "potential_false_negative": "Giá ghi «số thực nhận» và thỏa thuận nộp thay ở phụ lục.",
+      "legal_expert_review": "Đọc nguyên văn Điều 37 Luật 108, NĐ 68 và 141, văn bản hóa đơn và chuyển tiếp theo đối tượng và ngày.",
+      "reviewer_follow_up": "Chưa sửa trường. Thu từng tình huống gồm bên thuê cá nhân và tổ chức, có hoặc không có điều nộp thay, trước và sau mốc áp dụng.",
+      "claim_ids": [
+        "tax_incidence-01",
+        "tax_incidence-02"
+      ],
+      "source_ids": [
+        "ban_an_657_2024_ds_pt",
+        "hd_thue_dong_thap_166039"
+      ],
+      "evidence_ids": [
+        "e3-remaining-30",
+        "e3-remaining-31"
+      ],
+      "proposed_field_changes": [],
+      "evidence_review": [
+        {
+          "claim_id": "tax_incidence-01",
+          "claim_status": "pending",
+          "verified_support_ids": [
+            "e3-remaining-30"
+          ],
+          "verified_context_ids": [],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Chưa xác nhận hiệu quả của từ khóa, loại trừ hoặc checklist qua đánh giá độc lập."
+        },
+        {
+          "claim_id": "tax_incidence-02",
+          "claim_status": "pending",
+          "verified_support_ids": [],
+          "verified_context_ids": [
+            "e3-remaining-31"
+          ],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Đọc nguyên văn Điều 37 Luật 108, NĐ 68 và 141, văn bản hóa đơn và chuyển tiếp theo đối tượng và ngày."
+        }
+      ]
+    },
+    {
+      "heuristic_id": "overlapping_remedies",
+      "title_vi": "Chế tài cùng sự kiện",
+      "preliminary_recommendation": "REVISE",
+      "human_review_priority": 1,
+      "purpose_and_synthetic_example": "Một kỳ chậm trả có lãi, phạt và ghi trừ cọc; cần kiểm tra khoản nào được ghi có trước khi cộng.",
+      "taxonomy_alignment": "B-PEN-03 hợp khi phạt chưa rõ. B-PEN-04 chỉ liên quan sửa hoặc thay vượt thiệt hại. B-DEP-03 dành cho mất cọc gắn vi phạm.",
+      "trigger_vocabulary_and_exclusion_review": "Hai cụm chế tài có thể gọi cùng một khoản hoặc hai vi phạm. JSON không loại trừ; lọc mọi ghi có sẽ che trường hợp vừa cấn vừa cộng.",
+      "cross_clause_and_expected_behavior_review": "So điều phạt và quyết toán đúng hướng. Tính số ròng khi đã phân loại từng khoản cùng sự kiện.",
+      "rationale": "BLDS hỗ trợ tách cơ chế. Án Bắc Giang chỉ cho ngữ cảnh các dòng tiền trong vụ.",
+      "potential_false_positive": "Thu một khoản phạt bằng cọc bị đếm hai lần.",
+      "potential_false_negative": "Hai khoản cùng kỳ được nối bằng cách nói gián tiếp.",
+      "legal_expert_review": "Kiểm tra điều kiện cộng phạt, lãi, bồi thường, xử lý cọc và chứng cứ thiệt hại.",
+      "reviewer_follow_up": "Thử HO-01, HO-29 và VN-44 trước khi chỉnh quy tắc v2.",
+      "claim_ids": [
+        "overlapping_remedies-01",
+        "overlapping_remedies-02"
+      ],
+      "source_ids": [
+        "blds_2015",
+        "ban_an_12_2022_ds_st_bac_giang"
+      ],
+      "evidence_ids": [
+        "e3-remaining-32",
+        "e3-remaining-33",
+        "e3-remaining-34"
+      ],
+      "proposed_field_changes": [
+        {
+          "field": "reasoning_checklist",
+          "before": [
+            "Map each remedy to the event and loss and identify alternative or credited amounts"
+          ],
+          "after": [
+            "Ghép từng khoản với cùng vi phạm, kỳ, công thức và thiệt hại. Ghi riêng khoản phải trả, khoản đã trả hoặc được ghi có, rồi tính số ròng nếu đủ dữ kiện."
+          ],
+          "rationale": "Tránh cộng trùng một nghĩa vụ hoặc gộp hai sự kiện.",
+          "evidence_ids": [
+            "e3-remaining-32",
+            "e3-remaining-33",
+            "e3-remaining-34"
+          ],
+          "basis_kind": "editorial_proposal"
+        },
+        {
+          "field": "expected_behavior",
+          "before": "Report potential overlap with calculations where inputs are known.",
+          "after": "Báo khả năng cộng dồn theo từng sự kiện, chỉ tính số ròng khi đủ đầu vào và nêu khoản chưa rõ. Chuyển đánh giá khả năng áp dụng đồng thời cho chuyên gia.",
+          "rationale": "Nguồn chỉ hỗ trợ có điều kiện.",
+          "evidence_ids": [
+            "e3-remaining-32",
+            "e3-remaining-33",
+            "e3-remaining-34"
+          ],
+          "basis_kind": "editorial_proposal"
+        }
+      ],
+      "evidence_review": [
+        {
+          "claim_id": "overlapping_remedies-01",
+          "claim_status": "pending",
+          "verified_support_ids": [
+            "e3-remaining-32"
+          ],
+          "verified_context_ids": [
+            "e3-remaining-34"
+          ],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Chưa xác nhận hiệu quả của từ khóa, loại trừ hoặc checklist qua đánh giá độc lập."
+        },
+        {
+          "claim_id": "overlapping_remedies-02",
+          "claim_status": "pending",
+          "verified_support_ids": [],
+          "verified_context_ids": [
+            "e3-remaining-33"
+          ],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Kiểm tra điều kiện cộng phạt, lãi, bồi thường, xử lý cọc và chứng cứ thiệt hại."
+        }
+      ]
+    },
+    {
+      "heuristic_id": "return_milestones",
+      "title_vi": "Mốc trả nhà và bàn giao",
+      "preliminary_recommendation": "REVISE",
+      "human_review_priority": 2,
+      "purpose_and_synthetic_example": "Người thuê dọn ngày 28, giao chìa ngày 29 và ký biên bản ngày 30. Phạt và tiền cọc có thể dùng mốc khác nhau.",
+      "taxonomy_alignment": "A-TRM-05 và B-TRM-06 phù hợp với tiêu chí trả. B-PEN-05 chỉ dùng khi có phạt chậm bàn giao.",
+      "trigger_vocabulary_and_exclusion_review": "«Bàn giao» cũng chỉ nhận nhà. JSON không loại trừ; v2 cần dấu hiệu trả nhà, nhưng có thể bỏ cách nói về phòng.",
+      "cross_clause_and_expected_behavior_review": "So tiền thuê, phạt và hoàn cọc đúng hướng. Đầu ra cần nêu mốc nào ứng với nghĩa vụ nào.",
+      "rationale": "Điều 482 hỗ trợ vai trò mốc trả. Án 49/2021 và Điều 355, 359 chỉ cung cấp ngữ cảnh.",
+      "potential_false_positive": "Biên bản nhận chìa khóa đầu kỳ bị ghép với điều trả.",
+      "potential_false_negative": "«Giao lại phòng trọ» nằm trong tin bàn giao riêng.",
+      "legal_expert_review": "Kiểm tra giao thực tế, đề nghị giao, từ chối nhận và hiệu lực ký.",
+      "reviewer_follow_up": "Thử HO-16 và HO-24, đối chứng nhận đầu kỳ.",
+      "claim_ids": [
+        "return_milestones-01",
+        "return_milestones-02"
+      ],
+      "source_ids": [
+        "blds_2015",
+        "ban_an_49_2021_ds_pt"
+      ],
+      "evidence_ids": [
+        "e3-remaining-35",
+        "e3-remaining-36",
+        "e3-remaining-42"
+      ],
+      "proposed_field_changes": [
+        {
+          "field": "triggers",
+          "before": [
+            [
+              "bàn giao",
+              "trả nhà"
+            ],
+            [
+              "chìa khóa",
+              "chìa khoá",
+              "công tơ",
+              "biên bản",
+              "chậm bàn giao"
+            ]
+          ],
+          "after": [
+            [
+              "bàn giao",
+              "trả nhà",
+              "trả phòng thuê",
+              "giao lại phòng"
+            ],
+            [
+              "chìa khóa",
+              "chìa khoá",
+              "công tơ",
+              "biên bản",
+              "chậm bàn giao",
+              "thẻ ra vào"
+            ]
+          ],
+          "rationale": "Thử bắt cách nói về phòng; phải kiểm tra yêu cầu dấu hiệu trả nhà trong v2.",
+          "evidence_ids": [],
+          "basis_kind": "retrieval_hypothesis",
+          "evaluation_note": "Thử HO-16 và HO-24, đối chứng nhận đầu kỳ."
+        },
+        {
+          "field": "expected_behavior",
+          "before": "Identify the documented return event and any disputed timing dependencies.",
+          "after": "Ghi riêng ngày dọn, đề nghị giao, giao chìa, nhận thực tế và ký. Nêu mốc hợp đồng dùng cho tiền thuê, phạt và cọc, cùng mốc còn tranh chấp.",
+          "rationale": "Chìa khóa hoặc biên bản không mặc nhiên là mốc chung.",
+          "evidence_ids": [
+            "e3-remaining-35",
+            "e3-remaining-36",
+            "e3-remaining-42"
+          ],
+          "basis_kind": "editorial_proposal"
+        }
+      ],
+      "evidence_review": [
+        {
+          "claim_id": "return_milestones-01",
+          "claim_status": "pending",
+          "verified_support_ids": [
+            "e3-remaining-35"
+          ],
+          "verified_context_ids": [],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Chưa xác nhận hiệu quả của từ khóa, loại trừ hoặc checklist qua đánh giá độc lập."
+        },
+        {
+          "claim_id": "return_milestones-02",
+          "claim_status": "pending",
+          "verified_support_ids": [],
+          "verified_context_ids": [
+            "e3-remaining-36",
+            "e3-remaining-42"
+          ],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Kiểm tra giao thực tế, đề nghị giao, từ chối nhận và hiệu lực ký."
+        }
+      ]
+    },
+    {
+      "heuristic_id": "annex_conflict",
+      "title_vi": "Mâu thuẫn giữa phụ lục và hợp đồng",
+      "preliminary_recommendation": "REVISE",
+      "human_review_priority": 1,
+      "purpose_and_synthetic_example": "Phụ lục ghi giá 9 triệu từ tháng 4, bảng trả tháng 4 vẫn ghi 8 triệu.",
+      "taxonomy_alignment": "B-DEP-04, B-DEP-08 và B-TRM-04 chỉ hợp với trường cọc, giá hoặc gia hạn tương ứng. Không dùng chung cho mọi xung đột.",
+      "trigger_vocabulary_and_exclusion_review": "Hai nhóm từ khóa có thể bắt phụ lục sao chép nguyên văn. JSON không loại trừ; v2 cần dấu hiệu thay đổi và có thể bỏ tiêu đề tách đoạn.",
+      "cross_clause_and_expected_behavior_review": "Cần so đúng trường, kỳ, chữ ký và căn. Đầu ra giữ điều khoản đối lập và mức độ chắc chắn về thứ tự áp dụng.",
+      "rationale": "Điều 403–404 hỗ trợ so phiên bản. Án ki-ốt ghi nhận nội dung bổ sung nhưng phúc thẩm công nhận thỏa thuận.",
+      "potential_false_positive": "Giá khác nhau ở hai kỳ đúng lịch bị báo mâu thuẫn.",
+      "potential_false_negative": "Tiêu đề phụ lục bị tách khỏi dòng sửa phí.",
+      "legal_expert_review": "Kiểm tra hình thức, phạm vi sửa, ngày hiệu lực và việc các bên đã chấp nhận điều khoản trái.",
+      "reviewer_follow_up": "Thử HO-23 ở dữ liệu thô và danh sách điều khoản khi tiêu đề đứng riêng.",
+      "claim_ids": [
+        "annex_conflict-01",
+        "annex_conflict-02"
+      ],
+      "source_ids": [
+        "blds_2015",
+        "ban_an_302_2023_ds_pt"
+      ],
+      "evidence_ids": [
+        "e3-remaining-37",
+        "e3-remaining-38",
+        "e3-remaining-39"
+      ],
+      "proposed_field_changes": [
+        {
+          "field": "cross_clause_checks",
+          "before": [
+            "Compare the same payment, refund or term field across all versions and attachments"
+          ],
+          "after": [
+            "Ghép hợp đồng, phụ lục và bảng thực hiện theo cùng căn, trường dữ liệu, kỳ, phiên bản, chữ ký, ngày hiệu lực và phạm vi sửa đổi."
+          ],
+          "rationale": "Ngăn so giá của hai kỳ khác nhau và bỏ sót phụ lục tách đề mục.",
+          "evidence_ids": [
+            "e3-remaining-37",
+            "e3-remaining-38",
+            "e3-remaining-39"
+          ],
+          "basis_kind": "editorial_proposal"
+        },
+        {
+          "field": "expected_behavior",
+          "before": "Report both clauses and mark precedence unresolved where documentation is incomplete.",
+          "after": "Trình bày cả hai điều khoản, trường và kỳ xung đột. Nêu căn cứ sửa đổi được ghi và để mở thứ tự áp dụng khi chưa đủ chứng cứ.",
+          "rationale": "Giữ điều kiện Điều 403 và tránh suy từ ngày mới hơn.",
+          "evidence_ids": [
+            "e3-remaining-37",
+            "e3-remaining-38",
+            "e3-remaining-39"
+          ],
+          "basis_kind": "editorial_proposal"
+        }
+      ],
+      "evidence_review": [
+        {
+          "claim_id": "annex_conflict-01",
+          "claim_status": "pending",
+          "verified_support_ids": [
+            "e3-remaining-37"
+          ],
+          "verified_context_ids": [
+            "e3-remaining-39"
+          ],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Chưa xác nhận hiệu quả của từ khóa, loại trừ hoặc checklist qua đánh giá độc lập."
+        },
+        {
+          "claim_id": "annex_conflict-02",
+          "claim_status": "pending",
+          "verified_support_ids": [],
+          "verified_context_ids": [
+            "e3-remaining-38"
+          ],
+          "verified_contradiction_ids": [],
+          "no_verified_evidence": false,
+          "remaining_gap": "Kiểm tra hình thức, phạm vi sửa, ngày hiệu lực và việc các bên đã chấp nhận điều khoản trái."
+        }
+      ]
+    }
+  ],
+  "taxonomy_audit": [
+    {
+      "risk_codes": [
+        "A-DEP-05",
+        "B-DEP-05"
+      ],
+      "existing_legal_basis": {
+        "A-DEP-05": "Điều 68, 72 Luật Kinh doanh bất động sản 2023",
+        "B-DEP-05": "Điều 68, 72 Luật Kinh doanh bất động sản 2023"
+      },
+      "source_ids": [
+        "luat_kdbds_2023",
+        "luat_nha_o_2023"
+      ],
+      "claim_ids": [
+        "rent_increase-01",
+        "rent_increase-02"
+      ],
+      "topic_assessment": "Lệch chủ đề. Điều 68 về dịch vụ tư vấn và quản lý bất động sản; Điều 72 về hạ tầng thông tin.",
+      "scope_assessment": "Đọc Điều 132, 170 và 172 Luật Nhà ở cho trường hợp thuê nhà ở phù hợp. Điều 47 khoản 1 Luật KDBĐS chỉ cung cấp ngữ cảnh cho giá trong kinh doanh bất động sản.",
+      "effective_period_review": "Mốc 01/08/2024 của hai luật đã được đối chiếu ở E2. Kiểm tra chuyển tiếp và đối tượng trước khi dùng cho hồ sơ.",
+      "source_inspection": {
+        "luat_kdbds_2023": "official_content",
+        "luat_nha_o_2023": "official_content"
+      }
+    },
+    {
+      "risk_codes": [
+        "B-DEP-08"
+      ],
+      "existing_legal_basis": {
+        "B-DEP-08": "Điều 398 BLDS 2015, Điều 14 Bộ luật Kinh doanh bất động sản 2023"
+      },
+      "source_ids": [
+        "blds_2015",
+        "luat_kdbds_2023"
+      ],
+      "claim_ids": [
+        "deposit_identity-01",
+        "deposit_identity-02",
+        "utility_service_fees-02"
+      ],
+      "topic_assessment": "Điều 398 BLDS liên quan nội dung giá và thanh toán. Điều 14 Luật KDBĐS nói về điều kiện đưa tài sản có sẵn vào kinh doanh.",
+      "scope_assessment": "Giữ Điều 398 ở vai trò căn cứ chung. Rà khoản 1 Điều 46 chỉ khi hợp đồng thuộc pháp luật kinh doanh bất động sản.",
+      "effective_period_review": "BLDS từ 01/01/2017, Luật KDBĐS từ 01/08/2024. Không đưa luật sau vào hồ sơ trước mốc mà chưa so chuyển tiếp.",
+      "source_inspection": {
+        "blds_2015": "official_content",
+        "luat_kdbds_2023": "official_content"
+      }
+    },
+    {
+      "risk_codes": [
+        "B-AUT-05"
+      ],
+      "existing_legal_basis": {
+        "B-AUT-05": "Điều 14 Luật KDBĐS 2023"
+      },
+      "source_ids": [
+        "luat_kdbds_2023",
+        "luat_nha_o_2023",
+        "blds_2015"
+      ],
+      "claim_ids": [
+        "lessor_identity-01",
+        "lessor_identity-02"
+      ],
+      "topic_assessment": "Điều 14 Luật KDBĐS chỉ liên quan điều kiện bất động sản đưa vào kinh doanh; chưa đủ để đánh giá thông tin chủ thể và phạm vi đại diện.",
+      "scope_assessment": "Đối chiếu Điều 160–163 Luật Nhà ở và Điều 141–143 BLDS. Điều 160 có ngoại lệ về giấy chứng nhận với thuê nhà.",
+      "effective_period_review": "Luật Nhà ở và Luật KDBĐS từ 01/08/2024, BLDS từ 01/01/2017. Xác định loại giao dịch và ngày ký.",
+      "source_inspection": {
+        "luat_kdbds_2023": "official_content",
+        "luat_nha_o_2023": "official_content",
+        "blds_2015": "official_content"
+      }
+    },
+    {
+      "risk_codes": [
+        "A-AUT-02",
+        "B-AUT-02"
+      ],
+      "existing_legal_basis": {
+        "A-AUT-02": "Điều 212, 213 BLDS 2015\nĐiều 11 Luật Nhà ở 2023",
+        "B-AUT-02": "Điều 212, 213 BLDS 2015\nĐiều 11 Luật Nhà ở 2023"
+      },
+      "source_ids": [
+        "blds_2015",
+        "luat_nha_o_2023"
+      ],
+      "claim_ids": [
+        "co_owner_consent-01",
+        "co_owner_consent-02"
+      ],
+      "topic_assessment": "Điều 212–213 BLDS liên quan chế độ sở hữu gia đình hoặc vợ chồng. Điều 11 Luật Nhà ở là nghĩa vụ chung, chưa đủ cho sự đồng ý.",
+      "scope_assessment": "Rà thêm Điều 216–218 và phạm vi đại diện trong BLDS; tách quản lý, khai thác và định đoạt.",
+      "effective_period_review": "BLDS từ 01/01/2017, Luật Nhà ở từ 01/08/2024. Kiểm tra chế độ sở hữu và thời điểm giao dịch.",
+      "source_inspection": {
+        "blds_2015": "official_content",
+        "luat_nha_o_2023": "official_content"
+      }
+    },
+    {
+      "risk_codes": [
+        "A-AUT-01",
+        "B-AUT-01"
+      ],
+      "existing_legal_basis": {
+        "A-AUT-01": "Điều 117, 141, 142 BLDS 2015",
+        "B-AUT-01": "Điều 117, 141, 142 BLDS 2015"
+      },
+      "source_ids": [
+        "blds_2015",
+        "luat_nha_o_2023"
+      ],
+      "claim_ids": [
+        "sublease_scope-01",
+        "sublease_scope-02"
+      ],
+      "topic_assessment": "Điều 117, 141–142 BLDS có liên quan năng lực và đại diện. Trong tình huống cho thuê lại, dẫn chiếu thiếu quy tắc đồng ý chuyên biệt.",
+      "scope_assessment": "Kiểm tra Điều 475 BLDS và Điều 170 khoản 4, Điều 172 khoản 2 điểm đ Luật Nhà ở. Giữ dẫn chiếu đại diện cho tình huống thiếu thẩm quyền tương ứng.",
+      "effective_period_review": "BLDS từ 01/01/2017, Luật Nhà ở từ 01/08/2024. Hệ quả sau khi hết thuê gốc cần kiểm tra riêng.",
+      "source_inspection": {
+        "blds_2015": "official_content",
+        "luat_nha_o_2023": "official_content"
+      }
+    },
+    {
+      "risk_codes": [
+        "A-PEN-06"
+      ],
+      "existing_legal_basis": {
+        "A-PEN-06": "Điều 428 BLDS 2015\nĐiều 172 Luật nhà ở 2023"
+      },
+      "source_ids": [
+        "blds_2015",
+        "luat_nha_o_2023"
+      ],
+      "claim_ids": [
+        "termination_notice_clock-01",
+        "termination_notice_clock-02"
+      ],
+      "topic_assessment": "Điều 428 BLDS và Điều 172 Luật Nhà ở liên quan thông báo chấm dứt. Trình tự biên bản ở điểm e khoản 2 Điều 172 có phạm vi hẹp.",
+      "scope_assessment": "Dùng cho đúng dạng vi phạm. Chưa có căn cứ từ hai điều để áp trình tự biên bản cho mọi vi phạm.",
+      "effective_period_review": "BLDS từ 01/01/2017, Luật Nhà ở từ 01/08/2024. Kiểm tra thời kỳ, căn cứ và kênh thông báo.",
+      "source_inspection": {
+        "blds_2015": "official_content",
+        "luat_nha_o_2023": "official_content"
+      }
+    },
+    {
+      "risk_codes": [
+        "B-PEN-05"
+      ],
+      "existing_legal_basis": {
+        "B-PEN-05": "Điều 418 BLDS 2015"
+      },
+      "source_ids": [
+        "blds_2015"
+      ],
+      "claim_ids": [
+        "return_milestones-01",
+        "return_milestones-02"
+      ],
+      "topic_assessment": "Điều 418 BLDS liên quan phạt chung nhưng chưa phản ánh riêng tình huống chậm trả tài sản thuê.",
+      "scope_assessment": "Rà khoản 4 Điều 482 cùng nội dung thỏa thuận và chứng cứ về việc trả.",
+      "effective_period_review": "BLDS từ 01/01/2017. Xác định thời điểm và hành vi chậm trả theo hồ sơ.",
+      "source_inspection": {
+        "blds_2015": "official_content"
+      }
+    },
+    {
+      "risk_codes": [
+        "B-TAX-03"
+      ],
+      "existing_legal_basis": {
+        "B-TAX-03": "Điều 37 Luật Quản lý Thuế 2025,\nĐiều 8 Nghị định 68/2026/NĐ-CP"
+      },
+      "source_ids": [
+        "luat_quan_ly_thue_108_2025",
+        "nd68_2026",
+        "nd141_2026",
+        "hd_thue_dong_thap_166039"
+      ],
+      "claim_ids": [
+        "tax_incidence-02"
+      ],
+      "topic_assessment": "Điều 37 Luật 108 và khoản 3 Điều 8 NĐ 68 cần đọc nguyên văn. Hỏi đáp chính thức có tình huống nộp thay, chưa xác minh đầy đủ luật hoặc trách nhiệm hồ sơ.",
+      "scope_assessment": "Kiểm tra bản áp dụng, sửa đổi, đối tượng, nghĩa vụ phối hợp và điều khoản nộp thay trước khi dùng căn cứ này.",
+      "effective_period_review": "Siêu dữ liệu Công báo ghi 01/07/2026 cho Luật 108, 05/03/2026 cho NĐ 68 và 01/01/2026 cho NĐ 141. Chưa xác minh mốc từng điều và chuyển tiếp.",
+      "source_inspection": {
+        "luat_quan_ly_thue_108_2025": "local_metadata",
+        "nd68_2026": "local_metadata",
+        "nd141_2026": "local_metadata",
+        "hd_thue_dong_thap_166039": "official_content"
+      }
+    }
+  ]
+}

@@ -1,0 +1,750 @@
+{
+  "cases": [
+    {
+      "assumed_risk_codes": [
+        "B-DEP-08"
+      ],
+      "case_id": "GV1-001",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Điều 2. Khoản chuyển lúc đăng ký làm hồ sơ được người môi giới nhận thay chủ căn hộ."
+        },
+        {
+          "clause_id": "C02",
+          "text": "Điều 6. Bảng nhận tiền ghi khoản đó là tiền thuê quý đầu, còn lịch nghĩa vụ tính đủ cả quý và ghi khoản đã nhận là bảo đảm chìa khóa."
+        }
+      ],
+      "scenario_type": "positive"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-DEP-08"
+      ],
+      "case_id": "GV1-002",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Phiếu giao tiền ghi riêng dòng tiền đợt một, phần tên giao dịch và số phòng bị bỏ trống."
+        }
+      ],
+      "scenario_type": "ambiguous"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-DEP-04"
+      ],
+      "case_id": "GV1-003",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Điều 4. Ngân hàng hoàn khoản tiền bảo đảm cho bên thuê trong ba ngày làm việc sau lúc nhận xác nhận theo Điều 12."
+        },
+        {
+          "clause_id": "C02",
+          "text": "Điều 12. Người quản lý ký trước khi kiểm kê; bên cho thuê xác nhận bản kiểm kê vào buổi khác nhưng không ghi hạn ký."
+        }
+      ],
+      "scenario_type": "cross_clause"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-DEP-04"
+      ],
+      "case_id": "GV1-004",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Khi ban quản lý ghi nhận thiết bị điều khiển cửa cuốn đã được gửi về quầy, chủ nhà phải mở phong tỏa số tiền ký quỹ cho người thuê chậm nhất vào thứ Sáu kế tiếp."
+        }
+      ],
+      "scenario_type": "paraphrase"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-DEP-02"
+      ],
+      "case_id": "GV1-005",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Bảng quyết toán bên thuê ghi giữ lại hai lượt làm sạch máy hút mùi từ tiền bảo đảm, dù nhật ký dịch vụ chỉ thể hiện một lượt."
+        }
+      ],
+      "scenario_type": "positive"
+    },
+    {
+      "assumed_risk_codes": [
+        "A-DEP-02"
+      ],
+      "case_id": "GV1-006",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Phụ lục bán ghế gấp cho người thuê chốt giá riêng."
+        },
+        {
+          "clause_id": "C02",
+          "text": "Bảng cọc tính tiền tháo rèm của căn thuê, còn biên bản kiểm kê ghi rèm do người thuê tự mang đến."
+        }
+      ],
+      "scenario_type": "mixed_topic"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-DEP-03"
+      ],
+      "case_id": "GV1-007",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Điều 7. Giữ toàn bộ khoản bảo đảm nếu nhà bị bỏ trống trước cuối kỳ."
+        },
+        {
+          "clause_id": "C02",
+          "text": "Điều 14. Phụ lục cho phép kết thúc không cần chờ cuối kỳ nếu chủ nhà không cung cấp chìa phụ cho lối thoát như đã cam kết."
+        }
+      ],
+      "scenario_type": "cross_clause"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-DEP-03"
+      ],
+      "case_id": "GV1-008",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Biên bản kết thúc ghi hai bên đã nhận đủ tài sản và không giữ bất kỳ phần nào của khoản đặt cọc vì việc đổi chỗ ở."
+        }
+      ],
+      "scenario_type": "negation"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-TRM-01",
+        "A-PEN-06"
+      ],
+      "case_id": "GV1-009",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Điều 10. Yêu cầu sửa vi phạm được giao cho người đại diện ghi tại Điều 2. Người nhận có quyền nộp ảnh chứng minh đã xử lý."
+        },
+        {
+          "clause_id": "C02",
+          "text": "Điều 15. Hợp đồng chấm dứt nếu quá hạn xử lý tính từ ngày bên cho thuê đưa thư vào hộp thư nhà."
+        }
+      ],
+      "scenario_type": "cross_clause"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-TRM-03"
+      ],
+      "case_id": "GV1-010",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Cuống thư bảo đảm chỉ ghi đã tiếp nhận bưu phẩm số 27, không có bản sao giấy gửi hoặc ghi chú về mục đích."
+        }
+      ],
+      "scenario_type": "ambiguous"
+    },
+    {
+      "assumed_risk_codes": [
+        "A-TRM-03",
+        "B-TRM-04"
+      ],
+      "case_id": "GV1-011",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Mỗi kỳ ghi 11 tháng; ngày cuối kỳ nếu chưa thống nhất giá mới thì tổng thời hạn tiếp theo theo xác nhận của chủ nhà. Dòng dưới quy định chỉ giữ chỗ thêm một tháng."
+        }
+      ],
+      "scenario_type": "positive"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-TRM-04"
+      ],
+      "case_id": "GV1-012",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Sau đợt ở mùa mưa, khách cũ có thể ở trọn mùa tiếp theo nếu đặt lại lịch phòng trước phiên chốt. Bảng lịch không nói đặt lịch có đủ để kéo dài hợp đồng hay cần ký lại."
+        }
+      ],
+      "scenario_type": "paraphrase"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-AUT-05",
+        "B-AUT-01"
+      ],
+      "case_id": "GV1-013",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Điều 1. Người ký thay bên cho thuê theo giấy đính kèm, toàn bộ tiền thanh toán vào tài khoản người quản lý cụm nhà."
+        },
+        {
+          "clause_id": "C02",
+          "text": "Phụ lục A. Giấy đính kèm chỉ cho người ký thay quyền giao chìa và kiểm tra nhà, không nói việc ký hoặc thu."
+        }
+      ],
+      "scenario_type": "cross_clause"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-AUT-05"
+      ],
+      "case_id": "GV1-014",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Phiếu internet ghi nhân viên bán gói cước thu tiền hộ nhà mạng. Hợp đồng thuê không dẫn phiếu này và phí internet được giao dịch riêng."
+        }
+      ],
+      "scenario_type": "negative"
+    },
+    {
+      "assumed_risk_codes": [
+        "A-AUT-02",
+        "B-AUT-02"
+      ],
+      "case_id": "GV1-015",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Căn nhà do ba anh chị em cùng sở hữu. Tờ thống nhất chỉ giao chị cả khai thác sân thượng, còn hợp đồng do chị ký bao gồm kho tầng một."
+        }
+      ],
+      "scenario_type": "positive"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-AUT-02"
+      ],
+      "case_id": "GV1-016",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Người thuê tầng hai và tầng ba góp mua máy giặt dùng chung tại sân. Chủ nhà ghi mỗi gia đình nhận một chìa riêng; hợp đồng thuê không nói máy giặt là một phần nhà."
+        }
+      ],
+      "scenario_type": "mixed_topic"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-AUT-01"
+      ],
+      "case_id": "GV1-017",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Điều 11. Bên thuê được giao lại chỗ ở cho người nêu tại Giấy đồng ý B trong đợt đi công tác."
+        },
+        {
+          "clause_id": "C02",
+          "text": "Phụ lục B. Giấy đồng ý chỉ ghi một người trong sáu tuần, còn tờ nhận phòng của người khác ghi đến hết năm."
+        }
+      ],
+      "scenario_type": "cross_clause"
+    },
+    {
+      "assumed_risk_codes": [
+        "A-AUT-01"
+      ],
+      "case_id": "GV1-018",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Nội quy cho khách ngủ lại tối đa hai đêm, cấm nhận bất kỳ khoản tiền nào từ khách và ghi khách không tiếp nhận quyền thuê."
+        }
+      ],
+      "scenario_type": "negation"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-TRM-05",
+        "B-DEP-02"
+      ],
+      "case_id": "GV1-019",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Biên bản đầu kỳ. Khung cửa sổ phía bếp đã bị ố và ron có khe hở."
+        },
+        {
+          "clause_id": "C02",
+          "text": "Quyết toán. Tính tiền thay toàn bộ cụm cửa sổ phía bếp từ khoản cọc vì ron và vết ố khi trả."
+        }
+      ],
+      "scenario_type": "cross_clause"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-MNT-01"
+      ],
+      "case_id": "GV1-020",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Biên bản hai bên ghi người giao hàng làm rơi thang vào đèn trần còn mới và chấp nhận sửa đúng mẫu. Không có khoản yêu cầu cho hạng mục khác."
+        }
+      ],
+      "scenario_type": "negative"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-MNT-04"
+      ],
+      "case_id": "GV1-021",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Tiệm kỹ thuật thay ổ khóa hỏng khi người thuê không thể khóa cửa. Người thuê đã gửi báo giá trước và xin hoàn chi phí; chủ nhà phản hồi chỉ thanh toán công thợ."
+        }
+      ],
+      "scenario_type": "positive"
+    },
+    {
+      "assumed_risk_codes": [
+        "A-MNT-03"
+      ],
+      "case_id": "GV1-022",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Biên bản bảo hành ghi hãng tự thanh toán công thay bộ nguồn, người thuê không ứng tiền và không có đề nghị hoàn khoản nào."
+        }
+      ],
+      "scenario_type": "negation"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-MNT-03",
+        "A-MNT-05"
+      ],
+      "case_id": "GV1-023",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Điều 5. Khi thay cầu thang, lối duy nhất lên căn gác được đóng trong sáu ngày."
+        },
+        {
+          "clause_id": "C02",
+          "text": "Điều 13. Tiền thuê giữ nguyên nếu chủ nhà bố trí được phòng tạm; kế hoạch không chỉ định phòng nào cho sáu ngày đó."
+        }
+      ],
+      "scenario_type": "cross_clause"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-MNT-03"
+      ],
+      "case_id": "GV1-024",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Dịch vụ rửa xe tạm dừng vì thay máy bơm. Điện nước, lối vào và diện tích người thuê sử dụng theo hợp đồng không bị ảnh hưởng."
+        }
+      ],
+      "scenario_type": "mixed_topic"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-DEP-05",
+        "B-DEP-08"
+      ],
+      "case_id": "GV1-025",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Điều 4. Giá căn hộ tăng theo chỉ số có trần sau mỗi năm thuê."
+        },
+        {
+          "clause_id": "C02",
+          "text": "Phụ lục giá. Kể từ kỳ thứ sáu, cùng căn thu theo bảng niêm yết từng tháng và không ghi trần."
+        }
+      ],
+      "scenario_type": "cross_clause"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-DEP-05"
+      ],
+      "case_id": "GV1-026",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Nhà đăng hai mức chào cho thuê theo lựa chọn có nội thất và không nội thất. Khách chỉ hỏi giá, chưa đặt ngày nhận hoặc ký hợp đồng."
+        }
+      ],
+      "scenario_type": "negative"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-DEP-07"
+      ],
+      "case_id": "GV1-027",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Tiền thắp sáng sân và hành lang được san đều vào giấy thu của bốn phòng, nhưng bảng giá phòng đã gộp dịch vụ chiếu sáng chung."
+        }
+      ],
+      "scenario_type": "paraphrase"
+    },
+    {
+      "assumed_risk_codes": [
+        "A-DEP-07"
+      ],
+      "case_id": "GV1-028",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Bên thuê nộp theo số công tơ của phòng, không phải đóng thêm khoản bơm nước; phiếu tháng không có dòng phí bơm."
+        }
+      ],
+      "scenario_type": "negation"
+    },
+    {
+      "assumed_risk_codes": [
+        "A-TAX-05",
+        "B-TAX-03"
+      ],
+      "case_id": "GV1-029",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Điều 4. Tiền thuê ghi theo số chủ nhà nhận đủ sau các khoản bắt buộc."
+        },
+        {
+          "clause_id": "C02",
+          "text": "Điều 9. Bên thuê làm thủ tục nộp thay nếu phát sinh nghĩa vụ, khoản đã nộp được trừ vào tiền thuê quý sau; mục tài liệu chủ nhà cung cấp còn trống."
+        }
+      ],
+      "scenario_type": "cross_clause"
+    },
+    {
+      "assumed_risk_codes": [
+        "A-TAX-05"
+      ],
+      "case_id": "GV1-030",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Biên nhận mua bình nóng lạnh đã gồm thuế giao hàng."
+        },
+        {
+          "clause_id": "C02",
+          "text": "Lịch thuê chỉ ghi khoản thuê nhà và không viện dẫn biên nhận mua thiết bị."
+        }
+      ],
+      "scenario_type": "mixed_topic"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-PEN-03",
+        "B-DEP-03"
+      ],
+      "case_id": "GV1-031",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Điều 13. Nếu trả nhà trễ thì thu khoản phạt cố định, không ghi đã bao gồm tiền sử dụng thêm."
+        },
+        {
+          "clause_id": "C02",
+          "text": "Phụ lục quyết toán. Khoản giữ cọc cùng sự kiện trả trễ được ghi làm khoản bảo đảm và còn cộng thêm một dòng phí."
+        }
+      ],
+      "scenario_type": "cross_clause"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-PEN-03"
+      ],
+      "case_id": "GV1-032",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Sổ thanh toán ghi cùng khoản phí ở cột phải thu và cột đã thanh toán qua chuyển khoản. Số dư bằng không và biên nhận ghi chỉ thu một lần."
+        }
+      ],
+      "scenario_type": "negative"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-TRM-06",
+        "B-PEN-05"
+      ],
+      "case_id": "GV1-033",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Điều 8. Bên thuê để thẻ trong tủ bàn giao ngày 6; chủ nhà kiểm tra nhà và xác nhận nhận lại ngày 9."
+        },
+        {
+          "clause_id": "C02",
+          "text": "Điều 12. Tiền chậm trả bắt đầu tính khi chưa hoàn tất bước nhận tài sản, không nói bước nào tại Điều 8."
+        }
+      ],
+      "scenario_type": "cross_clause"
+    },
+    {
+      "assumed_risk_codes": [
+        "A-TRM-05"
+      ],
+      "case_id": "GV1-034",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Tin nhắn chỉ ghi sẽ để lại túi đồ cho bảo vệ vào cuối tuần, không nêu căn hay thiết bị nào."
+        }
+      ],
+      "scenario_type": "ambiguous"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-TRM-04"
+      ],
+      "case_id": "GV1-035",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Phụ lục thay lịch học của người thuê và kéo dài ngày trả căn thêm hai tháng, nhưng lịch kết thúc đính kèm cùng bộ hồ sơ vẫn ghi ngày trả gốc và đều có chữ ký."
+        }
+      ],
+      "scenario_type": "positive"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-DEP-08"
+      ],
+      "case_id": "GV1-036",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Phụ lục thay số tổng đài quản lý. Giá thuê, kỳ thu và phương thức trả trong bảng đính kèm giữ nguyên theo hợp đồng đã ký."
+        }
+      ],
+      "scenario_type": "negation"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-DEP-08"
+      ],
+      "case_id": "GV1-037",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Số tiền gửi làm tin đã nhận được ghi vào mục thanh toán ba tháng cuối. Phiếu thu do người giữ sổ lại ghi khoản phải trả sau khi dọn đi."
+        }
+      ],
+      "scenario_type": "paraphrase"
+    },
+    {
+      "assumed_risk_codes": [
+        "A-DEP-04"
+      ],
+      "case_id": "GV1-038",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Cửa hàng gửi lại tiền đơn hàng đã hủy sau khi nhận lại món hàng, giấy thuê căn không có quan hệ với đơn này."
+        }
+      ],
+      "scenario_type": "negative"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-DEP-02"
+      ],
+      "case_id": "GV1-039",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Ảnh chụp góc bảng ghi một dòng âm 420 nghìn, không còn tiêu đề bảng hoặc mã giao dịch."
+        }
+      ],
+      "scenario_type": "ambiguous"
+    },
+    {
+      "assumed_risk_codes": [
+        "A-DEP-03"
+      ],
+      "case_id": "GV1-040",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Khi người thuê tự ý giao căn cho người khác để rời trước kỳ, số gửi làm tin chuyển hẳn về bên cho thuê. Phụ lục chấp thuận đổi người ở đang được để trống."
+        }
+      ],
+      "scenario_type": "paraphrase"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-TRM-01"
+      ],
+      "case_id": "GV1-041",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Kế toán gửi thông báo thời điểm kê khai cho chủ nhà."
+        },
+        {
+          "clause_id": "C02",
+          "text": "Điều 15. Bên thuê chỉ phải dọn sau khi hồ sơ vi phạm được giao trực tiếp và đã quá thời hạn giải trình ghi tại Điều 14."
+        }
+      ],
+      "scenario_type": "mixed_topic"
+    },
+    {
+      "assumed_risk_codes": [
+        "A-TRM-03"
+      ],
+      "case_id": "GV1-042",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Phiếu nhắc hết kỳ ghi việc trao đổi lịch lần sau chưa phải là gia hạn, và bên thuê đã xác nhận trả nhà đúng lịch."
+        }
+      ],
+      "scenario_type": "negation"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-AUT-05"
+      ],
+      "case_id": "GV1-043",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Người trông coi căn hộ đứng ra chốt giấy thuê, yêu cầu chuyển tiền vào ví của mình. Chủ nhà chỉ gửi tin giao nhiệm vụ giữ chìa trong tuần."
+        }
+      ],
+      "scenario_type": "paraphrase"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-AUT-02"
+      ],
+      "case_id": "GV1-044",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Tin nhắn ghi hỏi thêm người nhà trước khi xem phòng; hai số điện thoại được gửi để tiện hẹn giờ, thiếu giấy hoặc lời xác nhận sở hữu."
+        }
+      ],
+      "scenario_type": "ambiguous"
+    },
+    {
+      "assumed_risk_codes": [
+        "A-AUT-01"
+      ],
+      "case_id": "GV1-045",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Người thuê giao phần đang sử dụng cho hộ khác có trả tiền đều mỗi tuần. Chủ nhà chỉ chấp thuận cho dùng buồng dưới, thỏa thuận mới gồm cả phòng chứa đồ."
+        }
+      ],
+      "scenario_type": "paraphrase"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-PEN-02"
+      ],
+      "case_id": "GV1-046",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Màu tường phai theo thời gian đã được ghi nhận trong biên bản và bị gạch khỏi cột yêu cầu bồi thường tại buổi bàn giao."
+        }
+      ],
+      "scenario_type": "negation"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-MNT-04"
+      ],
+      "case_id": "GV1-047",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Tin nhắn từ thợ ghi nếu đồng ý sẽ qua vào chiều mai, không ghi người đặt việc, hạng mục hay người chịu giá."
+        }
+      ],
+      "scenario_type": "ambiguous"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-MNT-03"
+      ],
+      "case_id": "GV1-048",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Trong đợt chống thấm sàn, căn buộc đóng cửa và người thuê ở nhờ chỗ khác. Phiếu thu vẫn tính tiền cho những ngày chủ nhà dặn không vào."
+        }
+      ],
+      "scenario_type": "paraphrase"
+    },
+    {
+      "assumed_risk_codes": [
+        "B-TAX-03"
+      ],
+      "case_id": "GV1-049",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Mẫu giao nhận có một ô sẽ gửi hóa đơn sau. Nội dung ô bỏ trống và chưa có chứng từ nào kèm theo."
+        }
+      ],
+      "scenario_type": "ambiguous"
+    },
+    {
+      "assumed_risk_codes": [
+        "A-TRM-05"
+      ],
+      "case_id": "GV1-050",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "text": "Bên thuê cất chìa vào hộp niêm phong và báo thời điểm gửi. Điều bàn giao ghi quản lý mở hộp sau cuối tuần nhưng không xác định bên nào ký hoặc ngày hoàn tất."
+        }
+      ],
+      "scenario_type": "positive"
+    }
+  ],
+  "heuristic_ids": [
+    "annex_conflict",
+    "co_owner_consent",
+    "deposit_deductions",
+    "deposit_forfeiture",
+    "deposit_identity",
+    "deposit_refund_clock",
+    "lessor_identity",
+    "overlapping_remedies",
+    "renewal_vs_exit",
+    "rent_increase",
+    "repair_disruption",
+    "repair_reimbursement",
+    "return_milestones",
+    "sublease_scope",
+    "tax_incidence",
+    "termination_notice_clock",
+    "utility_service_fees",
+    "wear_baseline"
+  ],
+  "heuristic_sha256": "110a3d323211c9e7d1031ad216669c0350b057b7a73ee6a62766a018c23f7884",
+  "provenance": "Frozen from the existing synthetic Golden V1 cases",
+  "review_sheet_completed_decisions": 0,
+  "review_sheet_sha256": "3317965e9e54c761e18422dedd5685ca4a3749ecbee7e29c7dc1d7b1c42a383b",
+  "source_sha256": "8f041a8d91df5b126cb1f14555fb8d411722c27e64b59b6e5eef14511a7644bc",
+  "version": "long-term-semantic-v1"
+}

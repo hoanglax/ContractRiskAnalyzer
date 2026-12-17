@@ -1,0 +1,17 @@
+# Preserve checkout bytes referenced by frozen evaluation artifacts.
+/data/heuristic_eval/** text eol=lf
+/data/heuristic_evidence/** text eol=lf
+/backend/application/modules/context_packet/models.py text eol=crlf
+/backend/application/modules/explain/packet_context.py text eol=crlf
+/backend/application/modules/heuristic_memory/rental_matching.py text eol=crlf
+/backend/application/modules/heuristic_memory/retriever.py text eol=crlf
+/backend/application/modules/legal_basis/verified_passages.json text eol=crlf
+/data/context_eval/context_selection_synthetic_v1.json text eol=crlf
+/data/context_eval/offline_context_synthetic_v1.json text eol=crlf
+/data/heuristic_eval/explanation_ab_v1.json text eol=crlf
+# The recorded E6 evaluator contains one CRLF line among LF lines.
+/data/heuristic_eval/e6_provisional/evaluate.py -text !eol
+/data/heuristic_eval/vn_residential_rental_holdout_v2.json text eol=crlf
+/data/heuristic_eval/vn_residential_rental_v1.json text eol=crlf
+/data/heuristics/vn_residential_rental.json text eol=crlf
+/data/taxonomy/taxonomy.json text eol=crlf

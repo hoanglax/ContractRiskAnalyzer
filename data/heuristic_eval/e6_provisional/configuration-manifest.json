@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "evaluation": "provisional_candidate_label_oracle_code_retrieval",
+  "independently_human_reviewed": false,
+  "detection_run": false,
+  "domain": "vn_residential_rental",
+  "include_drafts": true,
+  "cutoff": 3,
+  "full_ranking_cutoff": 18,
+  "categories": [],
+  "passages": "All supplied clauses in original order, retaining original IDs. Evidence offsets do not select inputs.",
+  "risk_codes": "Candidate relevant_taxonomy_codes, checked against AI pre-review and taxonomy; assumed, not Detection outputs.",
+  "rankings": "Matched code count descending, matched category count descending, matched vocabulary count descending, ID ascending.",
+  "configs": {
+    "A": "Baseline KB and unmodified current retriever",
+    "B": "Selective E4.3 KB and unmodified current retriever",
+    "C": "Baseline; no lexical admission or vocabulary score; exact risk-code overlap required; taxonomy ranks with real selector",
+    "D": "Baseline; disable KB exclusions and hard-coded passage distractors; retain all trigger, structural, negation, context and ranking logic",
+    "E": "Alias of A; same KB, retriever and inputs; no separate run"
+  },
+  "equivalents": {
+    "E": "A"
+  },
+  "primary": "Resolved AI ACCEPT only. Blank expected requires an explicit exclusion and an empty candidate label.",
+  "sensitivity": "Original candidate labels on all 50; not evidence that deferred cases are confirmed negatives.",
+  "precision_at_3": "Mean TP/3 over all cases; unfilled slots and empty-label cases contribute zero hits.",
+  "recall_at_3": "Mean TP/expected over positive cases only. Empty support is undefined.",
+  "returned_precision": "Micro TP/(TP+FP), undefined with no returns.",
+  "micro_recall": "Micro TP/(TP+FN), undefined with no positive labels.",
+  "error_policy": "Each returned ID absent from the reference is an FP; an expected ID absent at K is an FN. Explicitly excluded FPs are flagged.",
+  "input_sha256": {
+    "data/heuristic_eval/golden_v1/candidate-scenarios.json": "8f041a8d91df5b126cb1f14555fb8d411722c27e64b59b6e5eef14511a7644bc",
+    "data/heuristic_eval/golden_v1/ai_prereview/golden_v1_ai_prereview.json": "5aa023bf71b831526c56c0efa99325181686d11e10e45dff6d24a9c322c22892",
+    "data/heuristics/vn_residential_rental.json": "110a3d323211c9e7d1031ad216669c0350b057b7a73ee6a62766a018c23f7884",
+    "data/heuristic_eval/e4_3/selective-candidate-knowledge.json": "45fa6ec79f717eeb08a5227b29353a5ec0069273955139684d45a3e93cd22962",
+    "data/heuristic_eval/e4_2/synthetic-scenarios.json": "ecdd8de9fdbfbe1601ef06079a4a2c8fe1ab670690da14a3aba06b30058b7a00",
+    "data/heuristic_eval/e4_3/abc-results.json": "f22c05ffd4910d9e0711cbd8243123495fdf2c8985ffa7a0a45eba3907e1865d",
+    "data/taxonomy/taxonomy.json": "0800de52f5f06c15b95640e8f6270d2f518d6cf891a4e4b7e19c5eb80f0b33d6",
+    "backend/application/modules/heuristic_memory/retriever.py": "7d26df0e299a4dc37e8acbec20553e3609c9ba9ca98bd5bfd2a0a830d0f59bbe",
+    "backend/application/modules/heuristic_memory/rental_matching.py": "ee65922311032aca0a65e22c4b9867d8590e96c6a9388d05916b7ca2ae629d20",
+    "data/heuristic_eval/e6_provisional/evaluate.py": "e3fe66c7c88c29135123cae23377bbb0e337cddd15acf96ed21280a9372a6097"
+  }
+}

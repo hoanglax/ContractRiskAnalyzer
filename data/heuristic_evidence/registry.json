@@ -1,0 +1,2929 @@
+{
+  "schema_version": "1.0.0",
+  "heuristic_snapshot_version": "1.0.0",
+  "sources": [
+    {
+      "source_id": "blds_2015",
+      "source_type": "statute",
+      "title": "Bộ luật Dân sự",
+      "official_url": "https://congbao.chinhphu.vn/van-ban/luat-so-91-2015-qh13-18397.htm",
+      "document_number": "91/2015/QH13",
+      "issuing_authority": "Quốc hội",
+      "publication_date": "2015-12-28",
+      "effective_date": "2017-01-01",
+      "date_accessed": "2026-11-28",
+      "verification_status": "verified",
+      "applicable_period": {
+        "from": "2017-01-01",
+        "to": null,
+        "notes": "Mốc hiệu lực theo Điều 689. Đối chiếu chuyển tiếp theo Điều 688 khi cần. Chỉ rà soát các điều dùng trong E2."
+      },
+      "notes": "Điểm tra cứu cho cọc, đại diện, thuê, trả nhà và chế tài.",
+      "provenance": {
+        "repository_manifest": "data/legal_corpus/SOURCES.md",
+        "local_file": "data/legal_corpus/blds_2015.txt",
+        "local_sha256": "0d7388af55088267446d2d6d8945d4b16c272ceb4f92541ea10510bedba2fef7",
+        "copy_origin": "core",
+        "inspection_scope": "official_content"
+      },
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E2)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đọc bản Công báo phần 1 và 2 trên VBPL, kiểm tra số hiệu, cơ quan, Điều 689 và các điều được ánh xạ. Trang lịch sử VBPL không mở được nên chưa chứng nhận đầy đủ lịch sử từng điều hoặc quy định chuyên ngành."
+      }
+    },
+    {
+      "source_id": "luat_cu_tru_68_2020",
+      "source_type": "statute",
+      "title": "Luật Cư trú",
+      "official_url": null,
+      "document_number": "68/2020/QH14",
+      "issuing_authority": "Quốc hội",
+      "publication_date": null,
+      "effective_date": null,
+      "date_accessed": "2026-11-28",
+      "verification_status": "pending",
+      "applicable_period": null,
+      "notes": "Bản trong kho chưa áp dụng sửa đổi có hiệu lực năm 2026 theo SOURCES.md.",
+      "provenance": {
+        "repository_manifest": "data/legal_corpus/SOURCES.md",
+        "local_file": "data/legal_corpus/luat_cu_tru_68_2020.txt",
+        "local_sha256": "20274ab23099ab7151553f767155fd94ee8f4a38e453007b9d0174ac25f0275a",
+        "copy_origin": "commercial_copy",
+        "inspection_scope": "local_metadata"
+      },
+      "verification": null
+    },
+    {
+      "source_id": "luat_kdbds_2023",
+      "source_type": "statute",
+      "title": "Luật Kinh doanh bất động sản",
+      "official_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/01/luat29.pdf",
+      "document_number": "29/2023/QH15",
+      "issuing_authority": "Quốc hội",
+      "publication_date": "2024-01-08",
+      "effective_date": "2024-08-01",
+      "date_accessed": "2026-11-28",
+      "verification_status": "verified",
+      "applicable_period": {
+        "from": "2024-08-01",
+        "to": null,
+        "notes": "Mốc theo Điều 3 Luật 43/2024/QH15. Cần kiểm tra phạm vi giao dịch, chuyển tiếp và văn bản sửa đổi sau bản gốc ở từng hồ sơ."
+      },
+      "notes": "Cần xác định loại giao dịch và chủ thể thuộc phạm vi áp dụng.",
+      "provenance": {
+        "repository_manifest": "data/legal_corpus/SOURCES.md",
+        "local_file": "data/legal_corpus/luat_kdbds_2023.txt",
+        "local_sha256": "349f126301c4663dbca3a276f7d066ab2455e77d3a11d3e9f61e500463f650f9",
+        "copy_origin": "core",
+        "inspection_scope": "official_content"
+      },
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E2)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đọc bản Công báo của Quốc hội, Điều 14, khoản 5 Điều 23 và khoản 1 Điều 46. Đối chiếu luật sửa mốc hiệu lực; trang lịch sử VBPL chưa truy cập được."
+      }
+    },
+    {
+      "source_id": "luat_nha_o_2023",
+      "source_type": "statute",
+      "title": "Luật Nhà ở",
+      "official_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/9/132-vbhn-vpqh.pdf",
+      "document_number": "27/2023/QH15",
+      "issuing_authority": "Quốc hội",
+      "publication_date": "2024-01-08",
+      "effective_date": "2024-08-01",
+      "date_accessed": "2026-11-28",
+      "verification_status": "verified",
+      "applicable_period": {
+        "from": "2024-08-01",
+        "to": null,
+        "notes": "Mốc theo Điều 2 Luật 43/2024/QH15. Điều 171 và 172 đọc theo VBHN 132/VBHN-VPQH ngày 29/08/2025. Cần so Điều 198 và diễn biến sau bản hợp nhất khi áp dụng."
+      },
+      "notes": "Kiểm tra phiên bản và phạm vi quy định về thuê nhà, gia hạn và chấm dứt.",
+      "provenance": {
+        "repository_manifest": "data/legal_corpus/SOURCES.md",
+        "local_file": "data/legal_corpus/luat_nha_o_2023.txt",
+        "local_sha256": "4a640f34ca9d5b0a82568b4b9fa5246023732997512f4055d941db1b6112573e",
+        "copy_origin": "core",
+        "inspection_scope": "official_content"
+      },
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E2)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu số hiệu và Quốc hội trên bản Công báo Luật 27; URL ở đây là bản hợp nhất chính thức của Văn phòng Quốc hội dùng để đọc Điều 171–172. Đối chiếu Luật 43 để sửa mốc trên trang giới thiệu bản gốc."
+      }
+    },
+    {
+      "source_id": "luat_quan_ly_thue_108_2025",
+      "source_type": "statute",
+      "title": "Luật Quản lý thuế",
+      "official_url": "https://congbao.chinhphu.vn/van-ban/luat-so-108-2025-qh15-468670/61635.htm",
+      "document_number": "108/2025/QH15",
+      "issuing_authority": "Quốc hội",
+      "publication_date": null,
+      "effective_date": "2026-07-01",
+      "date_accessed": "2026-11-28",
+      "verification_status": "pending",
+      "applicable_period": null,
+      "notes": "SOURCES.md ghi nhận nhiều mốc hiệu lực. Cần kiểm tra theo điều khoản. E3 kiểm tra được siêu dữ liệu Công báo; PDF công bố là bản quét chưa đối chiếu được nội dung điều khoản trong phiên. Giữ pending.",
+      "provenance": {
+        "repository_manifest": "data/legal_corpus/SOURCES.md",
+        "local_file": "data/legal_corpus/luat_quan_ly_thue_108_2025.txt",
+        "local_sha256": "87001aa32fcfd16daaab53d622204c83d907057d0eabe00b177e96cf3a79a25b",
+        "copy_origin": "commercial_copy",
+        "inspection_scope": "local_metadata"
+      },
+      "verification": null
+    },
+    {
+      "source_id": "nd125_2020",
+      "source_type": "statute",
+      "title": "Nghị định xử phạt vi phạm hành chính về thuế, hóa đơn",
+      "official_url": null,
+      "document_number": "125/2020/NĐ-CP",
+      "issuing_authority": "Chính phủ",
+      "publication_date": null,
+      "effective_date": null,
+      "date_accessed": "2026-11-28",
+      "verification_status": "pending",
+      "applicable_period": null,
+      "notes": "Bản gốc trong kho cần đọc cùng văn bản sửa đổi NĐ 310/2025.",
+      "provenance": {
+        "repository_manifest": "data/legal_corpus/SOURCES.md",
+        "local_file": "data/legal_corpus/nd125_2020.txt",
+        "local_sha256": "8d479888904f05195c3f8343d8f87903f3f150bfe774b2af90295bf99324be9b",
+        "copy_origin": "official_scan_ocr",
+        "inspection_scope": "local_metadata"
+      },
+      "verification": null
+    },
+    {
+      "source_id": "nd141_2026",
+      "source_type": "statute",
+      "title": "Nghị định sửa đổi, bổ sung NĐ 68/2026/NĐ-CP và NĐ 320/2025/NĐ-CP",
+      "official_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-141-2026-nd-cp-469455/64634.htm",
+      "document_number": "141/2026/NĐ-CP",
+      "issuing_authority": "Chính phủ",
+      "publication_date": null,
+      "effective_date": "2026-01-01",
+      "date_accessed": "2026-11-28",
+      "verification_status": "pending",
+      "applicable_period": null,
+      "notes": "Văn bản sửa đổi. Cần đối chiếu văn bản gốc và thời kỳ áp dụng. E3 kiểm tra được siêu dữ liệu Công báo; PDF công bố là bản quét chưa đối chiếu được nội dung điều khoản trong phiên. Giữ pending.",
+      "provenance": {
+        "repository_manifest": "data/legal_corpus/SOURCES.md",
+        "local_file": "data/legal_corpus/nd141_2026.txt",
+        "local_sha256": "605b3dd3fab110d58ee1b8007abd6ecf72dfa4fe9920d27b401266d51ed9a3ee",
+        "copy_origin": "commercial_copy",
+        "inspection_scope": "local_metadata"
+      },
+      "verification": null
+    },
+    {
+      "source_id": "nd181_2025",
+      "source_type": "statute",
+      "title": "Nghị định quy định chi tiết thi hành một số điều của Luật Thuế giá trị gia tăng",
+      "official_url": null,
+      "document_number": "181/2025/NĐ-CP",
+      "issuing_authority": "Chính phủ",
+      "publication_date": null,
+      "effective_date": "2025-07-01",
+      "date_accessed": "2026-11-28",
+      "verification_status": "pending",
+      "applicable_period": null,
+      "notes": "Cần kiểm tra phạm vi và bản gốc trước khi dùng.",
+      "provenance": {
+        "repository_manifest": "data/legal_corpus/SOURCES.md",
+        "local_file": "data/legal_corpus/nd181_2025.txt",
+        "local_sha256": "ebbea81ba9f15bd91a582ade66ea69b63530824facab0ca7bdc3b1df5955a041",
+        "copy_origin": "official_scan_ocr",
+        "inspection_scope": "local_metadata"
+      },
+      "verification": null
+    },
+    {
+      "source_id": "nd254_2026",
+      "source_type": "statute",
+      "title": "Nghị định hướng dẫn Luật Quản lý thuế về hóa đơn điện tử, chứng từ điện tử",
+      "official_url": null,
+      "document_number": "254/2026/NĐ-CP",
+      "issuing_authority": "Chính phủ",
+      "publication_date": null,
+      "effective_date": null,
+      "date_accessed": "2026-11-28",
+      "verification_status": "pending",
+      "applicable_period": null,
+      "notes": "Bản chép đã lược phụ lục nội dung hóa đơn.",
+      "provenance": {
+        "repository_manifest": "data/legal_corpus/SOURCES.md",
+        "local_file": "data/legal_corpus/nd254_2026.txt",
+        "local_sha256": "c6f8c7791956cea7a269bdb45454ab16a07e681b55d6160cc436d3eaaabc7fd0",
+        "copy_origin": "commercial_copy",
+        "inspection_scope": "local_metadata"
+      },
+      "verification": null
+    },
+    {
+      "source_id": "nd310_2025",
+      "source_type": "statute",
+      "title": "Nghị định sửa đổi, bổ sung NĐ 125/2020/NĐ-CP",
+      "official_url": null,
+      "document_number": "310/2025/NĐ-CP",
+      "issuing_authority": "Chính phủ",
+      "publication_date": null,
+      "effective_date": "2026-01-16",
+      "date_accessed": "2026-11-28",
+      "verification_status": "pending",
+      "applicable_period": null,
+      "notes": "Văn bản sửa đổi, không phải bản hợp nhất.",
+      "provenance": {
+        "repository_manifest": "data/legal_corpus/SOURCES.md",
+        "local_file": "data/legal_corpus/nd310_2025.txt",
+        "local_sha256": "9487215bc5071950a23b5df65b324df2cbfc2579cd5425269189d49cf399492a",
+        "copy_origin": "official_scan_ocr",
+        "inspection_scope": "local_metadata"
+      },
+      "verification": null
+    },
+    {
+      "source_id": "nd68_2026",
+      "source_type": "statute",
+      "title": "Nghị định về chính sách thuế và quản lý thuế đối với hộ kinh doanh, cá nhân kinh doanh",
+      "official_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-68-2026-nd-cp-469047.htm",
+      "document_number": "68/2026/NĐ-CP",
+      "issuing_authority": "Chính phủ",
+      "publication_date": "2026-03-19",
+      "effective_date": "2026-03-05",
+      "date_accessed": "2026-11-28",
+      "verification_status": "pending",
+      "applicable_period": null,
+      "notes": "Bản chưa cập nhật nội dung sửa đổi được ghi nhận cho NĐ 141/2026. E3 kiểm tra được siêu dữ liệu Công báo; PDF công bố là bản quét chưa đối chiếu được nội dung điều khoản trong phiên. Giữ pending.",
+      "provenance": {
+        "repository_manifest": "data/legal_corpus/SOURCES.md",
+        "local_file": "data/legal_corpus/nd68_2026.txt",
+        "local_sha256": "59fb8dd8e16864b05a3e40e23493da02aed697f37a13c691a46ae2aecc226c0b",
+        "copy_origin": "commercial_copy",
+        "inspection_scope": "local_metadata"
+      },
+      "verification": null
+    },
+    {
+      "source_id": "nd96_2024",
+      "source_type": "statute",
+      "title": "Nghị định quy định chi tiết một số điều của Luật Kinh doanh bất động sản",
+      "official_url": null,
+      "document_number": "96/2024/NĐ-CP",
+      "issuing_authority": "Chính phủ",
+      "publication_date": null,
+      "effective_date": null,
+      "date_accessed": "2026-11-28",
+      "verification_status": "pending",
+      "applicable_period": null,
+      "notes": "Thân nghị định và tệp mẫu hợp đồng được lưu riêng.",
+      "provenance": {
+        "repository_manifest": "data/legal_corpus/SOURCES.md",
+        "local_file": "data/legal_corpus/nd96_2024.txt",
+        "local_sha256": "b02cf26b55c8daddfd743dab13d533410011bda4fb039af524604be31f053f36",
+        "copy_origin": "core",
+        "inspection_scope": "local_metadata"
+      },
+      "verification": null
+    },
+    {
+      "source_id": "nd96_2024_fuluc2_hop_dong_thue_nha_o",
+      "source_type": "other",
+      "title": "Mẫu hợp đồng thuê nhà ở tại Phụ lục II",
+      "official_url": null,
+      "document_number": "96/2024/NĐ-CP",
+      "issuing_authority": "Chính phủ",
+      "publication_date": null,
+      "effective_date": null,
+      "date_accessed": "2026-11-28",
+      "verification_status": "pending",
+      "applicable_period": null,
+      "notes": "Tài liệu mẫu thuộc nghị định. Chỉ xem xét làm ngữ cảnh soạn thảo.",
+      "provenance": {
+        "repository_manifest": "data/legal_corpus/SOURCES.md",
+        "local_file": "data/legal_corpus/nd96_2024_fuluc2_hop_dong_thue_nha_o.txt",
+        "local_sha256": "e064b0f4b21b5af55e66291d7fa409a910461f3f666096584d1650d7f663e539",
+        "copy_origin": "core",
+        "inspection_scope": "local_metadata"
+      },
+      "verification": null
+    },
+    {
+      "source_id": "tt18_2026_btc",
+      "source_type": "statute",
+      "title": "Thông tư về hồ sơ, thủ tục quản lý thuế đối với hộ kinh doanh, cá nhân kinh doanh",
+      "official_url": null,
+      "document_number": "18/2026/TT-BTC",
+      "issuing_authority": "Bộ Tài chính",
+      "publication_date": null,
+      "effective_date": null,
+      "date_accessed": "2026-11-28",
+      "verification_status": "pending",
+      "applicable_period": null,
+      "notes": "Bản chép đã lược biểu mẫu.",
+      "provenance": {
+        "repository_manifest": "data/legal_corpus/SOURCES.md",
+        "local_file": "data/legal_corpus/tt18_2026_btc.txt",
+        "local_sha256": "47e9d71108930b3e9c6a5178677e23ded48f0e3053c092c3f614ee13dbe1805b",
+        "copy_origin": "commercial_copy",
+        "inspection_scope": "local_metadata"
+      },
+      "verification": null
+    },
+    {
+      "source_id": "tt20_2026_btc",
+      "source_type": "statute",
+      "title": "Thông tư quy định chi tiết một số điều của Luật Thuế thu nhập doanh nghiệp",
+      "official_url": null,
+      "document_number": "20/2026/TT-BTC",
+      "issuing_authority": "Bộ Tài chính",
+      "publication_date": null,
+      "effective_date": "2026-03-12",
+      "date_accessed": "2026-11-28",
+      "verification_status": "pending",
+      "applicable_period": null,
+      "notes": "Nguồn ngữ cảnh về thuế doanh nghiệp. Cần kiểm tra đối tượng áp dụng.",
+      "provenance": {
+        "repository_manifest": "data/legal_corpus/SOURCES.md",
+        "local_file": "data/legal_corpus/tt20_2026_btc.txt",
+        "local_sha256": "93e43f511a2419573e36cece77e3a6ffae7b10551aabd592986e98f39ab9c5b7",
+        "copy_origin": "official_scan_ocr",
+        "inspection_scope": "local_metadata"
+      },
+      "verification": null
+    },
+    {
+      "source_id": "luat_43_2024_qh15",
+      "source_type": "statute",
+      "title": "Luật sửa đổi, bổ sung một số điều của Luật Đất đai, Luật Nhà ở, Luật Kinh doanh bất động sản và Luật Các tổ chức tín dụng",
+      "official_url": "https://vbpl.vn/FileData/TW/Lists/vbpq/Attachments/170509/VanBanGoc_2024_987%20%2B%20988_43-2024-QH15..pdf",
+      "document_number": "43/2024/QH15",
+      "issuing_authority": "Quốc hội",
+      "publication_date": "2024-08-25",
+      "effective_date": "2024-08-01",
+      "date_accessed": "2026-11-28",
+      "verification_status": "verified",
+      "applicable_period": {
+        "from": "2024-08-01",
+        "to": null,
+        "notes": "Mốc hiệu lực theo Điều 5."
+      },
+      "notes": "Dùng để kiểm tra mốc hiệu lực, không ánh xạ như căn cứ xử lý cọc.",
+      "provenance": {
+        "repository_manifest": null,
+        "local_file": null,
+        "local_sha256": null,
+        "copy_origin": null,
+        "inspection_scope": "official_content"
+      },
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E2)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đọc Công báo số 987 + 988, đối chiếu điều 2, 3 và 5."
+      }
+    },
+    {
+      "source_id": "ban_an_972_2024_ds_pt",
+      "source_type": "judgment",
+      "title": "Bản án phúc thẩm về tranh chấp hợp đồng thuê nhà",
+      "official_url": "https://congbobanan.toaan.gov.vn/3ta1683870t1cvn/",
+      "document_number": "972/2024/DS-PT",
+      "issuing_authority": "Tòa án nhân dân Thành phố Hồ Chí Minh",
+      "publication_date": null,
+      "effective_date": "2024-11-28",
+      "date_accessed": "2026-11-28",
+      "verification_status": "verified",
+      "applicable_period": null,
+      "notes": "Tuyên ngày 28/11/2024. Hợp đồng có mục đích ở và kinh doanh, sự kiện chấm dứt xảy ra năm 2023.",
+      "provenance": {
+        "repository_manifest": null,
+        "local_file": null,
+        "local_sha256": null,
+        "copy_origin": null,
+        "inspection_scope": "official_content"
+      },
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E2)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đọc trang đầu, Nhận định [2]–[4], Quyết định và câu hiệu lực kể từ ngày tuyên trong PDF của Tòa án."
+      }
+    },
+    {
+      "source_id": "ban_an_49_2021_ds_pt",
+      "source_type": "judgment",
+      "title": "Bản án phúc thẩm về tranh chấp hợp đồng thuê nhà ở",
+      "official_url": "https://congbobanan.toaan.gov.vn/3ta798171t1cvn/",
+      "document_number": "49/2021/DS-PT",
+      "issuing_authority": "Tòa án nhân dân thành phố Đà Nẵng",
+      "publication_date": null,
+      "effective_date": "2021-09-16",
+      "date_accessed": "2026-11-28",
+      "verification_status": "verified",
+      "applicable_period": null,
+      "notes": "Tuyên ngày 16/09/2021. Mục đích sử dụng được Tòa mô tả là kinh doanh và cho thuê lại.",
+      "provenance": {
+        "repository_manifest": null,
+        "local_file": null,
+        "local_sha256": null,
+        "copy_origin": null,
+        "inspection_scope": "official_content"
+      },
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E2)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đọc trang đầu, Nhận định [8]–[9], Quyết định mục 3–4 và mục 8 về hiệu lực trong PDF của Tòa án."
+      }
+    },
+    {
+      "source_id": "ban_an_302_2023_ds_pt",
+      "source_type": "judgment",
+      "title": "Bản án phúc thẩm về tranh chấp hợp đồng thuê tài sản (ki-ốt)",
+      "official_url": "https://congbobanan.toaan.gov.vn/3ta1258476t1cvn/",
+      "document_number": "302/2023/DS-PT",
+      "issuing_authority": "Tòa án nhân dân tỉnh Bình Dương",
+      "publication_date": null,
+      "effective_date": "2023-07-31",
+      "date_accessed": "2026-11-28",
+      "verification_status": "verified",
+      "applicable_period": null,
+      "notes": "Tuyên ngày 31/07/2023. Tòa phúc thẩm công nhận thỏa thuận giải quyết tranh chấp thuê ki-ốt.",
+      "provenance": {
+        "repository_manifest": null,
+        "local_file": null,
+        "local_sha256": null,
+        "copy_origin": null,
+        "inspection_scope": "official_content"
+      },
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E2)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đọc trang đầu, Nội dung vụ án, Nhận định [2], Quyết định mục 1 và câu hiệu lực từ ngày tuyên trong PDF của Tòa án."
+      }
+    },
+    {
+      "source_id": "ban_an_657_2024_ds_pt",
+      "source_type": "judgment",
+      "title": "Bản án phúc thẩm về tranh chấp hợp đồng thuê nhà",
+      "official_url": "https://congbobanan.toaan.gov.vn/5ta1658024t1cvn/DS__BAPTpha%CC%81t_ha%CC%80nh__Pha%CC%A3m_Thi%CC%A3_T__Co%CC%82ng_ty_D__ma%CC%83_hoa%CC%81.pdf",
+      "document_number": "657/2024/DS-PT",
+      "issuing_authority": "Tòa án nhân dân cấp cao tại Thành phố Hồ Chí Minh",
+      "publication_date": null,
+      "effective_date": "2024-08-20",
+      "date_accessed": "2026-11-28",
+      "verification_status": "verified",
+      "applicable_period": null,
+      "notes": "Tuyên ngày 20/08/2024, có hiệu lực từ ngày tuyên. Vụ thuê nhà kinh doanh, áp dụng pháp luật của giao dịch trước chế độ thuế 2026.",
+      "provenance": {
+        "repository_manifest": null,
+        "local_file": null,
+        "local_sha256": null,
+        "copy_origin": null,
+        "inspection_scope": "official_content"
+      },
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đọc trang đầu, Nhận định [2.1]–[5] và Quyết định trong PDF của Tòa án."
+      }
+    },
+    {
+      "source_id": "ban_an_12_2022_ds_st_bac_giang",
+      "source_type": "judgment",
+      "title": "Bản án sơ thẩm về đòi nhà cho thuê, bồi thường và chấm dứt hợp đồng",
+      "official_url": "https://congbobanan.toaan.gov.vn/3ta940650t1cvn/",
+      "document_number": "12/2022/DS-ST",
+      "issuing_authority": "Tòa án nhân dân thành phố Bắc Giang, tỉnh Bắc Giang",
+      "publication_date": null,
+      "effective_date": null,
+      "date_accessed": "2026-11-28",
+      "verification_status": "verified",
+      "applicable_period": null,
+      "notes": "Tuyên ngày 20/04/2022. Vụ thuê nhà để kinh doanh; phần quyết định ghi quyền kháng cáo. Chưa kiểm tra được tình trạng kháng cáo và ngày có hiệu lực.",
+      "provenance": {
+        "repository_manifest": null,
+        "local_file": null,
+        "local_sha256": null,
+        "copy_origin": null,
+        "inspection_scope": "official_content"
+      },
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đọc trang đầu, Nhận định [2] và Quyết định mục 1, 2, 7 trong PDF của Tòa án."
+      }
+    },
+    {
+      "source_id": "hd_thue_dong_thap_166039",
+      "source_type": "official_guidance",
+      "title": "Trả lời về kỳ khai và nộp thuế thay cho cá nhân cho thuê bất động sản",
+      "official_url": "https://isa.mof.gov.vn/hoidapcstc/home/cthoidap/166039",
+      "document_number": "166039",
+      "issuing_authority": "Thuế tỉnh Đồng Tháp (cổng hỏi đáp Bộ Tài chính)",
+      "publication_date": null,
+      "effective_date": null,
+      "date_accessed": "2026-11-28",
+      "verification_status": "verified",
+      "applicable_period": null,
+      "notes": "166039 là mã mục hỏi đáp, không phải số văn bản quy phạm. Phản hồi giải đáp tình huống doanh nghiệp thuê đất của cá nhân trong năm 2026.",
+      "provenance": {
+        "repository_manifest": null,
+        "local_file": null,
+        "local_sha256": null,
+        "copy_origin": null,
+        "inspection_scope": "official_content"
+      },
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đọc trực tiếp mục Trả lời, phần 1–3 và cơ quan ký tên trong nội dung."
+      }
+    }
+  ],
+  "taxonomy_leads": [
+    {
+      "risk_code": "A-AUT-01",
+      "taxonomy_law_id": "blds_2015",
+      "article_candidates": [
+        117,
+        141,
+        142
+      ],
+      "source_id": "blds_2015",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "A-AUT-02",
+      "taxonomy_law_id": "blds_2015",
+      "article_candidates": [
+        212,
+        213
+      ],
+      "source_id": "blds_2015",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "A-AUT-02",
+      "taxonomy_law_id": "luat_nha_o_2023",
+      "article_candidates": [
+        11
+      ],
+      "source_id": "luat_nha_o_2023",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "A-DEP-02",
+      "taxonomy_law_id": "blds_2015",
+      "article_candidates": [
+        328
+      ],
+      "source_id": "blds_2015",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "A-DEP-03",
+      "taxonomy_law_id": "blds_2015",
+      "article_candidates": [
+        328
+      ],
+      "source_id": "blds_2015",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "A-DEP-04",
+      "taxonomy_law_id": "blds_2015",
+      "article_candidates": [
+        328
+      ],
+      "source_id": "blds_2015",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "A-DEP-05",
+      "taxonomy_law_id": "luat_kdbds_2023",
+      "article_candidates": [
+        68,
+        72
+      ],
+      "source_id": "luat_kdbds_2023",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "A-DEP-07",
+      "taxonomy_law_id": "blds_2015",
+      "article_candidates": [
+        3,
+        4,
+        385,
+        398
+      ],
+      "source_id": "blds_2015",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "A-MNT-03",
+      "taxonomy_law_id": "blds_2015",
+      "article_candidates": [
+        477
+      ],
+      "source_id": "blds_2015",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "A-MNT-04",
+      "taxonomy_law_id": "luat_nha_o_2023",
+      "article_candidates": [
+        132
+      ],
+      "source_id": "luat_nha_o_2023",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "A-MNT-05",
+      "taxonomy_law_id": "blds_2015",
+      "article_candidates": [
+        477
+      ],
+      "source_id": "blds_2015",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "A-PEN-06",
+      "taxonomy_law_id": "blds_2015",
+      "article_candidates": [
+        428
+      ],
+      "source_id": "blds_2015",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "A-PEN-06",
+      "taxonomy_law_id": "luat_nha_o_2023",
+      "article_candidates": [
+        172
+      ],
+      "source_id": "luat_nha_o_2023",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "A-TAX-04",
+      "taxonomy_law_id": "blds_2015",
+      "article_candidates": [
+        398,
+        404
+      ],
+      "source_id": "blds_2015",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "A-TAX-05",
+      "taxonomy_law_id": "blds_2015",
+      "article_candidates": [
+        398,
+        403,
+        404
+      ],
+      "source_id": "blds_2015",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "A-TRM-03",
+      "taxonomy_law_id": "luat_nha_o_2023",
+      "article_candidates": [
+        163,
+        170,
+        171
+      ],
+      "source_id": "luat_nha_o_2023",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "A-TRM-05",
+      "taxonomy_law_id": "blds_2015",
+      "article_candidates": [
+        398,
+        482
+      ],
+      "source_id": "blds_2015",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "B-AUT-01",
+      "taxonomy_law_id": "blds_2015",
+      "article_candidates": [
+        117,
+        141,
+        142
+      ],
+      "source_id": "blds_2015",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "B-AUT-02",
+      "taxonomy_law_id": "blds_2015",
+      "article_candidates": [
+        212,
+        213
+      ],
+      "source_id": "blds_2015",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "B-AUT-02",
+      "taxonomy_law_id": "luat_nha_o_2023",
+      "article_candidates": [
+        11
+      ],
+      "source_id": "luat_nha_o_2023",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "B-AUT-05",
+      "taxonomy_law_id": "luat_kdbds_2023",
+      "article_candidates": [
+        14
+      ],
+      "source_id": "luat_kdbds_2023",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "B-DEP-02",
+      "taxonomy_law_id": "blds_2015",
+      "article_candidates": [
+        328
+      ],
+      "source_id": "blds_2015",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "B-DEP-03",
+      "taxonomy_law_id": "blds_2015",
+      "article_candidates": [
+        328
+      ],
+      "source_id": "blds_2015",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "B-DEP-04",
+      "taxonomy_law_id": "blds_2015",
+      "article_candidates": [
+        328
+      ],
+      "source_id": "blds_2015",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "B-DEP-05",
+      "taxonomy_law_id": "luat_kdbds_2023",
+      "article_candidates": [
+        68,
+        72
+      ],
+      "source_id": "luat_kdbds_2023",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "B-DEP-07",
+      "taxonomy_law_id": "blds_2015",
+      "article_candidates": [
+        3,
+        4,
+        385,
+        398
+      ],
+      "source_id": "blds_2015",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "B-DEP-08",
+      "taxonomy_law_id": "blds_2015",
+      "article_candidates": [
+        398
+      ],
+      "source_id": "blds_2015",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "B-DEP-08",
+      "taxonomy_law_id": "luat_kdbds_2023",
+      "article_candidates": [
+        14
+      ],
+      "source_id": "luat_kdbds_2023",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "B-MNT-01",
+      "taxonomy_law_id": "blds_2015",
+      "article_candidates": [
+        477,
+        479
+      ],
+      "source_id": "blds_2015",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "B-MNT-03",
+      "taxonomy_law_id": "blds_2015",
+      "article_candidates": [
+        477
+      ],
+      "source_id": "blds_2015",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "B-MNT-03",
+      "taxonomy_law_id": "luat_nha_o_2023",
+      "article_candidates": [
+        132
+      ],
+      "source_id": "luat_nha_o_2023",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "B-MNT-04",
+      "taxonomy_law_id": "blds_2015",
+      "article_candidates": [
+        477
+      ],
+      "source_id": "blds_2015",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "B-MNT-04",
+      "taxonomy_law_id": "luat_nha_o_2023",
+      "article_candidates": [
+        132
+      ],
+      "source_id": "luat_nha_o_2023",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "B-PEN-02",
+      "taxonomy_law_id": "blds_2015",
+      "article_candidates": [
+        479,
+        482
+      ],
+      "source_id": "blds_2015",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "B-PEN-03",
+      "taxonomy_law_id": "blds_2015",
+      "article_candidates": [
+        418
+      ],
+      "source_id": "blds_2015",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "B-PEN-04",
+      "taxonomy_law_id": "blds_2015",
+      "article_candidates": [
+        360,
+        361,
+        419
+      ],
+      "source_id": "blds_2015",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "B-PEN-05",
+      "taxonomy_law_id": "blds_2015",
+      "article_candidates": [
+        418
+      ],
+      "source_id": "blds_2015",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "B-TAX-03",
+      "taxonomy_law_id": "luat_quan_ly_thue_108_2025",
+      "article_candidates": [
+        37
+      ],
+      "source_id": "luat_quan_ly_thue_108_2025",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "B-TAX-03",
+      "taxonomy_law_id": "nd68_2026",
+      "article_candidates": [
+        8
+      ],
+      "source_id": "nd68_2026",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "B-TRM-01",
+      "taxonomy_law_id": "blds_2015",
+      "article_candidates": [
+        428
+      ],
+      "source_id": "blds_2015",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "B-TRM-01",
+      "taxonomy_law_id": "luat_nha_o_2023",
+      "article_candidates": [
+        172
+      ],
+      "source_id": "luat_nha_o_2023",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "B-TRM-03",
+      "taxonomy_law_id": "blds_2015",
+      "article_candidates": [
+        428
+      ],
+      "source_id": "blds_2015",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "B-TRM-03",
+      "taxonomy_law_id": "luat_nha_o_2023",
+      "article_candidates": [
+        172
+      ],
+      "source_id": "luat_nha_o_2023",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "B-TRM-04",
+      "taxonomy_law_id": "luat_nha_o_2023",
+      "article_candidates": [
+        163,
+        170,
+        171
+      ],
+      "source_id": "luat_nha_o_2023",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "B-TRM-05",
+      "taxonomy_law_id": "blds_2015",
+      "article_candidates": [
+        482
+      ],
+      "source_id": "blds_2015",
+      "verification_status": "pending"
+    },
+    {
+      "risk_code": "B-TRM-06",
+      "taxonomy_law_id": "blds_2015",
+      "article_candidates": [
+        398,
+        482
+      ],
+      "source_id": "blds_2015",
+      "verification_status": "pending"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "deposit_identity-01",
+      "heuristic_id": "deposit_identity",
+      "claim_type": "editorial",
+      "claim_text": "Đối chiếu biên nhận giữ chỗ, điều cọc và bảng tiền thuê kỳ đầu theo từng giao dịch giúp phát hiện khoản tiền được phân bổ không nhất quán.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "deposit_identity-02",
+      "heuristic_id": "deposit_identity",
+      "claim_type": "legal_question",
+      "claim_text": "Cần xác minh căn cứ phân loại và hoàn lại khoản giữ chỗ khi khoản này được chuyển thành cọc hoặc được ghi có vào tiền thuê.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "deposit_refund_clock-01",
+      "heuristic_id": "deposit_refund_clock",
+      "claim_type": "editorial",
+      "claim_text": "Mốc hoàn cọc có thể gắn với việc giao chìa khóa, ký biên bản hoặc chốt điện nước theo nội dung hợp đồng.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "deposit_refund_clock-02",
+      "heuristic_id": "deposit_refund_clock",
+      "claim_type": "legal_question",
+      "claim_text": "Cần xác minh khi nào nghĩa vụ hoàn cọc phát sinh và bên giữ cọc có thể trì hoãn thanh toán hoặc giữ phần đang tranh chấp trong điều kiện nào.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "deposit_deductions-01",
+      "heuristic_id": "deposit_deductions",
+      "claim_type": "editorial",
+      "claim_text": "Có thể kiểm tra bảng quyết toán cọc bằng cách ghép từng khoản trừ với công nợ, chứng từ và tình trạng tài sản.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "deposit_deductions-02",
+      "heuristic_id": "deposit_deductions",
+      "claim_type": "legal_question",
+      "claim_text": "Cần xác minh căn cứ và yêu cầu chứng minh cho từng khoản trừ tiền thuê, điện nước hoặc chi phí sửa chữa vào cọc.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "deposit_forfeiture-01",
+      "heuristic_id": "deposit_forfeiture",
+      "claim_type": "editorial",
+      "claim_text": "Điều giữ cọc do vi phạm có thể chồng lấn với điều cho rời sớm có báo trước hoặc chấm dứt theo thỏa thuận.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "deposit_forfeiture-02",
+      "heuristic_id": "deposit_forfeiture",
+      "claim_type": "legal_question",
+      "claim_text": "Cần xác minh hệ quả đối với cọc khi bên thuê vi phạm, khi thực hiện quyền rời sớm theo hợp đồng và khi hai bên đồng thuận kết thúc.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "termination_notice_clock-01",
+      "heuristic_id": "termination_notice_clock",
+      "claim_type": "editorial",
+      "claim_text": "Ngày chấm dứt theo hợp đồng có thể phụ thuộc vào ngày nhận thông báo hoặc ngày hết hạn khắc phục.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "termination_notice_clock-02",
+      "heuristic_id": "termination_notice_clock",
+      "claim_type": "legal_question",
+      "claim_text": "Cần xác minh căn cứ chấm dứt, thời hạn thông báo và điều kiện có hiệu lực của việc gửi hoặc nhận thông báo theo từng tình huống.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "renewal_vs_exit-01",
+      "heuristic_id": "renewal_vs_exit",
+      "claim_type": "editorial",
+      "claim_text": "Hạn báo không gia hạn khi hết kỳ có thể khác hạn báo để chấm dứt trước hạn.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "renewal_vs_exit-02",
+      "heuristic_id": "renewal_vs_exit",
+      "claim_type": "legal_question",
+      "claim_text": "Cần xác minh hiệu lực của điều khoản tự gia hạn và hệ quả của việc tiếp tục sử dụng nhà sau khi hết kỳ.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "lessor_identity-01",
+      "heuristic_id": "lessor_identity",
+      "claim_type": "editorial",
+      "claim_text": "Người đứng tên giấy tờ, người ký và người nhận tiền có thể khác nhau, nên cần đối chiếu người và căn nhà giữa các chứng từ.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "lessor_identity-02",
+      "heuristic_id": "lessor_identity",
+      "claim_type": "legal_question",
+      "claim_text": "Cần xác minh phạm vi đại diện và hệ quả của việc ký hợp đồng hoặc nhận tiền vượt thẩm quyền.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "co_owner_consent-01",
+      "heuristic_id": "co_owner_consent",
+      "claim_type": "editorial",
+      "claim_text": "Văn bản đồng ý của đồng chủ sở hữu có thể chỉ đề cập quản lý hoặc thu tiền và cần được so với phạm vi thuê.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "co_owner_consent-02",
+      "heuristic_id": "co_owner_consent",
+      "claim_type": "legal_question",
+      "claim_text": "Cần xác minh khi nào cần sự đồng ý hoặc ủy quyền của đồng chủ sở hữu và điều kiện về hình thức, phạm vi.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "sublease_scope-01",
+      "heuristic_id": "sublease_scope",
+      "claim_type": "editorial",
+      "claim_text": "Thời hạn, căn nhà hoặc mục đích trong thỏa thuận cho thuê lại có thể vượt phạm vi của hợp đồng gốc và văn bản đồng ý.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "sublease_scope-02",
+      "heuristic_id": "sublease_scope",
+      "claim_type": "legal_question",
+      "claim_text": "Cần xác minh điều kiện cho thuê lại và hệ quả khi quan hệ thuê gốc chấm dứt.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "wear_baseline-01",
+      "heuristic_id": "wear_baseline",
+      "claim_type": "editorial",
+      "claim_text": "So hiện trạng lúc nhận và lúc trả theo từng hạng mục giúp tách hư hỏng có sẵn khỏi thay đổi trong kỳ thuê.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "wear_baseline-02",
+      "heuristic_id": "wear_baseline",
+      "claim_type": "legal_question",
+      "claim_text": "Cần xác minh trách nhiệm đối với hao mòn tự nhiên và căn cứ tính chi phí sửa hoặc thay mới.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "repair_reimbursement-01",
+      "heuristic_id": "repair_reimbursement",
+      "claim_type": "editorial",
+      "claim_text": "Quy trình ứng tiền sửa khẩn cấp có thể khác quy trình xin phép nâng cấp, nên cần đối chiếu thông báo, đồng ý và hóa đơn.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "repair_reimbursement-02",
+      "heuristic_id": "repair_reimbursement",
+      "claim_type": "legal_question",
+      "claim_text": "Cần xác minh điều kiện để bên thuê tự sửa và yêu cầu hoàn chi phí, kể cả cách xác định khoản hợp lý.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "repair_disruption-01",
+      "heuristic_id": "repair_disruption",
+      "claim_type": "editorial",
+      "claim_text": "Đối chiếu khoảng thời gian mất công năng với lịch tiền thuê giúp xác định hợp đồng có quy định điều chỉnh hay chưa.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "repair_disruption-02",
+      "heuristic_id": "repair_disruption",
+      "claim_type": "legal_question",
+      "claim_text": "Cần xác minh khi nào việc gián đoạn sử dụng có thể dẫn đến điều chỉnh tiền thuê hoặc quyền chấm dứt.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "rent_increase-01",
+      "heuristic_id": "rent_increase",
+      "claim_type": "editorial",
+      "claim_text": "Giá cố định, lịch tăng đã thỏa thuận và cơ chế tự định giá có thể mâu thuẫn về công thức hoặc thời điểm áp dụng.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "rent_increase-02",
+      "heuristic_id": "rent_increase",
+      "claim_type": "legal_question",
+      "claim_text": "Cần xác minh điều kiện thay đổi giá giữa kỳ hoặc sau cải tạo và yêu cầu thông báo nếu có.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "utility_service_fees-01",
+      "heuristic_id": "utility_service_fees",
+      "claim_type": "editorial",
+      "claim_text": "Đối chiếu danh mục phí, công tơ, kỳ tính và người thu với giá thuê trọn gói giúp phát hiện khoản phí trùng.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "utility_service_fees-02",
+      "heuristic_id": "utility_service_fees",
+      "claim_type": "legal_question",
+      "claim_text": "Cần xác minh căn cứ thu, cách áp giá và chứng từ cần cung cấp theo từng loại phí.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "tax_incidence-01",
+      "heuristic_id": "tax_incidence",
+      "claim_type": "editorial",
+      "claim_text": "Điều giá và điều hóa đơn có thể phân bổ khác nhau chi phí thuế, việc nộp thay và trách nhiệm cung cấp hồ sơ.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "tax_incidence-02",
+      "heuristic_id": "tax_incidence",
+      "claim_type": "legal_question",
+      "claim_text": "Cần xác minh chủ thể có nghĩa vụ thuế, điều kiện khai và nộp thay, trách nhiệm về hóa đơn và thời kỳ áp dụng.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "overlapping_remedies-01",
+      "heuristic_id": "overlapping_remedies",
+      "claim_type": "editorial",
+      "claim_text": "Cùng một vi phạm có thể xuất hiện ở nhiều điều chế tài, nên cần tính số ròng và nhận diện bù trừ trước khi báo cộng dồn.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "overlapping_remedies-02",
+      "heuristic_id": "overlapping_remedies",
+      "claim_type": "legal_question",
+      "claim_text": "Cần xác minh điều kiện áp dụng đồng thời phạt, lãi, bồi thường và xử lý cọc cho cùng sự kiện.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "return_milestones-01",
+      "heuristic_id": "return_milestones",
+      "claim_type": "editorial",
+      "claim_text": "Ngày dọn đi, giao thiết bị ra vào và ký biên bản có thể khác nhau và kích hoạt các nghĩa vụ hợp đồng khác nhau.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "return_milestones-02",
+      "heuristic_id": "return_milestones",
+      "claim_type": "legal_question",
+      "claim_text": "Cần xác minh hệ quả của giao thực tế, đề nghị giao khi người nhận vắng mặt và ký xác nhận đối với nghĩa vụ trả nhà.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "annex_conflict-01",
+      "heuristic_id": "annex_conflict",
+      "claim_type": "editorial",
+      "claim_text": "Phụ lục có thể chỉ sửa một trường trong khi bảng thanh toán vẫn giữ giá trị cũ, nên cần đối chiếu trường, kỳ và phiên bản.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    },
+    {
+      "claim_id": "annex_conflict-02",
+      "heuristic_id": "annex_conflict",
+      "claim_type": "legal_question",
+      "claim_text": "Cần xác minh hiệu lực, phạm vi sửa đổi và thứ tự áp dụng khi phụ lục và hợp đồng chính mâu thuẫn.",
+      "verification_status": "pending",
+      "provenance": {
+        "path": "data/heuristics/vn_residential_rental.json",
+        "heuristic_version": "1.0.0",
+        "origin": "ai_authored",
+        "source": "Synthetic editorial draft for Vietnamese residential rental review",
+        "fields": [
+          "description",
+          "expected_behavior",
+          "cross_clause_checks"
+        ]
+      },
+      "reviewer_notes": ""
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "e2-deposit-01",
+      "claim_id": "deposit_identity-01",
+      "heuristic_id": "deposit_identity",
+      "source_id": "blds_2015",
+      "exact_source_locator": "Điều 328 khoản 1–2; Điều 404 khoản 1, 4",
+      "evidence_excerpt": null,
+      "evidence_summary": "Đặt cọc có chức năng bảo đảm và có thể được trả hoặc dùng để thực hiện nghĩa vụ trả tiền. Khi điều khoản không rõ, việc giải thích xem xét ý chí trong quá trình giao kết, thực hiện và quan hệ giữa các điều.",
+      "relationship": "supports",
+      "verification_status": "verified",
+      "reviewer_notes": "Hỗ trợ phân biệt chức năng và đọc cùng chứng từ, chưa kiểm chứng hiệu quả của checklist hay xác định bản chất mọi khoản giữ chỗ.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E2)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu đoạn hoặc điều ghi ở locator trong bản công bố chính thức. Quan hệ được đánh giá trong phạm vi ghi chú; claim chưa được chuyên gia pháp lý kết luận."
+      }
+    },
+    {
+      "evidence_id": "e2-deposit-02",
+      "claim_id": "deposit_identity-02",
+      "heuristic_id": "deposit_identity",
+      "source_id": "luat_kdbds_2023",
+      "exact_source_locator": "Điều 14; Điều 23 khoản 5; Điều 46 khoản 1",
+      "evidence_excerpt": null,
+      "evidence_summary": "Điều 14 quy định điều kiện đưa tài sản có sẵn vào kinh doanh. Khoản 5 Điều 23 điều chỉnh cọc để mua hoặc thuê mua tài sản hình thành trong tương lai. Điều 46 đề cập nội dung hợp đồng trong phạm vi kinh doanh bất động sản.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Không dùng Điều 14 làm căn cứ trực tiếp phân loại tiền, không chuyển giới hạn 5% sang thuê nhà ở thông thường.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E2)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu đoạn hoặc điều ghi ở locator trong bản công bố chính thức. Quan hệ được đánh giá trong phạm vi ghi chú; claim chưa được chuyên gia pháp lý kết luận."
+      }
+    },
+    {
+      "evidence_id": "e2-deposit-03",
+      "claim_id": "deposit_identity-02",
+      "heuristic_id": "deposit_identity",
+      "source_id": "ban_an_49_2021_ds_pt",
+      "exact_source_locator": "Nhận định [8]–[9]; Quyết định mục 3.2 và 4",
+      "evidence_excerpt": null,
+      "evidence_summary": "Tòa xử lý riêng cọc thuê nhà 27 triệu và cọc sửa chữa 15 triệu, bác đòi lại khoản thứ nhất và buộc trả khoản thứ hai.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Cho thấy cần xác định từng khoản, nhưng không có tranh chấp tái phân loại tiền giữ chỗ thành tiền thuê trả trước.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E2)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu đoạn hoặc điều ghi ở locator trong bản công bố chính thức. Quan hệ được đánh giá trong phạm vi ghi chú; claim chưa được chuyên gia pháp lý kết luận."
+      }
+    },
+    {
+      "evidence_id": "e2-deposit-04",
+      "claim_id": "deposit_refund_clock-01",
+      "heuristic_id": "deposit_refund_clock",
+      "source_id": "ban_an_972_2024_ds_pt",
+      "exact_source_locator": "Nhận định [2]–[4]; Quyết định mục 1",
+      "evidence_excerpt": null,
+      "evidence_summary": "Điều khoản hoàn cọc khi thanh lý. Tòa căn cứ việc cho người khác thuê lại để xác định chấm dứt ngày 09/05/2023 và buộc hoàn cọc 60 triệu trong vụ này.",
+      "relationship": "supports",
+      "verification_status": "verified",
+      "reviewer_notes": "Hỗ trợ đối chiếu mốc hợp đồng với hành vi thực tế. Không xác nhận ba sự kiện trong claim là mặc định hoặc đều đã được xét.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E2)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu đoạn hoặc điều ghi ở locator trong bản công bố chính thức. Quan hệ được đánh giá trong phạm vi ghi chú; claim chưa được chuyên gia pháp lý kết luận."
+      }
+    },
+    {
+      "evidence_id": "e2-deposit-05",
+      "claim_id": "deposit_refund_clock-02",
+      "heuristic_id": "deposit_refund_clock",
+      "source_id": "blds_2015",
+      "exact_source_locator": "Điều 278 khoản 1–3; Điều 328 khoản 2",
+      "evidence_excerpt": null,
+      "evidence_summary": "Điều 278 quy định nguồn xác định thời hạn nghĩa vụ và yêu cầu báo trước hợp lý khi không xác định được thời hạn. Điều 328 quy định cơ chế xử lý tài sản đặt cọc.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Không ấn định số ngày hoàn cọc thuê nhà hay quyền giữ phần tranh chấp; phải xác định nghĩa vụ đã phát sinh trước khi bàn về thời hạn.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E2)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu đoạn hoặc điều ghi ở locator trong bản công bố chính thức. Quan hệ được đánh giá trong phạm vi ghi chú; claim chưa được chuyên gia pháp lý kết luận."
+      }
+    },
+    {
+      "evidence_id": "e2-deposit-06",
+      "claim_id": "deposit_deductions-01",
+      "heuristic_id": "deposit_deductions",
+      "source_id": "ban_an_49_2021_ds_pt",
+      "exact_source_locator": "Nhận định [9]; Quyết định mục 2 và 3.2",
+      "evidence_excerpt": null,
+      "evidence_summary": "Tòa xem xét hiện trạng ban đầu, việc sửa chữa đã thực hiện và bằng chứng về nguyên nhân thấm dột; bác phần yêu cầu tiếp tục sửa và buộc trả cọc sửa chữa 15 triệu.",
+      "relationship": "supports",
+      "verification_status": "verified",
+      "reviewer_notes": "Hỗ trợ kiểm tra chứng cứ theo từng khoản. Vụ án không xác nhận một bảng quyết toán gộp điện, nước, tiền thuê và tiền sửa.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E2)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu đoạn hoặc điều ghi ở locator trong bản công bố chính thức. Quan hệ được đánh giá trong phạm vi ghi chú; claim chưa được chuyên gia pháp lý kết luận."
+      }
+    },
+    {
+      "evidence_id": "e2-deposit-07",
+      "claim_id": "deposit_deductions-02",
+      "heuristic_id": "deposit_deductions",
+      "source_id": "blds_2015",
+      "exact_source_locator": "Điều 328 khoản 2; Điều 378 khoản 1–2; Điều 379 khoản 1; Điều 481 khoản 1; Điều 482 khoản 1, 4",
+      "evidence_excerpt": null,
+      "evidence_summary": "Phân biệt xử lý cọc, bù trừ nghĩa vụ cùng loại cùng đến hạn và trường hợp nghĩa vụ đang tranh chấp; các điều về thuê quy định riêng tiền thuê và việc trả lại tài sản.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Cần chuyên gia phân biệt bù trừ theo luật với phân bổ theo thỏa thuận; căn cứ và chứng từ cho từng loại chi phí vẫn cần xác minh.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E2)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu đoạn hoặc điều ghi ở locator trong bản công bố chính thức. Quan hệ được đánh giá trong phạm vi ghi chú; claim chưa được chuyên gia pháp lý kết luận."
+      }
+    },
+    {
+      "evidence_id": "e2-deposit-08",
+      "claim_id": "deposit_forfeiture-01",
+      "heuristic_id": "deposit_forfeiture",
+      "source_id": "ban_an_49_2021_ds_pt",
+      "exact_source_locator": "Nhận định [8]; Quyết định mục 3.1 và 4",
+      "evidence_excerpt": null,
+      "evidence_summary": "Hợp đồng gắn việc trả nhà sớm với báo trước, sửa lại nhà và mất cọc. Tòa bác yêu cầu hoàn cọc thuê 27 triệu dù xác định ngày chấm dứt.",
+      "relationship": "supports",
+      "verification_status": "verified",
+      "reviewer_notes": "Hỗ trợ xem điều báo trước và điều giữ cọc cùng nhau. Mục đích thuê là kinh doanh, có cho thuê lại.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E2)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu đoạn hoặc điều ghi ở locator trong bản công bố chính thức. Quan hệ được đánh giá trong phạm vi ghi chú; claim chưa được chuyên gia pháp lý kết luận."
+      }
+    },
+    {
+      "evidence_id": "e2-deposit-09",
+      "claim_id": "deposit_forfeiture-01",
+      "heuristic_id": "deposit_forfeiture",
+      "source_id": "ban_an_972_2024_ds_pt",
+      "exact_source_locator": "Nhận định [2]–[4]; Quyết định mục 1",
+      "evidence_excerpt": null,
+      "evidence_summary": "Không có điều khoản về việc bên thuê mất cọc trong vụ án. Tòa suy ra việc đồng ý chấm dứt từ hợp đồng cho thuê mới và giữ quyết định hoàn cọc.",
+      "relationship": "supports",
+      "verification_status": "verified",
+      "reviewer_notes": "Hỗ trợ phân biệt thương lượng, đồng ý và hậu quả về cọc trong bối cảnh cụ thể.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E2)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu đoạn hoặc điều ghi ở locator trong bản công bố chính thức. Quan hệ được đánh giá trong phạm vi ghi chú; claim chưa được chuyên gia pháp lý kết luận."
+      }
+    },
+    {
+      "evidence_id": "e2-deposit-10",
+      "claim_id": "deposit_forfeiture-02",
+      "heuristic_id": "deposit_forfeiture",
+      "source_id": "blds_2015",
+      "exact_source_locator": "Điều 328 khoản 1–2; Điều 422 khoản 2, 4; Điều 428 khoản 1–4",
+      "evidence_excerpt": null,
+      "evidence_summary": "Bộ luật tách hậu quả của việc từ chối giao kết hoặc thực hiện nghĩa vụ được bảo đảm, trường hợp có thỏa thuận khác và các cơ chế chấm dứt hợp đồng.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Cần xem nghĩa vụ được bảo đảm và căn cứ rời trước hạn trước khi kết luận về cọc.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E2)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu đoạn hoặc điều ghi ở locator trong bản công bố chính thức. Quan hệ được đánh giá trong phạm vi ghi chú; claim chưa được chuyên gia pháp lý kết luận."
+      }
+    },
+    {
+      "evidence_id": "e2-deposit-11",
+      "claim_id": "deposit_forfeiture-02",
+      "heuristic_id": "deposit_forfeiture",
+      "source_id": "luat_nha_o_2023",
+      "exact_source_locator": "Điều 171 khoản 2 điểm b và g; Điều 172 khoản 1–4, VBHN 132/VBHN-VPQH",
+      "evidence_excerpt": null,
+      "evidence_summary": "Luật phân biệt chấm dứt theo thỏa thuận và đơn phương chấm dứt thuê nhà ở, kèm căn cứ và thông báo tương ứng.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Phải kiểm tra phạm vi, thời kỳ và ngoại lệ; các điều này không trực tiếp ấn định kết quả tiền cọc.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E2)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu đoạn hoặc điều ghi ở locator trong bản công bố chính thức. Quan hệ được đánh giá trong phạm vi ghi chú; claim chưa được chuyên gia pháp lý kết luận."
+      }
+    },
+    {
+      "evidence_id": "e2-deposit-12",
+      "claim_id": "deposit_deductions-01",
+      "heuristic_id": "deposit_deductions",
+      "source_id": "ban_an_972_2024_ds_pt",
+      "exact_source_locator": "Quyết định mục 1–2",
+      "evidence_excerpt": null,
+      "evidence_summary": "Cùng bản án buộc bên cho thuê hoàn cọc 60 triệu và bên thuê trả riêng 16 triệu tiền thuê còn thiếu.",
+      "relationship": "supports",
+      "verification_status": "verified",
+      "reviewer_notes": "Hỗ trợ theo dõi cọc và tiền thuê thành hai khoản. Quyết định của vụ này không xác lập quy tắc bù trừ chung.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E2)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu đoạn hoặc điều ghi ở locator trong bản công bố chính thức. Quan hệ được đánh giá trong phạm vi ghi chú; claim chưa được chuyên gia pháp lý kết luận."
+      }
+    },
+    {
+      "evidence_id": "e2-deposit-13",
+      "claim_id": "deposit_deductions-02",
+      "heuristic_id": "deposit_deductions",
+      "source_id": "ban_an_302_2023_ds_pt",
+      "exact_source_locator": "Nội dung vụ án, tr. 3–4; Nhận định [2]; Quyết định mục 1",
+      "evidence_excerpt": null,
+      "evidence_summary": "Hồ sơ ghi bên thuê đồng ý trừ 802.000 đồng điện, nước và rác kỳ cuối vào cọc. Ở cấp phúc thẩm, Tòa công nhận thỏa thuận chấm dứt và khoản 6,2 triệu đồng đã thanh toán.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Thuê ki-ốt. Thỏa thuận ở phúc thẩm không xác lập quyền tự trừ phí đang tranh chấp hoặc xác nhận từng khoản phí.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E2)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu đoạn hoặc điều ghi ở locator trong bản công bố chính thức. Quan hệ được đánh giá trong phạm vi ghi chú; claim chưa được chuyên gia pháp lý kết luận."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-01",
+      "claim_id": "termination_notice_clock-01",
+      "heuristic_id": "termination_notice_clock",
+      "source_id": "blds_2015",
+      "exact_source_locator": "Điều 428 khoản 2–3",
+      "evidence_excerpt": null,
+      "evidence_summary": "Thông báo và thời điểm bên kia nhận được thông báo có vai trò riêng trong đơn phương chấm dứt.",
+      "relationship": "supports",
+      "verification_status": "verified",
+      "reviewer_notes": "Đọc cùng quy định chuyên ngành, không đặt hạn khắc phục mặc định.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-02",
+      "claim_id": "termination_notice_clock-02",
+      "heuristic_id": "termination_notice_clock",
+      "source_id": "luat_nha_o_2023",
+      "exact_source_locator": "Điều 172 khoản 2–4, đặc biệt khoản 2 điểm e",
+      "evidence_excerpt": null,
+      "evidence_summary": "Luật Nhà ở liệt kê căn cứ và quy định báo trước; trường hợp gây mất trật tự, vệ sinh nghiêm trọng có yêu cầu lập biên bản đến lần thứ ba mà vẫn không khắc phục.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Trình tự lập biên bản này có phạm vi riêng. Tính hiệu lực của phương thức thông báo cần hồ sơ thực tế.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-03",
+      "claim_id": "termination_notice_clock-01",
+      "heuristic_id": "termination_notice_clock",
+      "source_id": "ban_an_12_2022_ds_st_bac_giang",
+      "exact_source_locator": "Nhận định [2], phần yêu cầu phản tố, tr. 8–9; Quyết định mục 2",
+      "evidence_excerpt": null,
+      "evidence_summary": "Tòa xem thời điểm tin nhắn đòi trả nhà và căn cứ cho thuê lại bị viện dẫn, rồi chấp nhận bồi thường theo vụ án.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Sơ thẩm, thuê để kinh doanh; không xác nhận hiệu lực pháp lý chung của tin nhắn.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-04",
+      "claim_id": "renewal_vs_exit-01",
+      "heuristic_id": "renewal_vs_exit",
+      "source_id": "luat_nha_o_2023",
+      "exact_source_locator": "Điều 170 khoản 1; Điều 171 khoản 2 điểm a, b, g; Điều 172 khoản 4",
+      "evidence_excerpt": null,
+      "evidence_summary": "Hết thời hạn hoặc kết thúc theo thỏa thuận được liệt kê riêng với đơn phương chấm dứt có yêu cầu báo trước.",
+      "relationship": "supports",
+      "verification_status": "verified",
+      "reviewer_notes": "Phân biệt loại sự kiện theo hợp đồng; quy định cho hợp đồng không xác định thời hạn có phạm vi riêng.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-05",
+      "claim_id": "renewal_vs_exit-02",
+      "heuristic_id": "renewal_vs_exit",
+      "source_id": "blds_2015",
+      "exact_source_locator": "Điều 401 khoản 1–2; Điều 404 khoản 1 và 4; Điều 474 khoản 1–2",
+      "evidence_excerpt": null,
+      "evidence_summary": "Quy định chung về hiệu lực cam kết, giải thích hợp đồng và xác định thời hạn thuê.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Chưa có bản án phù hợp xác lập hệ quả của tự gia hạn nếu tiếp tục trả tiền sau kỳ trong thuê chỉ để ở.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-06",
+      "claim_id": "lessor_identity-01",
+      "heuristic_id": "lessor_identity",
+      "source_id": "blds_2015",
+      "exact_source_locator": "Điều 141 khoản 1 và 4",
+      "evidence_excerpt": null,
+      "evidence_summary": "Phạm vi đại diện có các căn cứ xác định và người đại diện phải thông báo phạm vi cho bên giao dịch.",
+      "relationship": "supports",
+      "verification_status": "verified",
+      "reviewer_notes": "Kiểm tra quyền ký và quyền nhận tiền riêng, không suy từ tên người nhận tiền.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-07",
+      "claim_id": "lessor_identity-02",
+      "heuristic_id": "lessor_identity",
+      "source_id": "blds_2015",
+      "exact_source_locator": "Điều 142 khoản 1–2; Điều 143 khoản 1–2",
+      "evidence_excerpt": null,
+      "evidence_summary": "Phân biệt không có quyền và vượt phạm vi đại diện, cùng các ngoại lệ về công nhận, đồng ý, biết mà không phản đối hoặc lỗi.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Hiệu lực và chứng minh thanh toán cần đối chiếu người được đại diện, phạm vi và hành vi sau giao dịch.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-08",
+      "claim_id": "lessor_identity-01",
+      "heuristic_id": "lessor_identity",
+      "source_id": "luat_nha_o_2023",
+      "exact_source_locator": "Điều 160 khoản 2 điểm d và khoản 3; Điều 161 khoản 1; Điều 163 khoản 1–2",
+      "evidence_excerpt": null,
+      "evidence_summary": "Luật quy định điều kiện thuê và chủ thể, đồng thời có ngoại lệ về yêu cầu giấy chứng nhận trong giao dịch cho thuê.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Không suy rằng thiếu giấy chứng nhận làm mọi hợp đồng thuê vô hiệu.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-09",
+      "claim_id": "co_owner_consent-01",
+      "heuristic_id": "co_owner_consent",
+      "source_id": "blds_2015",
+      "exact_source_locator": "Điều 213 khoản 2–3; Điều 216–217; Điều 141 khoản 1",
+      "evidence_excerpt": null,
+      "evidence_summary": "Quản lý, sử dụng tài sản chung và đại diện phụ thuộc loại sở hữu, thỏa thuận và phạm vi ủy quyền.",
+      "relationship": "supports",
+      "verification_status": "verified",
+      "reviewer_notes": "Quyền quản lý hoặc thu tiền không tự chứng minh quyền cho thuê toàn bộ.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-10",
+      "claim_id": "co_owner_consent-02",
+      "heuristic_id": "co_owner_consent",
+      "source_id": "blds_2015",
+      "exact_source_locator": "Điều 212 khoản 2; Điều 213 khoản 3; Điều 216–218",
+      "evidence_excerpt": null,
+      "evidence_summary": "Quy tắc về sử dụng, quản lý và định đoạt khác nhau theo chế độ, gồm sở hữu gia đình và vợ chồng.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Chưa xác định được mẫu đồng ý bắt buộc cho mọi hồ sơ; phải tách sử dụng với định đoạt.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-11",
+      "claim_id": "co_owner_consent-02",
+      "heuristic_id": "co_owner_consent",
+      "source_id": "luat_nha_o_2023",
+      "exact_source_locator": "Điều 11 khoản 1",
+      "evidence_excerpt": null,
+      "evidence_summary": "Điều 11 quy định nghĩa vụ chung của chủ sở hữu nhà ở.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Dẫn chiếu A/B-AUT-02 tới Điều 11 chưa đủ để xác lập điều kiện đồng ý của đồng chủ.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-12",
+      "claim_id": "sublease_scope-01",
+      "heuristic_id": "sublease_scope",
+      "source_id": "luat_nha_o_2023",
+      "exact_source_locator": "Điều 170 khoản 4; Điều 172 khoản 2 điểm đ",
+      "evidence_excerpt": null,
+      "evidence_summary": "Quyền cho thuê lại nhà ở gắn với sự đồng ý của bên cho thuê; cho thuê lại không được đồng ý là một căn cứ thu hồi theo điều luật.",
+      "relationship": "supports",
+      "verification_status": "verified",
+      "reviewer_notes": "Chứng minh đối tượng, thời hạn và phạm vi đồng ý từ hợp đồng và văn bản liên quan.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-13",
+      "claim_id": "sublease_scope-02",
+      "heuristic_id": "sublease_scope",
+      "source_id": "blds_2015",
+      "exact_source_locator": "Điều 475; Điều 422 khoản 2 và 4",
+      "evidence_excerpt": null,
+      "evidence_summary": "BLDS quy định điều kiện đồng ý để cho thuê lại và các căn cứ chấm dứt hợp đồng.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Các điều đã đọc chưa xử lý toàn bộ hậu quả và quyền bên thứ ba khi hết thuê gốc.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-14",
+      "claim_id": "sublease_scope-01",
+      "heuristic_id": "sublease_scope",
+      "source_id": "ban_an_12_2022_ds_st_bac_giang",
+      "exact_source_locator": "Nhận định [2], phần yêu cầu phản tố, tr. 8–9; Quyết định mục 2",
+      "evidence_excerpt": null,
+      "evidence_summary": "Tòa không thấy đủ căn cứ chứng minh cho thuê lại trái phép, phân biệt thông báo với hợp đồng hợp tác kinh doanh có trong hồ sơ.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Tên văn bản và xuất hiện bên thứ ba chưa đủ để phân loại quan hệ.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-15",
+      "claim_id": "wear_baseline-01",
+      "heuristic_id": "wear_baseline",
+      "source_id": "blds_2015",
+      "exact_source_locator": "Điều 476 khoản 1; Điều 479 khoản 1; Điều 482 khoản 1",
+      "evidence_excerpt": null,
+      "evidence_summary": "Hiện trạng lúc giao và trả, hao mòn tự nhiên và thiệt hại là dữ kiện khác nhau trong nghĩa vụ thuê.",
+      "relationship": "supports",
+      "verification_status": "verified",
+      "reviewer_notes": "So theo cùng hạng mục; không coi mọi dấu vết là thiệt hại phải thay mới.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-16",
+      "claim_id": "wear_baseline-02",
+      "heuristic_id": "wear_baseline",
+      "source_id": "blds_2015",
+      "exact_source_locator": "Điều 479 khoản 1; Điều 482 khoản 1",
+      "evidence_excerpt": null,
+      "evidence_summary": "Bên thuê không chịu trách nhiệm về hao mòn tự nhiên; Điều 482 quy định về tình trạng tài sản khi trả và yêu cầu bồi thường.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Chi phí từng món và nghĩa vụ sửa hoặc thay cần chứng minh và đọc thỏa thuận.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-17",
+      "claim_id": "wear_baseline-01",
+      "heuristic_id": "wear_baseline",
+      "source_id": "ban_an_49_2021_ds_pt",
+      "exact_source_locator": "Nhận định [9]; Quyết định mục 2 và 3.2",
+      "evidence_excerpt": null,
+      "evidence_summary": "Tòa xem hiện trạng ban đầu và bằng chứng lỗi gây thấm trước khi bác phần yêu cầu tiếp tục sửa và giữ quyết định hoàn cọc sửa chữa.",
+      "relationship": "supports",
+      "verification_status": "verified",
+      "reviewer_notes": "Tình tiết thuê kinh doanh, dùng minh họa phương pháp chứng minh.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-18",
+      "claim_id": "repair_reimbursement-01",
+      "heuristic_id": "repair_reimbursement",
+      "source_id": "blds_2015",
+      "exact_source_locator": "Điều 477 khoản 3; Điều 479 khoản 2",
+      "evidence_excerpt": null,
+      "evidence_summary": "Tự sửa sau khi bên cho thuê đã được báo mà không sửa kịp và tu sửa làm tăng giá trị có căn cứ, quy trình khác nhau.",
+      "relationship": "supports",
+      "verification_status": "verified",
+      "reviewer_notes": "Phân loại sự cố, chi phí hợp lý, thông báo và sự đồng ý theo từng đường.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-19",
+      "claim_id": "repair_reimbursement-02",
+      "heuristic_id": "repair_reimbursement",
+      "source_id": "luat_nha_o_2023",
+      "exact_source_locator": "Điều 132 khoản 1 và 4",
+      "evidence_excerpt": null,
+      "evidence_summary": "Khoản 1 điều chỉnh bảo trì, cải tạo do bên cho thuê thực hiện. Khoản 4 có trình tự văn bản và cơ chế thanh toán hoặc trừ tiền thuê khi bên thuê bảo trì trong tình huống luật quy định.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Ngoại lệ khẩn cấp ở khoản 1 không tự áp dụng cho mọi yêu cầu hoàn chi phí của bên thuê.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-20",
+      "claim_id": "repair_reimbursement-01",
+      "heuristic_id": "repair_reimbursement",
+      "source_id": "ban_an_657_2024_ds_pt",
+      "exact_source_locator": "Nhận định [3]–[5]; Quyết định phần mở đầu",
+      "evidence_excerpt": null,
+      "evidence_summary": "Tòa phân biệt chi phí phục vụ kinh doanh với sửa hư hỏng theo hợp đồng và xem thiếu chứng cứ thông báo, thỏa thuận chi phí.",
+      "relationship": "supports",
+      "verification_status": "verified",
+      "reviewer_notes": "Tòa giữ kết quả bác phản tố trong vụ này; hồ sơ thuê kinh doanh không quyết định mọi trường hợp sửa nhà ở.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-21",
+      "claim_id": "repair_disruption-01",
+      "heuristic_id": "repair_disruption",
+      "source_id": "luat_nha_o_2023",
+      "exact_source_locator": "Điều 132 khoản 3",
+      "evidence_excerpt": null,
+      "evidence_summary": "Nếu phải chuyển chỗ ở để bảo trì hoặc cải tạo, luật phân biệt chỗ ở tạm, tiền thuê và trường hợp tự lo chỗ ở khi đã trả tiền trước.",
+      "relationship": "supports",
+      "verification_status": "verified",
+      "reviewer_notes": "Cần đối chiếu thời gian buộc chuyển chỗ và kỳ đã thanh toán.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-22",
+      "claim_id": "repair_disruption-02",
+      "heuristic_id": "repair_disruption",
+      "source_id": "blds_2015",
+      "exact_source_locator": "Điều 477 khoản 1–2",
+      "evidence_excerpt": null,
+      "evidence_summary": "Giảm giá thuê có thể được yêu cầu nếu giảm giá trị sử dụng không do lỗi bên thuê; chấm dứt có điều kiện hẹp hơn tại điểm c.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Chưa xác lập công thức cho mất công năng một phần; kiểm tra thêm Luật Nhà ở Điều 172 khoản 3 điểm a.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-23",
+      "claim_id": "rent_increase-01",
+      "heuristic_id": "rent_increase",
+      "source_id": "luat_nha_o_2023",
+      "exact_source_locator": "Điều 132 khoản 2; Điều 170 khoản 1–2; Điều 172 khoản 3 điểm b",
+      "evidence_excerpt": null,
+      "evidence_summary": "Luật tách giá thỏa thuận, điều chỉnh sau cải tạo và trường hợp tăng bất hợp lý hoặc thiếu thông báo theo thỏa thuận.",
+      "relationship": "supports",
+      "verification_status": "verified",
+      "reviewer_notes": "Phân biệt giá cố định, kỳ tăng và căn cứ đổi giá.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-24",
+      "claim_id": "rent_increase-02",
+      "heuristic_id": "rent_increase",
+      "source_id": "luat_nha_o_2023",
+      "exact_source_locator": "Điều 132 khoản 2; Điều 170 khoản 2; Điều 172 khoản 3 điểm b",
+      "evidence_excerpt": null,
+      "evidence_summary": "Điều chỉnh sau cải tạo gắn với điều kiện riêng về thời hạn còn lại; Điều 170 quy định thêm sự đồng ý cải tạo và thỏa thuận giá mới.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Không áp dụng mốc một phần ba cho mọi cơ chế tăng. Cách phối hợp hai điều vẫn cần chuyên gia.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-25",
+      "claim_id": "rent_increase-02",
+      "heuristic_id": "rent_increase",
+      "source_id": "luat_kdbds_2023",
+      "exact_source_locator": "Điều 68; Điều 72; Điều 47 khoản 1",
+      "evidence_excerpt": null,
+      "evidence_summary": "Điều 68 về dịch vụ tư vấn và quản lý bất động sản, Điều 72 về hạ tầng hệ thống thông tin, Điều 47 khoản 1 mới nói tới giá giao dịch trong phạm vi luật.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "A/B-DEP-05 dẫn Điều 68 và 72 lệch chủ đề; đây là sai lệch dẫn chiếu, không bác claim.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-26",
+      "claim_id": "utility_service_fees-01",
+      "heuristic_id": "utility_service_fees",
+      "source_id": "luat_nha_o_2023",
+      "exact_source_locator": "Điều 151 khoản 1–4 và 7",
+      "evidence_excerpt": null,
+      "evidence_summary": "Giá quản lý vận hành chung cư được tách khỏi một số khoản điện, nước và dịch vụ riêng; cơ chế giá thay đổi theo loại chung cư.",
+      "relationship": "supports",
+      "verification_status": "verified",
+      "reviewer_notes": "Đối chiếu phí đã gồm trong giá thuê với khoản tính riêng; phạm vi điều này là quản lý vận hành chung cư.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-27",
+      "claim_id": "utility_service_fees-02",
+      "heuristic_id": "utility_service_fees",
+      "source_id": "blds_2015",
+      "exact_source_locator": "Điều 398 khoản 2 điểm c và đ; Điều 481 khoản 1",
+      "evidence_excerpt": null,
+      "evidence_summary": "BLDS đề cập nội dung giá, thanh toán, quyền nghĩa vụ và hạn trả tiền thuê.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Chưa xác minh biểu giá điện/nước theo địa phương, loại cung cấp hoặc thời kỳ.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-28",
+      "claim_id": "utility_service_fees-01",
+      "heuristic_id": "utility_service_fees",
+      "source_id": "ban_an_12_2022_ds_st_bac_giang",
+      "exact_source_locator": "Nhận định [2], phần yêu cầu khởi kiện; Quyết định mục 1",
+      "evidence_excerpt": null,
+      "evidence_summary": "Tòa ghi tiền điện, tiền thuê và sửa nhà thành các cấu phần riêng trong khoản phải thanh toán.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Vụ thuê kinh doanh, án sơ thẩm; không chứng minh hóa đơn trùng hoặc mức giá điện hợp pháp.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-29",
+      "claim_id": "utility_service_fees-01",
+      "heuristic_id": "utility_service_fees",
+      "source_id": "ban_an_302_2023_ds_pt",
+      "exact_source_locator": "Nội dung vụ án tr. 3–4; Nhận định [2]; Quyết định mục 1",
+      "evidence_excerpt": null,
+      "evidence_summary": "Vụ thuê ki-ốt ghi nhận đề nghị cấn điện, nước và rác kỳ cuối, rồi phúc thẩm công nhận thỏa thuận.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Không dùng số tiền thỏa thuận để suy ra đơn giá hoặc công thức chung.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-30",
+      "claim_id": "tax_incidence-01",
+      "heuristic_id": "tax_incidence",
+      "source_id": "ban_an_657_2024_ds_pt",
+      "exact_source_locator": "Nhận định [2.1]–[2.3], [4]–[5]; Quyết định phần mở đầu và mục 1",
+      "evidence_excerpt": null,
+      "evidence_summary": "Tòa tách phần tiền thuê và việc được thay mặt nộp thuế; bác yêu cầu hoàn thuế đã nộp trong hợp đồng không quy định bên thuê chịu thuế.",
+      "relationship": "supports",
+      "verification_status": "verified",
+      "reviewer_notes": "Áp dụng chế độ của vụ thuê kinh doanh cũ, không dùng làm hướng dẫn thuế 2026.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-31",
+      "claim_id": "tax_incidence-02",
+      "heuristic_id": "tax_incidence",
+      "source_id": "hd_thue_dong_thap_166039",
+      "exact_source_locator": "Mục Trả lời, phần 1–3; dẫn điểm đ khoản 3 Điều 8 NĐ 68/2026 và khoản 1 Điều 10 NĐ 252/2026",
+      "evidence_excerpt": null,
+      "evidence_summary": "Cơ quan thuế giải đáp việc tổ chức khai và nộp thay theo thỏa thuận khi thuê bất động sản của cá nhân, theo kỳ thanh toán trong hợp đồng.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Nguồn hỏi đáp cho hợp đồng thuê đất của tổ chức; chưa đối chiếu nguyên văn Điều 37 Luật 108, quy định hóa đơn hoặc mọi trường hợp thuê nhà riêng.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-32",
+      "claim_id": "overlapping_remedies-01",
+      "heuristic_id": "overlapping_remedies",
+      "source_id": "blds_2015",
+      "exact_source_locator": "Điều 328 khoản 2; Điều 378 khoản 1–2; Điều 379 khoản 1; Điều 418 khoản 3",
+      "evidence_excerpt": null,
+      "evidence_summary": "Xử lý cọc, bù trừ và phạt cùng bồi thường có điều kiện khác nhau.",
+      "relationship": "supports",
+      "verification_status": "verified",
+      "reviewer_notes": "Định danh nghĩa vụ theo sự kiện và tránh tính hai lần cùng khoản; nguồn không chứng minh mọi tập hợp chế tài được cộng.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-33",
+      "claim_id": "overlapping_remedies-02",
+      "heuristic_id": "overlapping_remedies",
+      "source_id": "blds_2015",
+      "exact_source_locator": "Điều 357; Điều 418 khoản 2–3; Điều 482 khoản 4",
+      "evidence_excerpt": null,
+      "evidence_summary": "Chậm trả tiền, phạt và bồi thường khi chậm trả tài sản được điều chỉnh theo cơ chế riêng.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Tương tác với xử lý cọc và quy định chuyên ngành cần thẩm định theo vụ.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-34",
+      "claim_id": "overlapping_remedies-01",
+      "heuristic_id": "overlapping_remedies",
+      "source_id": "ban_an_12_2022_ds_st_bac_giang",
+      "exact_source_locator": "Quyết định mục 1–3",
+      "evidence_excerpt": null,
+      "evidence_summary": "Tòa tách tiền thuê, điện, sửa chữa, bồi thường, hoàn cọc và lãi thi hành án.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Các khoản không được xem mặc nhiên phát sinh từ cùng một hành vi.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-35",
+      "claim_id": "return_milestones-01",
+      "heuristic_id": "return_milestones",
+      "source_id": "blds_2015",
+      "exact_source_locator": "Điều 482 khoản 1 và 4",
+      "evidence_excerpt": null,
+      "evidence_summary": "Tình trạng khi trả và việc chậm trả liên quan tới tiền thuê, thiệt hại và phạt nếu có thỏa thuận.",
+      "relationship": "supports",
+      "verification_status": "verified",
+      "reviewer_notes": "Ghi thời điểm bàn giao tài sản thực tế bên cạnh giấy tờ.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-36",
+      "claim_id": "return_milestones-02",
+      "heuristic_id": "return_milestones",
+      "source_id": "ban_an_49_2021_ds_pt",
+      "exact_source_locator": "Nhận định [1], [5]–[7]; Quyết định mục 1 và 3.1",
+      "evidence_excerpt": null,
+      "evidence_summary": "Tòa xem tin nhắn, thời điểm giao chìa khóa và chốt ngày chấm dứt, đồng thời chấp nhận tiền thuê đến thời điểm được xác định.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Không xác lập rằng giao chìa khóa luôn là mốc duy nhất hoặc xử lý trường hợp bên nhận vắng mặt.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-37",
+      "claim_id": "annex_conflict-01",
+      "heuristic_id": "annex_conflict",
+      "source_id": "blds_2015",
+      "exact_source_locator": "Điều 403 khoản 1–2; Điều 404 khoản 1 và 4",
+      "evidence_excerpt": null,
+      "evidence_summary": "Phụ lục có thể quy định chi tiết; cách xử lý điều khoản trái cần xét thỏa thuận và việc chấp nhận điều khoản sửa đổi.",
+      "relationship": "supports",
+      "verification_status": "verified",
+      "reviewer_notes": "Đối chiếu đúng trường và kỳ hiệu lực; không chọn văn bản chỉ dựa vào ngày.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-38",
+      "claim_id": "annex_conflict-02",
+      "heuristic_id": "annex_conflict",
+      "source_id": "blds_2015",
+      "exact_source_locator": "Điều 401 khoản 2; Điều 403 khoản 2; Điều 421 khoản 3",
+      "evidence_excerpt": null,
+      "evidence_summary": "Sửa đổi có căn cứ và hình thức; điều khoản phụ lục trái được xử lý theo điều kiện quy định.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Cần chứng minh chấp nhận, chủ thể ký, phạm vi và văn bản cũ còn hiệu lực tới đâu.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-39",
+      "claim_id": "annex_conflict-01",
+      "heuristic_id": "annex_conflict",
+      "source_id": "ban_an_302_2023_ds_pt",
+      "exact_source_locator": "Nội dung vụ án tr. 2; Nhận định [2]; Quyết định mục 1",
+      "evidence_excerpt": null,
+      "evidence_summary": "Phần trình bày ghi bổ sung điều kiện sang lại và lấy cọc; kết quả phúc thẩm công nhận thỏa thuận giải quyết vụ án.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Chưa có phán quyết giải xung đột giữa phụ lục và lịch thanh toán trong vụ này.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-40",
+      "claim_id": "lessor_identity-01",
+      "heuristic_id": "lessor_identity",
+      "source_id": "ban_an_12_2022_ds_st_bac_giang",
+      "exact_source_locator": "Nhận định [2], phần xét yêu cầu khởi kiện, tr. 7–8; Quyết định mục 1",
+      "evidence_excerpt": null,
+      "evidence_summary": "Tòa đối chiếu giấy chứng nhận đứng tên một người với nhận định tài sản của cả hai người và hợp đồng do cả hai ký.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Chỉ minh họa đối chiếu người đứng tên với người ký; vụ này không xét nhận tiền vượt quyền.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-41",
+      "claim_id": "co_owner_consent-01",
+      "heuristic_id": "co_owner_consent",
+      "source_id": "ban_an_12_2022_ds_st_bac_giang",
+      "exact_source_locator": "Nhận định [2], phần xét yêu cầu khởi kiện, tr. 7–8; Quyết định mục 1",
+      "evidence_excerpt": null,
+      "evidence_summary": "Hai người được Tòa xác định có tài sản hợp pháp cùng ký với tư cách bên cho thuê dù giấy chứng nhận ghi tên một người.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Vụ sơ thẩm không giải quyết trường hợp đồng chủ chỉ đồng ý cho quản lý hoặc thu tiền.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    },
+    {
+      "evidence_id": "e3-remaining-42",
+      "claim_id": "return_milestones-02",
+      "heuristic_id": "return_milestones",
+      "source_id": "blds_2015",
+      "exact_source_locator": "Điều 355 khoản 1; Điều 359",
+      "evidence_excerpt": null,
+      "evidence_summary": "BLDS quy định trường hợp chậm tiếp nhận khi bên có nghĩa vụ đã thực hiện theo thỏa thuận mà bên có quyền không tiếp nhận, cùng hệ quả chung về thiệt hại, rủi ro và chi phí.",
+      "relationship": "contextualizes",
+      "verification_status": "verified",
+      "reviewer_notes": "Cần chứng minh đề nghị giao đáp ứng thỏa thuận và đủ điều kiện áp dụng; không mặc định bên thuê đã hoàn thành nghĩa vụ khi chỉ thông báo.",
+      "verification": {
+        "reviewer": "Codex (AI, đối chiếu nguồn công khai E3)",
+        "reviewed_on": "2026-11-28",
+        "rationale": "Đối chiếu nội dung tại vị trí ghi trong nguồn công bố; phạm vi suy luận giới hạn theo ghi chú."
+      }
+    }
+  ],
+  "heuristic_reviews": [
+    {
+      "heuristic_id": "deposit_identity",
+      "risk_codes": [
+        "B-DEP-08",
+        "B-DEP-04"
+      ],
+      "candidate_status": "in_review",
+      "evidence_coverage": {
+        "total_claims": 2,
+        "verified_support": 1,
+        "verified_contradiction": 0,
+        "without_evidence": 0
+      },
+      "legal_review_required": true,
+      "reviewer_decision": null,
+      "reviewer_notes": "E2 đã đối chiếu nguồn và ghi ánh xạ giới hạn. Chờ chuyên gia xác nhận cách áp dụng; chưa có quyết định cho heuristic."
+    },
+    {
+      "heuristic_id": "deposit_refund_clock",
+      "risk_codes": [
+        "B-DEP-04",
+        "A-DEP-04"
+      ],
+      "candidate_status": "in_review",
+      "evidence_coverage": {
+        "total_claims": 2,
+        "verified_support": 1,
+        "verified_contradiction": 0,
+        "without_evidence": 0
+      },
+      "legal_review_required": true,
+      "reviewer_decision": null,
+      "reviewer_notes": "E2 đã đối chiếu nguồn và ghi ánh xạ giới hạn. Chờ chuyên gia xác nhận cách áp dụng; chưa có quyết định cho heuristic."
+    },
+    {
+      "heuristic_id": "deposit_deductions",
+      "risk_codes": [
+        "B-DEP-02",
+        "A-DEP-02"
+      ],
+      "candidate_status": "in_review",
+      "evidence_coverage": {
+        "total_claims": 2,
+        "verified_support": 1,
+        "verified_contradiction": 0,
+        "without_evidence": 0
+      },
+      "legal_review_required": true,
+      "reviewer_decision": null,
+      "reviewer_notes": "E2 đã đối chiếu nguồn và ghi ánh xạ giới hạn. Chờ chuyên gia xác nhận cách áp dụng; chưa có quyết định cho heuristic."
+    },
+    {
+      "heuristic_id": "deposit_forfeiture",
+      "risk_codes": [
+        "B-DEP-03",
+        "A-DEP-03"
+      ],
+      "candidate_status": "in_review",
+      "evidence_coverage": {
+        "total_claims": 2,
+        "verified_support": 1,
+        "verified_contradiction": 0,
+        "without_evidence": 0
+      },
+      "legal_review_required": true,
+      "reviewer_decision": null,
+      "reviewer_notes": "E2 đã đối chiếu nguồn và ghi ánh xạ giới hạn. Chờ chuyên gia xác nhận cách áp dụng; chưa có quyết định cho heuristic."
+    },
+    {
+      "heuristic_id": "termination_notice_clock",
+      "risk_codes": [
+        "B-TRM-01",
+        "B-TRM-03",
+        "A-PEN-06"
+      ],
+      "candidate_status": "in_review",
+      "evidence_coverage": {
+        "total_claims": 2,
+        "verified_support": 1,
+        "verified_contradiction": 0,
+        "without_evidence": 0
+      },
+      "legal_review_required": true,
+      "reviewer_decision": null,
+      "reviewer_notes": "Đã kiểm tra đoạn nguồn E3; còn chờ chuyên gia quyết định phạm vi áp dụng."
+    },
+    {
+      "heuristic_id": "renewal_vs_exit",
+      "risk_codes": [
+        "A-TRM-03",
+        "B-TRM-04"
+      ],
+      "candidate_status": "in_review",
+      "evidence_coverage": {
+        "total_claims": 2,
+        "verified_support": 1,
+        "verified_contradiction": 0,
+        "without_evidence": 0
+      },
+      "legal_review_required": true,
+      "reviewer_decision": null,
+      "reviewer_notes": "Đã kiểm tra đoạn nguồn E3; còn chờ chuyên gia quyết định phạm vi áp dụng."
+    },
+    {
+      "heuristic_id": "lessor_identity",
+      "risk_codes": [
+        "B-AUT-01",
+        "B-AUT-05",
+        "A-AUT-01"
+      ],
+      "candidate_status": "in_review",
+      "evidence_coverage": {
+        "total_claims": 2,
+        "verified_support": 1,
+        "verified_contradiction": 0,
+        "without_evidence": 0
+      },
+      "legal_review_required": true,
+      "reviewer_decision": null,
+      "reviewer_notes": "Đã kiểm tra đoạn nguồn E3; còn chờ chuyên gia quyết định phạm vi áp dụng."
+    },
+    {
+      "heuristic_id": "co_owner_consent",
+      "risk_codes": [
+        "B-AUT-02",
+        "A-AUT-02"
+      ],
+      "candidate_status": "in_review",
+      "evidence_coverage": {
+        "total_claims": 2,
+        "verified_support": 1,
+        "verified_contradiction": 0,
+        "without_evidence": 0
+      },
+      "legal_review_required": true,
+      "reviewer_decision": null,
+      "reviewer_notes": "Đã kiểm tra đoạn nguồn E3; còn chờ chuyên gia quyết định phạm vi áp dụng."
+    },
+    {
+      "heuristic_id": "sublease_scope",
+      "risk_codes": [
+        "B-AUT-01",
+        "A-AUT-01"
+      ],
+      "candidate_status": "in_review",
+      "evidence_coverage": {
+        "total_claims": 2,
+        "verified_support": 1,
+        "verified_contradiction": 0,
+        "without_evidence": 0
+      },
+      "legal_review_required": true,
+      "reviewer_decision": null,
+      "reviewer_notes": "Đã kiểm tra đoạn nguồn E3; còn chờ chuyên gia quyết định phạm vi áp dụng."
+    },
+    {
+      "heuristic_id": "wear_baseline",
+      "risk_codes": [
+        "B-MNT-01",
+        "B-TRM-05",
+        "B-PEN-02"
+      ],
+      "candidate_status": "in_review",
+      "evidence_coverage": {
+        "total_claims": 2,
+        "verified_support": 1,
+        "verified_contradiction": 0,
+        "without_evidence": 0
+      },
+      "legal_review_required": true,
+      "reviewer_decision": null,
+      "reviewer_notes": "Đã kiểm tra đoạn nguồn E3; còn chờ chuyên gia quyết định phạm vi áp dụng."
+    },
+    {
+      "heuristic_id": "repair_reimbursement",
+      "risk_codes": [
+        "A-MNT-03",
+        "B-MNT-04"
+      ],
+      "candidate_status": "in_review",
+      "evidence_coverage": {
+        "total_claims": 2,
+        "verified_support": 1,
+        "verified_contradiction": 0,
+        "without_evidence": 0
+      },
+      "legal_review_required": true,
+      "reviewer_decision": null,
+      "reviewer_notes": "Đã kiểm tra đoạn nguồn E3; còn chờ chuyên gia quyết định phạm vi áp dụng."
+    },
+    {
+      "heuristic_id": "repair_disruption",
+      "risk_codes": [
+        "B-MNT-03",
+        "A-MNT-05"
+      ],
+      "candidate_status": "in_review",
+      "evidence_coverage": {
+        "total_claims": 2,
+        "verified_support": 1,
+        "verified_contradiction": 0,
+        "without_evidence": 0
+      },
+      "legal_review_required": true,
+      "reviewer_decision": null,
+      "reviewer_notes": "Đã kiểm tra đoạn nguồn E3; còn chờ chuyên gia quyết định phạm vi áp dụng."
+    },
+    {
+      "heuristic_id": "rent_increase",
+      "risk_codes": [
+        "B-DEP-05",
+        "A-DEP-05",
+        "A-MNT-04"
+      ],
+      "candidate_status": "in_review",
+      "evidence_coverage": {
+        "total_claims": 2,
+        "verified_support": 1,
+        "verified_contradiction": 0,
+        "without_evidence": 0
+      },
+      "legal_review_required": true,
+      "reviewer_decision": null,
+      "reviewer_notes": "Đã kiểm tra đoạn nguồn E3; còn chờ chuyên gia quyết định phạm vi áp dụng."
+    },
+    {
+      "heuristic_id": "utility_service_fees",
+      "risk_codes": [
+        "B-DEP-07",
+        "A-DEP-07",
+        "B-DEP-08"
+      ],
+      "candidate_status": "in_review",
+      "evidence_coverage": {
+        "total_claims": 2,
+        "verified_support": 1,
+        "verified_contradiction": 0,
+        "without_evidence": 0
+      },
+      "legal_review_required": true,
+      "reviewer_decision": null,
+      "reviewer_notes": "Đã kiểm tra đoạn nguồn E3; còn chờ chuyên gia quyết định phạm vi áp dụng."
+    },
+    {
+      "heuristic_id": "tax_incidence",
+      "risk_codes": [
+        "A-TAX-04",
+        "A-TAX-05",
+        "B-TAX-03"
+      ],
+      "candidate_status": "in_review",
+      "evidence_coverage": {
+        "total_claims": 2,
+        "verified_support": 1,
+        "verified_contradiction": 0,
+        "without_evidence": 0
+      },
+      "legal_review_required": true,
+      "reviewer_decision": null,
+      "reviewer_notes": "Đã kiểm tra đoạn nguồn E3; còn chờ chuyên gia quyết định phạm vi áp dụng."
+    },
+    {
+      "heuristic_id": "overlapping_remedies",
+      "risk_codes": [
+        "B-PEN-03",
+        "B-PEN-04",
+        "B-DEP-03"
+      ],
+      "candidate_status": "in_review",
+      "evidence_coverage": {
+        "total_claims": 2,
+        "verified_support": 1,
+        "verified_contradiction": 0,
+        "without_evidence": 0
+      },
+      "legal_review_required": true,
+      "reviewer_decision": null,
+      "reviewer_notes": "Đã kiểm tra đoạn nguồn E3; còn chờ chuyên gia quyết định phạm vi áp dụng."
+    },
+    {
+      "heuristic_id": "return_milestones",
+      "risk_codes": [
+        "B-TRM-06",
+        "A-TRM-05",
+        "B-PEN-05"
+      ],
+      "candidate_status": "in_review",
+      "evidence_coverage": {
+        "total_claims": 2,
+        "verified_support": 1,
+        "verified_contradiction": 0,
+        "without_evidence": 0
+      },
+      "legal_review_required": true,
+      "reviewer_decision": null,
+      "reviewer_notes": "Đã kiểm tra đoạn nguồn E3; còn chờ chuyên gia quyết định phạm vi áp dụng."
+    },
+    {
+      "heuristic_id": "annex_conflict",
+      "risk_codes": [
+        "B-DEP-04",
+        "B-DEP-08",
+        "B-TRM-04"
+      ],
+      "candidate_status": "in_review",
+      "evidence_coverage": {
+        "total_claims": 2,
+        "verified_support": 1,
+        "verified_contradiction": 0,
+        "without_evidence": 0
+      },
+      "legal_review_required": true,
+      "reviewer_decision": null,
+      "reviewer_notes": "Đã kiểm tra đoạn nguồn E3; còn chờ chuyên gia quyết định phạm vi áp dụng."
+    }
+  ]
+}

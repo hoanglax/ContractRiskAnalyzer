@@ -1,0 +1,307 @@
+{
+  "tokenizer": "pairs",
+  "vectors_shape": [
+    5749,
+    320
+  ],
+  "vectors_metadata": {
+    "model": "codefuse-ai/F2LLM-v2-80M",
+    "dim": 320,
+    "n": 5749,
+    "seconds": 86.0,
+    "bf16": false,
+    "max_len": 2048,
+    "kb_sha": "a3cd7436efeca7f32195d29b43e8992be7c452e3feaf93757a738ee52b53d90d"
+  },
+  "dataset_count": 29,
+  "test_count": 14,
+  "label_strata": {
+    "dev/legacy/hand": 7,
+    "test/legacy/hand": 7,
+    "dev/rd_anchor/rd_anchor": 3,
+    "dev/title_match/title_match": 4,
+    "test/title_match/title_match": 4,
+    "test/rd_anchor/rd_anchor": 2,
+    "dev/abstain/none": 1,
+    "test/abstain/none": 1
+  },
+  "snapshots": {
+    "a0ad1f5": {
+      "commit": "a0ad1f51948541b7e6ddf94c447ad13bc3ccf8c9",
+      "txt_blobs": {
+        "blds_2015.txt": "d60ac57dcaba17e40a1c4c8203ba49f8b3b0d5b1",
+        "luat_cu_tru_68_2020.txt": "fe897701724a7ea4a5e87e9bdf30af2904db180c",
+        "luat_kdbds_2023.txt": "8e2a10eec5e40196adec8322c87c8cfee5001e8c",
+        "luat_nha_o_2023.txt": "4a7594fe5a8f7fd26bbee39368b9d1a29346fc97",
+        "luat_quan_ly_thue_108_2025.txt": "13a41cf2937c24e186ef7767de60a46a8ca23493",
+        "nd125_2020.txt": "bee9531dbefdc6bdd5adf34989bedbdc84649bb8",
+        "nd141_2026.txt": "222af5cffd685c6e737cfaf84b3108d51a4bc6d8",
+        "nd181_2025.txt": "4585ab63b12a7a086932b14c6a6f80c333189491",
+        "nd254_2026.txt": "c8544e5da5bb3939e476520776b9cd1cd2d2607b",
+        "nd310_2025.txt": "47fdf51ca04775c1af650f289650bb797a4d48bf",
+        "nd68_2026.txt": "09831f2042068b40912c190b30c7e7bc621672b4",
+        "nd96_2024.txt": "b6e96287f0175a07491ec04a6d1e9a1a730a868d",
+        "nd96_2024_fuluc2_hop_dong_thue_nha_o.txt": "8fdc1ea8269692b5d6815c36dea4fd342c2e0b1f",
+        "tt18_2026_btc.txt": "e149ff5d634ab5674f0d4b86aec5de72114d4da1",
+        "tt20_2026_btc.txt": "345b307f6aec1952323289b8e3e3c5a3b4e6ea89"
+      },
+      "extensionless_files": [],
+      "articles": 1292,
+      "chunks": 5749,
+      "per_law": {
+        "blds_2015": 689,
+        "luat_cu_tru_68_2020": 38,
+        "luat_kdbds_2023": 83,
+        "luat_nha_o_2023": 198,
+        "luat_quan_ly_thue_108_2025": 53,
+        "nd125_2020": 47,
+        "nd141_2026": 5,
+        "nd181_2025": 40,
+        "nd254_2026": 45,
+        "nd310_2025": 4,
+        "nd68_2026": 19,
+        "nd96_2024": 40,
+        "nd96_2024_fuluc2_hop_dong_thue_nha_o": 12,
+        "tt18_2026_btc": 9,
+        "tt20_2026_btc": 10
+      },
+      "fts_rows": 5749,
+      "chunk_fingerprint": "a3cd7436efeca7f32195d29b43e8992be7c452e3feaf93757a738ee52b53d90d",
+      "matches_current_vector_manifest": true,
+      "missing_test_gold": [],
+      "test_stats": {
+        "all": {
+          "n": 13,
+          "recall@5": 0.7692307692307693,
+          "mrr": 0.5754807692307693
+        },
+        "question": {
+          "n": 7,
+          "recall@5": 0.8571428571428571,
+          "mrr": 0.7857142857142857
+        },
+        "legacy": {
+          "n": 7,
+          "recall@5": 0.8571428571428571,
+          "mrr": 0.7857142857142857
+        },
+        "test": {
+          "n": 13,
+          "recall@5": 0.7692307692307693,
+          "mrr": 0.5754807692307693
+        },
+        "concept": {
+          "n": 6,
+          "recall@5": 0.6666666666666666,
+          "mrr": 0.3302083333333333
+        },
+        "title_match": {
+          "n": 4,
+          "recall@5": 0.5,
+          "mrr": 0.1203125
+        },
+        "rd_anchor": {
+          "n": 2,
+          "recall@5": 1.0,
+          "mrr": 0.75
+        }
+      },
+      "test_ranks": {
+        "Q-02": 1,
+        "Q-04": 1,
+        "Q-06": 1,
+        "Q-08": 1,
+        "Q-10": 2,
+        "Q-12": 1,
+        "Q-14": null,
+        "C-DEP-03": 4,
+        "C-DEP-04": 1,
+        "C-TRM-02": null,
+        "C-MNT-02": 2,
+        "C-MNT-03": 5,
+        "C-LEG-03": "abstain",
+        "C-PEN-02": 32
+      }
+    },
+    "136c4c5": {
+      "commit": "136c4c5d3fc003df01ad67cb196d27a08901f81a",
+      "txt_blobs": {
+        "blds_2015.txt": "d60ac57dcaba17e40a1c4c8203ba49f8b3b0d5b1",
+        "luat_cu_tru_68_2020.txt": "fe897701724a7ea4a5e87e9bdf30af2904db180c",
+        "luat_kdbds_2023.txt": "8e2a10eec5e40196adec8322c87c8cfee5001e8c",
+        "luat_nha_o_2023.txt": "4a7594fe5a8f7fd26bbee39368b9d1a29346fc97",
+        "luat_quan_ly_thue_108_2025.txt": "13a41cf2937c24e186ef7767de60a46a8ca23493",
+        "nd125_2020.txt": "bee9531dbefdc6bdd5adf34989bedbdc84649bb8",
+        "nd141_2026.txt": "222af5cffd685c6e737cfaf84b3108d51a4bc6d8",
+        "nd181_2025.txt": "4585ab63b12a7a086932b14c6a6f80c333189491",
+        "nd254_2026.txt": "c8544e5da5bb3939e476520776b9cd1cd2d2607b",
+        "nd310_2025.txt": "47fdf51ca04775c1af650f289650bb797a4d48bf",
+        "nd68_2026.txt": "09831f2042068b40912c190b30c7e7bc621672b4",
+        "nd96_2024.txt": "b6e96287f0175a07491ec04a6d1e9a1a730a868d",
+        "nd96_2024_fuluc2_hop_dong_thue_nha_o.txt": "8fdc1ea8269692b5d6815c36dea4fd342c2e0b1f",
+        "tt18_2026_btc.txt": "e149ff5d634ab5674f0d4b86aec5de72114d4da1",
+        "tt20_2026_btc.txt": "345b307f6aec1952323289b8e3e3c5a3b4e6ea89"
+      },
+      "extensionless_files": [],
+      "articles": 1292,
+      "chunks": 5749,
+      "per_law": {
+        "blds_2015": 689,
+        "luat_cu_tru_68_2020": 38,
+        "luat_kdbds_2023": 83,
+        "luat_nha_o_2023": 198,
+        "luat_quan_ly_thue_108_2025": 53,
+        "nd125_2020": 47,
+        "nd141_2026": 5,
+        "nd181_2025": 40,
+        "nd254_2026": 45,
+        "nd310_2025": 4,
+        "nd68_2026": 19,
+        "nd96_2024": 40,
+        "nd96_2024_fuluc2_hop_dong_thue_nha_o": 12,
+        "tt18_2026_btc": 9,
+        "tt20_2026_btc": 10
+      },
+      "fts_rows": 5749,
+      "chunk_fingerprint": "a3cd7436efeca7f32195d29b43e8992be7c452e3feaf93757a738ee52b53d90d",
+      "matches_current_vector_manifest": true,
+      "missing_test_gold": [],
+      "test_stats": {
+        "all": {
+          "n": 13,
+          "recall@5": 0.7692307692307693,
+          "mrr": 0.5754807692307693
+        },
+        "question": {
+          "n": 7,
+          "recall@5": 0.8571428571428571,
+          "mrr": 0.7857142857142857
+        },
+        "legacy": {
+          "n": 7,
+          "recall@5": 0.8571428571428571,
+          "mrr": 0.7857142857142857
+        },
+        "test": {
+          "n": 13,
+          "recall@5": 0.7692307692307693,
+          "mrr": 0.5754807692307693
+        },
+        "concept": {
+          "n": 6,
+          "recall@5": 0.6666666666666666,
+          "mrr": 0.3302083333333333
+        },
+        "title_match": {
+          "n": 4,
+          "recall@5": 0.5,
+          "mrr": 0.1203125
+        },
+        "rd_anchor": {
+          "n": 2,
+          "recall@5": 1.0,
+          "mrr": 0.75
+        }
+      },
+      "test_ranks": {
+        "Q-02": 1,
+        "Q-04": 1,
+        "Q-06": 1,
+        "Q-08": 1,
+        "Q-10": 2,
+        "Q-12": 1,
+        "Q-14": null,
+        "C-DEP-03": 4,
+        "C-DEP-04": 1,
+        "C-TRM-02": null,
+        "C-MNT-02": 2,
+        "C-MNT-03": 5,
+        "C-LEG-03": "abstain",
+        "C-PEN-02": 32
+      }
+    },
+    "a50e442": {
+      "commit": "a50e442c39d5bc8226f760ea3c0f85b1f70510f2",
+      "txt_blobs": {
+        "blds_2015.txt": "d60ac57dcaba17e40a1c4c8203ba49f8b3b0d5b1",
+        "luat_cu_tru_68_2020.txt": "fe897701724a7ea4a5e87e9bdf30af2904db180c",
+        "luat_kdbds_2023.txt": "8e2a10eec5e40196adec8322c87c8cfee5001e8c",
+        "luat_nha_o_2023.txt": "4a7594fe5a8f7fd26bbee39368b9d1a29346fc97",
+        "luat_quan_ly_thue_108_2025.txt": "13a41cf2937c24e186ef7767de60a46a8ca23493",
+        "nd125_2020.txt": "bee9531dbefdc6bdd5adf34989bedbdc84649bb8",
+        "nd141_2026.txt": "222af5cffd685c6e737cfaf84b3108d51a4bc6d8",
+        "nd181_2025.txt": "4585ab63b12a7a086932b14c6a6f80c333189491",
+        "nd254_2026.txt": "c8544e5da5bb3939e476520776b9cd1cd2d2607b",
+        "nd310_2025.txt": "47fdf51ca04775c1af650f289650bb797a4d48bf",
+        "nd68_2026.txt": "09831f2042068b40912c190b30c7e7bc621672b4",
+        "nd96_2024.txt": "b6e96287f0175a07491ec04a6d1e9a1a730a868d",
+        "nd96_2024_fuluc2_hop_dong_thue_nha_o.txt": "8fdc1ea8269692b5d6815c36dea4fd342c2e0b1f",
+        "tt18_2026_btc.txt": "e149ff5d634ab5674f0d4b86aec5de72114d4da1",
+        "tt20_2026_btc.txt": "345b307f6aec1952323289b8e3e3c5a3b4e6ea89"
+      },
+      "extensionless_files": [],
+      "articles": 1292,
+      "chunks": 5749,
+      "per_law": {
+        "blds_2015": 689,
+        "luat_cu_tru_68_2020": 38,
+        "luat_kdbds_2023": 83,
+        "luat_nha_o_2023": 198,
+        "luat_quan_ly_thue_108_2025": 53,
+        "nd125_2020": 47,
+        "nd141_2026": 5,
+        "nd181_2025": 40,
+        "nd254_2026": 45,
+        "nd310_2025": 4,
+        "nd68_2026": 19,
+        "nd96_2024": 40,
+        "nd96_2024_fuluc2_hop_dong_thue_nha_o": 12,
+        "tt18_2026_btc": 9,
+        "tt20_2026_btc": 10
+      },
+      "fts_rows": 5749,
+      "chunk_fingerprint": "a3cd7436efeca7f32195d29b43e8992be7c452e3feaf93757a738ee52b53d90d",
+      "matches_current_vector_manifest": true,
+      "missing_test_gold": []
+    },
+    "bc84019": {
+      "commit": "bc840198817d50169d42bc9d554ac8c31acc770d",
+      "txt_blobs": {
+        "blds_2015.txt": "d60ac57dcaba17e40a1c4c8203ba49f8b3b0d5b1",
+        "luat_bao_ve_du_lieu_ca_nhan_2025.txt": "8b25f763a1119e90ed643b27b485ab367e9006c6",
+        "luat_bao_ve_quyen_loi_nguoi_tieu_dung_2023.txt": "d500f2555030d9b8990f0ddbbb18226f54aa65b3",
+        "luat_cac_to_chuc_tin_dung_2024.txt": "b7db6239231f3c9a6d10920afbcf7fcc149f7a7a",
+        "luat_cu_tru_68_2020.txt": "fe897701724a7ea4a5e87e9bdf30af2904db180c",
+        "luat_dat_dai_2024.txt": "294862df399e9c0fefde91f5861cf99b8e40f314",
+        "luat_dien_luc_2024.txt": "36c75c0cbb8cb33906d20204dd3bc0bb1c11127b",
+        "luat_gia_2023.txt": "08bdd90ea6f50d2b7cce6090385cede64fb01139",
+        "luat_hinh_su_2015.txt": "91af77781b986fd02065a0e3fd4f9a573ef14501",
+        "luat_hon_nhan_va_gia_dinh_2014.txt": "6a984e3632c0309ea5a2b1ca4a19cac75ff305d2",
+        "luat_kdbds_2023.txt": "8e2a10eec5e40196adec8322c87c8cfee5001e8c",
+        "luat_nha_o_2023.txt": "4a7594fe5a8f7fd26bbee39368b9d1a29346fc97",
+        "luat_pccc_2024.txt": "9eb612b0ee608f2669eba3add97972248eb5c128",
+        "luat_quan_ly_thue_108_2025.txt": "13a41cf2937c24e186ef7767de60a46a8ca23493",
+        "luat_tai_nguyen_nuoc_2023.txt": "371f62c197b113302ec63ab54a6858cac1ed0abb",
+        "luat_thue_gia_tri_gia_tang_2024.txt": "8a5252731fa4fecce34325bba5c3d4035f8fafea",
+        "luat_thue_thu_nhap_ca_nhan_2025.txt": "1119db0cb9bd871cabb21dd71a7c95c63f4165a7",
+        "luat_thue_thu_nhap_doanh_nghiep_2025.txt": "b3a7fd852e684f290ff1c50515c370bc2bb5f324",
+        "luat_thương_mai_2005.txt": "c012474b513fb5bef84374d22e2552205c1bb3e7",
+        "luat_xay_dung_2025.txt": "17c611ef217370635b90fc4890aa698f9b81a4a2",
+        "nd125_2020.txt": "bee9531dbefdc6bdd5adf34989bedbdc84649bb8",
+        "nd141_2026.txt": "222af5cffd685c6e737cfaf84b3108d51a4bc6d8",
+        "nd181_2025.txt": "4585ab63b12a7a086932b14c6a6f80c333189491",
+        "nd254_2026.txt": "c8544e5da5bb3939e476520776b9cd1cd2d2607b",
+        "nd310_2025.txt": "47fdf51ca04775c1af650f289650bb797a4d48bf",
+        "nd68_2026.txt": "09831f2042068b40912c190b30c7e7bc621672b4",
+        "nd96_2024.txt": "b6e96287f0175a07491ec04a6d1e9a1a730a868d",
+        "nd96_2024_fuluc2_hop_dong_thue_nha_o.txt": "8fdc1ea8269692b5d6815c36dea4fd342c2e0b1f",
+        "tt18_2026_btc.txt": "e149ff5d634ab5674f0d4b86aec5de72114d4da1",
+        "tt20_2026_btc.txt": "345b307f6aec1952323289b8e3e3c5a3b4e6ea89"
+      },
+      "extensionless_files": [
+        "Luat_cong_chung_2025"
+      ],
+      "build_error": "luat_bao_ve_du_lieu_ca_nhan_2025.txt Điều 39: non-article text inside it ('Luật này được Quốc hội'); cut the file at its last article (see data/legal_corpus/SOURCES.md)"
+    }
+  }
+}

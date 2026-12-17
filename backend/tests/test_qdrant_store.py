@@ -2,6 +2,7 @@ import json
 import sqlite3
 import tempfile
 import unittest
+from contextlib import closing
 from pathlib import Path
 
 import numpy as np
@@ -33,7 +34,8 @@ class Qdrant(unittest.TestCase):
         (d / "luat_khac.txt").write_text(LAW, encoding="utf-8")
         cls.db = d / "kb.db"
         kb.build([d], cls.db)
-        cls.n = sqlite3.connect(cls.db).execute("SELECT count(*) FROM chunks").fetchone()[0]
+        with closing(sqlite3.connect(cls.db)) as db:
+            cls.n = db.execute("SELECT count(*) FROM chunks").fetchone()[0]
         np.save(d / "vec_t.npy", np.eye(cls.n, dtype=np.float32))
         (d / "vec_t.json").write_text(json.dumps({"model": "fake", "dim": cls.n}), encoding="utf-8")
         cls.store, cls.cache = d / "qdrant", d
@@ -45,11 +47,16 @@ class Qdrant(unittest.TestCase):
         cls.tmp.cleanup()
 
     def retriever(self, target: int) -> qs.QdrantRetriever:
-        return qs.QdrantRetriever("t", self.db, OneHot(self.n, target), self.store, self.cache)
+        retriever = qs.QdrantRetriever("t", self.db, OneHot(self.n, target), self.store, self.cache)
+        self.addCleanup(retriever.con.close)
+        return retriever
 
     def law_of(self, cid: int) -> str:
-        return sqlite3.connect(self.db).execute(
-            "SELECT a.law FROM chunks c JOIN articles a ON a.id = c.article_id WHERE c.id = ?", (cid,)).fetchone()[0]
+        with closing(sqlite3.connect(self.db)) as db:
+            return db.execute(
+                "SELECT a.law FROM chunks c JOIN articles a ON a.id = c.article_id WHERE c.id = ?",
+                (cid,),
+            ).fetchone()[0]
 
     def test_one_point_per_chunk(self):
         self.assertEqual(self.info["points"], self.n)
@@ -67,7 +74,9 @@ class Qdrant(unittest.TestCase):
         self.assertTrue(all(h.law == other for h in hits))
 
     def test_plugs_into_hybrid(self):
-        hits = HybridRetriever(kb.LexicalRetriever(self.db), self.retriever(1)).search("cho thuê lại", 3)
+        lexical = kb.LexicalRetriever(self.db)
+        self.addCleanup(lexical.close)
+        hits = HybridRetriever(lexical, self.retriever(1)).search("anything", 3)
         self.assertTrue(hits)
 
     def test_stale_collection_fails_loudly(self):
@@ -84,6 +93,7 @@ class Qdrant(unittest.TestCase):
         (d / "vec_o.json").write_text(json.dumps({"model": "fake", "dim": self.n, "kb_sha": "0" * 64}), encoding="utf-8")
         with self.assertRaisesRegex(RuntimeError, "different KB"):
             qs.index("o", self.db, self.store, self.cache)
-        sha = kb_fingerprint(sqlite3.connect(self.db))
+        with closing(sqlite3.connect(self.db)) as db:
+            sha = kb_fingerprint(db)
         (d / "vec_o.json").write_text(json.dumps({"model": "fake", "dim": self.n, "kb_sha": sha}), encoding="utf-8")
         self.assertEqual(qs.index("o", self.db, self.store, self.cache)["points"], self.n)

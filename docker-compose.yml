@@ -1,5 +1,5 @@
 services:
-  # API + pipeline + demo UI (http://localhost:${PORT:-8000}/demo). Needs OPENROUTER_API_KEY in .env.
+  # React and the API share http://127.0.0.1:${PORT:-8000}/.
   # The legal vector store is embedded inside this image; no separate Qdrant server is needed.
   backend:
     build:
@@ -11,10 +11,27 @@ services:
     env_file:
       - path: .env
         required: true
+    environment:
+      MEMORY_RELEASE_PROFILE: "1"
+      EXPLANATION_CONTEXT_PACKET: "1"
+      EXPLANATION_SHORT_TERM_CONTEXT: "1"
+      EXPLANATION_SHORT_TERM_CONTRACT_BYTES: "4096"
+      EXPLANATION_CONTEXT_WINDOW: "18000"
+      RUN_TRACE_MODE: metadata
+      PIPELINE_LLM_CONFIG: /app/backend/llm.openrouter.toml
+      RUNS_DIR: /app/runs
+      RELEASE_SMOKE_MODE: "${RELEASE_SMOKE_MODE:-0}"
+      DETECTION_MODE: group
     ports:
-      - "${PORT:-8000}:8000"
+      - "127.0.0.1:${PORT:-8000}:8000"
     volumes:
       - runs:/app/runs                   # analysis records and uploads survive restarts and rebuilds
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/ready', timeout=3).close()"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
 
 volumes:
   runs:

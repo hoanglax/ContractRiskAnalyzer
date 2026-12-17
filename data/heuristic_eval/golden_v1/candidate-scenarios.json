@@ -1,0 +1,2460 @@
+{
+  "schema_version": 1,
+  "dataset_id": "vn_residential_rental_golden_v1_candidate",
+  "domain": "vn_residential_rental",
+  "intended_use": "held_out_pending_human_review",
+  "labels_generated_by": "AI",
+  "retrieval_evaluated": false,
+  "offset_unit": "unicode_code_point_half_open",
+  "cases": [
+    {
+      "case_id": "GV1-001",
+      "scenario_type": "positive",
+      "focus_heuristic_id": "deposit_identity",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Điều 2. Khoản chuyển lúc đăng ký làm hồ sơ được người môi giới nhận thay chủ căn hộ.\nĐiều 6. Bảng nhận tiền ghi khoản đó là tiền thuê quý đầu, còn lịch nghĩa vụ tính đủ cả quý và ghi khoản đã nhận là bảo đảm chìa khóa.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 84,
+          "text": "Điều 2. Khoản chuyển lúc đăng ký làm hồ sơ được người môi giới nhận thay chủ căn hộ."
+        },
+        {
+          "clause_id": "C02",
+          "start": 85,
+          "end": 218,
+          "text": "Điều 6. Bảng nhận tiền ghi khoản đó là tiền thuê quý đầu, còn lịch nghĩa vụ tính đủ cả quý và ghi khoản đã nhận là bảo đảm chìa khóa."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 84,
+          "excerpt": "Điều 2. Khoản chuyển lúc đăng ký làm hồ sơ được người môi giới nhận thay chủ căn hộ.",
+          "role": "anchor"
+        },
+        {
+          "clause_id": "C02",
+          "start": 85,
+          "end": 218,
+          "excerpt": "Điều 6. Bảng nhận tiền ghi khoản đó là tiền thuê quý đầu, còn lịch nghĩa vụ tính đủ cả quý và ghi khoản đã nhận là bảo đảm chìa khóa.",
+          "role": "supporting_clause"
+        }
+      ],
+      "related_clause_ids": [
+        "C01",
+        "C02"
+      ],
+      "requires_cross_clause_comparison": true,
+      "candidate_expected_heuristic_ids": [
+        "deposit_identity"
+      ],
+      "candidate_excluded_heuristic_ids": [
+        "deposit_deductions"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-DEP-08"
+      ],
+      "candidate_label_rationale": "Việc phân bổ khoản chuyển thẳng cho người môi giới cần được đối chiếu trước khi tính kỳ thanh toán.",
+      "legal_verification_required": true,
+      "legal_question": "Xác định người môi giới có quyền nhận tiền và khoản được chuyển đổi ra sao.",
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "pending"
+    },
+    {
+      "case_id": "GV1-002",
+      "scenario_type": "ambiguous",
+      "focus_heuristic_id": "deposit_identity",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Phiếu giao tiền ghi riêng dòng tiền đợt một, phần tên giao dịch và số phòng bị bỏ trống.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 88,
+          "text": "Phiếu giao tiền ghi riêng dòng tiền đợt một, phần tên giao dịch và số phòng bị bỏ trống."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 88,
+          "excerpt": "Phiếu giao tiền ghi riêng dòng tiền đợt một, phần tên giao dịch và số phòng bị bỏ trống.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [],
+      "candidate_excluded_heuristic_ids": [
+        "deposit_identity"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-DEP-08"
+      ],
+      "candidate_label_rationale": "Phiếu thiếu thông tin để nối khoản tiền với cọc hay kỳ thuê.",
+      "legal_verification_required": false,
+      "legal_question": null,
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "not_applicable"
+    },
+    {
+      "case_id": "GV1-003",
+      "scenario_type": "cross_clause",
+      "focus_heuristic_id": "deposit_refund_clock",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Điều 4. Ngân hàng hoàn khoản tiền bảo đảm cho bên thuê trong ba ngày làm việc sau lúc nhận xác nhận theo Điều 12.\nĐiều 12. Người quản lý ký trước khi kiểm kê; bên cho thuê xác nhận bản kiểm kê vào buổi khác nhưng không ghi hạn ký.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 113,
+          "text": "Điều 4. Ngân hàng hoàn khoản tiền bảo đảm cho bên thuê trong ba ngày làm việc sau lúc nhận xác nhận theo Điều 12."
+        },
+        {
+          "clause_id": "C02",
+          "start": 114,
+          "end": 230,
+          "text": "Điều 12. Người quản lý ký trước khi kiểm kê; bên cho thuê xác nhận bản kiểm kê vào buổi khác nhưng không ghi hạn ký."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 113,
+          "excerpt": "Điều 4. Ngân hàng hoàn khoản tiền bảo đảm cho bên thuê trong ba ngày làm việc sau lúc nhận xác nhận theo Điều 12.",
+          "role": "anchor"
+        },
+        {
+          "clause_id": "C02",
+          "start": 114,
+          "end": 230,
+          "excerpt": "Điều 12. Người quản lý ký trước khi kiểm kê; bên cho thuê xác nhận bản kiểm kê vào buổi khác nhưng không ghi hạn ký.",
+          "role": "supporting_clause"
+        }
+      ],
+      "related_clause_ids": [
+        "C01",
+        "C02"
+      ],
+      "requires_cross_clause_comparison": true,
+      "candidate_expected_heuristic_ids": [
+        "deposit_refund_clock"
+      ],
+      "candidate_excluded_heuristic_ids": [
+        "deposit_forfeiture"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-DEP-04"
+      ],
+      "candidate_label_rationale": "Hạn được tính từ sự kiện xác nhận danh mục tài sản, nhưng hợp đồng để hai bên xác nhận ở các thời điểm khác nhau.",
+      "legal_verification_required": true,
+      "legal_question": "Xem hiệu lực điều kiện nếu một bên chậm xác nhận.",
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "pending"
+    },
+    {
+      "case_id": "GV1-004",
+      "scenario_type": "paraphrase",
+      "focus_heuristic_id": "deposit_refund_clock",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Khi ban quản lý ghi nhận thiết bị điều khiển cửa cuốn đã được gửi về quầy, chủ nhà phải mở phong tỏa số tiền ký quỹ cho người thuê chậm nhất vào thứ Sáu kế tiếp.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 161,
+          "text": "Khi ban quản lý ghi nhận thiết bị điều khiển cửa cuốn đã được gửi về quầy, chủ nhà phải mở phong tỏa số tiền ký quỹ cho người thuê chậm nhất vào thứ Sáu kế tiếp."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 161,
+          "excerpt": "Khi ban quản lý ghi nhận thiết bị điều khiển cửa cuốn đã được gửi về quầy, chủ nhà phải mở phong tỏa số tiền ký quỹ cho người thuê chậm nhất vào thứ Sáu kế tiếp.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [
+        "deposit_refund_clock"
+      ],
+      "candidate_excluded_heuristic_ids": [
+        "deposit_deductions"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-DEP-04"
+      ],
+      "candidate_label_rationale": "Cách nói mở phong tỏa vẫn chỉ một khoản bảo đảm và sự kiện bắt đầu hạn.",
+      "legal_verification_required": true,
+      "legal_question": "Hỏi khoản phong tỏa có đúng bản chất được mô tả hay không.",
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "pending"
+    },
+    {
+      "case_id": "GV1-005",
+      "scenario_type": "positive",
+      "focus_heuristic_id": "deposit_deductions",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Bảng quyết toán bên thuê ghi giữ lại hai lượt làm sạch máy hút mùi từ tiền bảo đảm, dù nhật ký dịch vụ chỉ thể hiện một lượt.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 125,
+          "text": "Bảng quyết toán bên thuê ghi giữ lại hai lượt làm sạch máy hút mùi từ tiền bảo đảm, dù nhật ký dịch vụ chỉ thể hiện một lượt."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 125,
+          "excerpt": "Bảng quyết toán bên thuê ghi giữ lại hai lượt làm sạch máy hút mùi từ tiền bảo đảm, dù nhật ký dịch vụ chỉ thể hiện một lượt.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [
+        "deposit_deductions"
+      ],
+      "candidate_excluded_heuristic_ids": [
+        "deposit_forfeiture"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-DEP-02"
+      ],
+      "candidate_label_rationale": "Bảng cấn trừ phải đối chiếu với căn cứ tính khoản vệ sinh.",
+      "legal_verification_required": true,
+      "legal_question": "Xác định khoản phí nào đã phát sinh và có thể bù trừ.",
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "pending"
+    },
+    {
+      "case_id": "GV1-006",
+      "scenario_type": "mixed_topic",
+      "focus_heuristic_id": "deposit_deductions",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Phụ lục bán ghế gấp cho người thuê chốt giá riêng.\nBảng cọc tính tiền tháo rèm của căn thuê, còn biên bản kiểm kê ghi rèm do người thuê tự mang đến.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 50,
+          "text": "Phụ lục bán ghế gấp cho người thuê chốt giá riêng."
+        },
+        {
+          "clause_id": "C02",
+          "start": 51,
+          "end": 148,
+          "text": "Bảng cọc tính tiền tháo rèm của căn thuê, còn biên bản kiểm kê ghi rèm do người thuê tự mang đến."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 50,
+          "excerpt": "Phụ lục bán ghế gấp cho người thuê chốt giá riêng.",
+          "role": "distractor"
+        },
+        {
+          "clause_id": "C02",
+          "start": 51,
+          "end": 148,
+          "excerpt": "Bảng cọc tính tiền tháo rèm của căn thuê, còn biên bản kiểm kê ghi rèm do người thuê tự mang đến.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [
+        "deposit_deductions"
+      ],
+      "candidate_excluded_heuristic_ids": [
+        "deposit_identity"
+      ],
+      "relevant_taxonomy_codes": [
+        "A-DEP-02"
+      ],
+      "candidate_label_rationale": "Chỉ dòng trừ tiền rèm liên quan đến quyết toán bảo đảm; giá mua ghế thuộc giao dịch khác.",
+      "legal_verification_required": true,
+      "legal_question": "Xem căn cứ chịu phí sửa rèm.",
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "pending"
+    },
+    {
+      "case_id": "GV1-007",
+      "scenario_type": "cross_clause",
+      "focus_heuristic_id": "deposit_forfeiture",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Điều 7. Giữ toàn bộ khoản bảo đảm nếu nhà bị bỏ trống trước cuối kỳ.\nĐiều 14. Phụ lục cho phép kết thúc không cần chờ cuối kỳ nếu chủ nhà không cung cấp chìa phụ cho lối thoát như đã cam kết.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 68,
+          "text": "Điều 7. Giữ toàn bộ khoản bảo đảm nếu nhà bị bỏ trống trước cuối kỳ."
+        },
+        {
+          "clause_id": "C02",
+          "start": 69,
+          "end": 191,
+          "text": "Điều 14. Phụ lục cho phép kết thúc không cần chờ cuối kỳ nếu chủ nhà không cung cấp chìa phụ cho lối thoát như đã cam kết."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 68,
+          "excerpt": "Điều 7. Giữ toàn bộ khoản bảo đảm nếu nhà bị bỏ trống trước cuối kỳ.",
+          "role": "anchor"
+        },
+        {
+          "clause_id": "C02",
+          "start": 69,
+          "end": 191,
+          "excerpt": "Điều 14. Phụ lục cho phép kết thúc không cần chờ cuối kỳ nếu chủ nhà không cung cấp chìa phụ cho lối thoát như đã cam kết.",
+          "role": "supporting_clause"
+        }
+      ],
+      "related_clause_ids": [
+        "C01",
+        "C02"
+      ],
+      "requires_cross_clause_comparison": true,
+      "candidate_expected_heuristic_ids": [
+        "deposit_forfeiture"
+      ],
+      "candidate_excluded_heuristic_ids": [
+        "termination_notice_clock"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-DEP-03"
+      ],
+      "candidate_label_rationale": "Điều mất tiền bảo đảm cần đọc cùng quyền kết thúc sớm hợp đồng đã được thỏa thuận.",
+      "legal_verification_required": true,
+      "legal_question": "Đánh giá khoản giữ khi người thuê dùng đúng quyền đã ghi.",
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "pending"
+    },
+    {
+      "case_id": "GV1-008",
+      "scenario_type": "negation",
+      "focus_heuristic_id": "deposit_forfeiture",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Biên bản kết thúc ghi hai bên đã nhận đủ tài sản và không giữ bất kỳ phần nào của khoản đặt cọc vì việc đổi chỗ ở.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 114,
+          "text": "Biên bản kết thúc ghi hai bên đã nhận đủ tài sản và không giữ bất kỳ phần nào của khoản đặt cọc vì việc đổi chỗ ở."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 114,
+          "excerpt": "Biên bản kết thúc ghi hai bên đã nhận đủ tài sản và không giữ bất kỳ phần nào của khoản đặt cọc vì việc đổi chỗ ở.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [],
+      "candidate_excluded_heuristic_ids": [
+        "deposit_forfeiture"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-DEP-03"
+      ],
+      "candidate_label_rationale": "Câu phủ định giữ cọc trong đúng tình huống đã mô tả, chưa có tình tiết trái chiều.",
+      "legal_verification_required": false,
+      "legal_question": null,
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "not_applicable"
+    },
+    {
+      "case_id": "GV1-009",
+      "scenario_type": "cross_clause",
+      "focus_heuristic_id": "termination_notice_clock",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Điều 10. Yêu cầu sửa vi phạm được giao cho người đại diện ghi tại Điều 2. Người nhận có quyền nộp ảnh chứng minh đã xử lý.\nĐiều 15. Hợp đồng chấm dứt nếu quá hạn xử lý tính từ ngày bên cho thuê đưa thư vào hộp thư nhà.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 122,
+          "text": "Điều 10. Yêu cầu sửa vi phạm được giao cho người đại diện ghi tại Điều 2. Người nhận có quyền nộp ảnh chứng minh đã xử lý."
+        },
+        {
+          "clause_id": "C02",
+          "start": 123,
+          "end": 218,
+          "text": "Điều 15. Hợp đồng chấm dứt nếu quá hạn xử lý tính từ ngày bên cho thuê đưa thư vào hộp thư nhà."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 122,
+          "excerpt": "Điều 10. Yêu cầu sửa vi phạm được giao cho người đại diện ghi tại Điều 2. Người nhận có quyền nộp ảnh chứng minh đã xử lý.",
+          "role": "anchor"
+        },
+        {
+          "clause_id": "C02",
+          "start": 123,
+          "end": 218,
+          "excerpt": "Điều 15. Hợp đồng chấm dứt nếu quá hạn xử lý tính từ ngày bên cho thuê đưa thư vào hộp thư nhà.",
+          "role": "supporting_clause"
+        }
+      ],
+      "related_clause_ids": [
+        "C01",
+        "C02"
+      ],
+      "requires_cross_clause_comparison": true,
+      "candidate_expected_heuristic_ids": [
+        "termination_notice_clock"
+      ],
+      "candidate_excluded_heuristic_ids": [
+        "renewal_vs_exit"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-TRM-01",
+        "A-PEN-06"
+      ],
+      "candidate_label_rationale": "Thời gian nhận thông báo và hạn nộp kết quả khắc phục nằm ở hai điều.",
+      "legal_verification_required": true,
+      "legal_question": "Kiểm tra khi nào xác nhận nhận thông báo hợp lệ.",
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "pending"
+    },
+    {
+      "case_id": "GV1-010",
+      "scenario_type": "ambiguous",
+      "focus_heuristic_id": "termination_notice_clock",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Cuống thư bảo đảm chỉ ghi đã tiếp nhận bưu phẩm số 27, không có bản sao giấy gửi hoặc ghi chú về mục đích.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 106,
+          "text": "Cuống thư bảo đảm chỉ ghi đã tiếp nhận bưu phẩm số 27, không có bản sao giấy gửi hoặc ghi chú về mục đích."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 106,
+          "excerpt": "Cuống thư bảo đảm chỉ ghi đã tiếp nhận bưu phẩm số 27, không có bản sao giấy gửi hoặc ghi chú về mục đích.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [],
+      "candidate_excluded_heuristic_ids": [
+        "termination_notice_clock"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-TRM-03"
+      ],
+      "candidate_label_rationale": "Có dấu vết gửi nhưng thiếu nội dung thư, người nhận và sự kiện chấm dứt.",
+      "legal_verification_required": false,
+      "legal_question": null,
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "not_applicable"
+    },
+    {
+      "case_id": "GV1-011",
+      "scenario_type": "positive",
+      "focus_heuristic_id": "renewal_vs_exit",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Mỗi kỳ ghi 11 tháng; ngày cuối kỳ nếu chưa thống nhất giá mới thì tổng thời hạn tiếp theo theo xác nhận của chủ nhà. Dòng dưới quy định chỉ giữ chỗ thêm một tháng.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 163,
+          "text": "Mỗi kỳ ghi 11 tháng; ngày cuối kỳ nếu chưa thống nhất giá mới thì tổng thời hạn tiếp theo theo xác nhận của chủ nhà. Dòng dưới quy định chỉ giữ chỗ thêm một tháng."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 163,
+          "excerpt": "Mỗi kỳ ghi 11 tháng; ngày cuối kỳ nếu chưa thống nhất giá mới thì tổng thời hạn tiếp theo theo xác nhận của chủ nhà. Dòng dưới quy định chỉ giữ chỗ thêm một tháng.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [
+        "renewal_vs_exit"
+      ],
+      "candidate_excluded_heuristic_ids": [
+        "termination_notice_clock"
+      ],
+      "relevant_taxonomy_codes": [
+        "A-TRM-03",
+        "B-TRM-04"
+      ],
+      "candidate_label_rationale": "Điều khoản kỳ kế tiếp và xác nhận lại giá có thể dẫn đến hai cách hiểu về gia hạn.",
+      "legal_verification_required": true,
+      "legal_question": "Kiểm tra có cần thỏa thuận lại giá hoặc ký thêm để phát sinh kỳ mới.",
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "pending"
+    },
+    {
+      "case_id": "GV1-012",
+      "scenario_type": "paraphrase",
+      "focus_heuristic_id": "renewal_vs_exit",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Sau đợt ở mùa mưa, khách cũ có thể ở trọn mùa tiếp theo nếu đặt lại lịch phòng trước phiên chốt. Bảng lịch không nói đặt lịch có đủ để kéo dài hợp đồng hay cần ký lại.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 167,
+          "text": "Sau đợt ở mùa mưa, khách cũ có thể ở trọn mùa tiếp theo nếu đặt lại lịch phòng trước phiên chốt. Bảng lịch không nói đặt lịch có đủ để kéo dài hợp đồng hay cần ký lại."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 167,
+          "excerpt": "Sau đợt ở mùa mưa, khách cũ có thể ở trọn mùa tiếp theo nếu đặt lại lịch phòng trước phiên chốt. Bảng lịch không nói đặt lịch có đủ để kéo dài hợp đồng hay cần ký lại.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [
+        "renewal_vs_exit"
+      ],
+      "candidate_excluded_heuristic_ids": [
+        "rent_increase"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-TRM-04"
+      ],
+      "candidate_label_rationale": "Cách diễn đạt ở thêm một mùa có thể chỉ kỳ thuê mới, cần đọc cùng điều xác nhận.",
+      "legal_verification_required": true,
+      "legal_question": "Kiểm tra giá và thời hạn khi việc tiếp tục chỉ thể hiện bằng hành vi.",
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "pending"
+    },
+    {
+      "case_id": "GV1-013",
+      "scenario_type": "cross_clause",
+      "focus_heuristic_id": "lessor_identity",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Điều 1. Người ký thay bên cho thuê theo giấy đính kèm, toàn bộ tiền thanh toán vào tài khoản người quản lý cụm nhà.\nPhụ lục A. Giấy đính kèm chỉ cho người ký thay quyền giao chìa và kiểm tra nhà, không nói việc ký hoặc thu.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 115,
+          "text": "Điều 1. Người ký thay bên cho thuê theo giấy đính kèm, toàn bộ tiền thanh toán vào tài khoản người quản lý cụm nhà."
+        },
+        {
+          "clause_id": "C02",
+          "start": 116,
+          "end": 223,
+          "text": "Phụ lục A. Giấy đính kèm chỉ cho người ký thay quyền giao chìa và kiểm tra nhà, không nói việc ký hoặc thu."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 115,
+          "excerpt": "Điều 1. Người ký thay bên cho thuê theo giấy đính kèm, toàn bộ tiền thanh toán vào tài khoản người quản lý cụm nhà.",
+          "role": "anchor"
+        },
+        {
+          "clause_id": "C02",
+          "start": 116,
+          "end": 223,
+          "excerpt": "Phụ lục A. Giấy đính kèm chỉ cho người ký thay quyền giao chìa và kiểm tra nhà, không nói việc ký hoặc thu.",
+          "role": "supporting_clause"
+        }
+      ],
+      "related_clause_ids": [
+        "C01",
+        "C02"
+      ],
+      "requires_cross_clause_comparison": true,
+      "candidate_expected_heuristic_ids": [
+        "lessor_identity"
+      ],
+      "candidate_excluded_heuristic_ids": [
+        "co_owner_consent"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-AUT-05",
+        "B-AUT-01"
+      ],
+      "candidate_label_rationale": "Văn bản ủy quyền và tài khoản liên quan hai hành vi riêng là ký và nhận tiền.",
+      "legal_verification_required": true,
+      "legal_question": "Kiểm tra phạm vi ủy quyền, tài khoản nhận và hành vi công nhận.",
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "pending"
+    },
+    {
+      "case_id": "GV1-014",
+      "scenario_type": "negative",
+      "focus_heuristic_id": "lessor_identity",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Phiếu internet ghi nhân viên bán gói cước thu tiền hộ nhà mạng. Hợp đồng thuê không dẫn phiếu này và phí internet được giao dịch riêng.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 135,
+          "text": "Phiếu internet ghi nhân viên bán gói cước thu tiền hộ nhà mạng. Hợp đồng thuê không dẫn phiếu này và phí internet được giao dịch riêng."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 135,
+          "excerpt": "Phiếu internet ghi nhân viên bán gói cước thu tiền hộ nhà mạng. Hợp đồng thuê không dẫn phiếu này và phí internet được giao dịch riêng.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [],
+      "candidate_excluded_heuristic_ids": [
+        "lessor_identity"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-AUT-05"
+      ],
+      "candidate_label_rationale": "Người thu là đại diện nhà cung cấp internet; tên này không liên quan chữ ký thuê.",
+      "legal_verification_required": false,
+      "legal_question": null,
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "not_applicable"
+    },
+    {
+      "case_id": "GV1-015",
+      "scenario_type": "positive",
+      "focus_heuristic_id": "co_owner_consent",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Căn nhà do ba anh chị em cùng sở hữu. Tờ thống nhất chỉ giao chị cả khai thác sân thượng, còn hợp đồng do chị ký bao gồm kho tầng một.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 134,
+          "text": "Căn nhà do ba anh chị em cùng sở hữu. Tờ thống nhất chỉ giao chị cả khai thác sân thượng, còn hợp đồng do chị ký bao gồm kho tầng một."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 134,
+          "excerpt": "Căn nhà do ba anh chị em cùng sở hữu. Tờ thống nhất chỉ giao chị cả khai thác sân thượng, còn hợp đồng do chị ký bao gồm kho tầng một.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [
+        "co_owner_consent"
+      ],
+      "candidate_excluded_heuristic_ids": [
+        "sublease_scope"
+      ],
+      "relevant_taxonomy_codes": [
+        "A-AUT-02",
+        "B-AUT-02"
+      ],
+      "candidate_label_rationale": "Quyền dùng tầng mái theo thỏa thuận của các đồng chủ không bao trùm phần kho được đem cho thuê.",
+      "legal_verification_required": true,
+      "legal_question": "Kiểm tra loại sở hữu, quyền quản lý và phạm vi đồng ý.",
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "pending"
+    },
+    {
+      "case_id": "GV1-016",
+      "scenario_type": "mixed_topic",
+      "focus_heuristic_id": "co_owner_consent",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Người thuê tầng hai và tầng ba góp mua máy giặt dùng chung tại sân. Chủ nhà ghi mỗi gia đình nhận một chìa riêng; hợp đồng thuê không nói máy giặt là một phần nhà.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 163,
+          "text": "Người thuê tầng hai và tầng ba góp mua máy giặt dùng chung tại sân. Chủ nhà ghi mỗi gia đình nhận một chìa riêng; hợp đồng thuê không nói máy giặt là một phần nhà."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 163,
+          "excerpt": "Người thuê tầng hai và tầng ba góp mua máy giặt dùng chung tại sân. Chủ nhà ghi mỗi gia đình nhận một chìa riêng; hợp đồng thuê không nói máy giặt là một phần nhà.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [],
+      "candidate_excluded_heuristic_ids": [
+        "co_owner_consent"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-AUT-02"
+      ],
+      "candidate_label_rationale": "Cùng dùng sân giặt không xác lập cùng sở hữu căn thuê.",
+      "legal_verification_required": false,
+      "legal_question": null,
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "not_applicable"
+    },
+    {
+      "case_id": "GV1-017",
+      "scenario_type": "cross_clause",
+      "focus_heuristic_id": "sublease_scope",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Điều 11. Bên thuê được giao lại chỗ ở cho người nêu tại Giấy đồng ý B trong đợt đi công tác.\nPhụ lục B. Giấy đồng ý chỉ ghi một người trong sáu tuần, còn tờ nhận phòng của người khác ghi đến hết năm.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 92,
+          "text": "Điều 11. Bên thuê được giao lại chỗ ở cho người nêu tại Giấy đồng ý B trong đợt đi công tác."
+        },
+        {
+          "clause_id": "C02",
+          "start": 93,
+          "end": 199,
+          "text": "Phụ lục B. Giấy đồng ý chỉ ghi một người trong sáu tuần, còn tờ nhận phòng của người khác ghi đến hết năm."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 92,
+          "excerpt": "Điều 11. Bên thuê được giao lại chỗ ở cho người nêu tại Giấy đồng ý B trong đợt đi công tác.",
+          "role": "anchor"
+        },
+        {
+          "clause_id": "C02",
+          "start": 93,
+          "end": 199,
+          "excerpt": "Phụ lục B. Giấy đồng ý chỉ ghi một người trong sáu tuần, còn tờ nhận phòng của người khác ghi đến hết năm.",
+          "role": "supporting_clause"
+        }
+      ],
+      "related_clause_ids": [
+        "C01",
+        "C02"
+      ],
+      "requires_cross_clause_comparison": true,
+      "candidate_expected_heuristic_ids": [
+        "sublease_scope"
+      ],
+      "candidate_excluded_heuristic_ids": [
+        "co_owner_consent"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-AUT-01"
+      ],
+      "candidate_label_rationale": "Sự cho phép chỉ áp dụng cho một người đã được nêu và thời gian cụ thể, trong khi hợp đồng sau thay cả hai.",
+      "legal_verification_required": true,
+      "legal_question": "Kiểm tra phạm vi đồng ý và quyền của người thuê lại khi thuê gốc kết thúc.",
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "pending"
+    },
+    {
+      "case_id": "GV1-018",
+      "scenario_type": "negation",
+      "focus_heuristic_id": "sublease_scope",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Nội quy cho khách ngủ lại tối đa hai đêm, cấm nhận bất kỳ khoản tiền nào từ khách và ghi khách không tiếp nhận quyền thuê.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 122,
+          "text": "Nội quy cho khách ngủ lại tối đa hai đêm, cấm nhận bất kỳ khoản tiền nào từ khách và ghi khách không tiếp nhận quyền thuê."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 122,
+          "excerpt": "Nội quy cho khách ngủ lại tối đa hai đêm, cấm nhận bất kỳ khoản tiền nào từ khách và ghi khách không tiếp nhận quyền thuê.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [],
+      "candidate_excluded_heuristic_ids": [
+        "sublease_scope"
+      ],
+      "relevant_taxonomy_codes": [
+        "A-AUT-01"
+      ],
+      "candidate_label_rationale": "Khách ngủ lại được mô tả rõ và không có giao dịch cho thuê lại.",
+      "legal_verification_required": false,
+      "legal_question": null,
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "not_applicable"
+    },
+    {
+      "case_id": "GV1-019",
+      "scenario_type": "cross_clause",
+      "focus_heuristic_id": "wear_baseline",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Biên bản đầu kỳ. Khung cửa sổ phía bếp đã bị ố và ron có khe hở.\nQuyết toán. Tính tiền thay toàn bộ cụm cửa sổ phía bếp từ khoản cọc vì ron và vết ố khi trả.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 64,
+          "text": "Biên bản đầu kỳ. Khung cửa sổ phía bếp đã bị ố và ron có khe hở."
+        },
+        {
+          "clause_id": "C02",
+          "start": 65,
+          "end": 157,
+          "text": "Quyết toán. Tính tiền thay toàn bộ cụm cửa sổ phía bếp từ khoản cọc vì ron và vết ố khi trả."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 64,
+          "excerpt": "Biên bản đầu kỳ. Khung cửa sổ phía bếp đã bị ố và ron có khe hở.",
+          "role": "anchor"
+        },
+        {
+          "clause_id": "C02",
+          "start": 65,
+          "end": 157,
+          "excerpt": "Quyết toán. Tính tiền thay toàn bộ cụm cửa sổ phía bếp từ khoản cọc vì ron và vết ố khi trả.",
+          "role": "supporting_clause"
+        }
+      ],
+      "related_clause_ids": [
+        "C01",
+        "C02"
+      ],
+      "requires_cross_clause_comparison": true,
+      "candidate_expected_heuristic_ids": [
+        "wear_baseline",
+        "deposit_deductions"
+      ],
+      "candidate_excluded_heuristic_ids": [
+        "deposit_forfeiture"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-TRM-05",
+        "B-DEP-02"
+      ],
+      "candidate_label_rationale": "Biên bản trước và sau cùng nói đến cụm cửa sổ; phát sinh cả hiện trạng và trừ tiền bảo đảm.",
+      "legal_verification_required": true,
+      "legal_question": "Xác định nguyên nhân, giá trị thiệt hại và căn cứ giữ tiền.",
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "pending"
+    },
+    {
+      "case_id": "GV1-020",
+      "scenario_type": "negative",
+      "focus_heuristic_id": "wear_baseline",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Biên bản hai bên ghi người giao hàng làm rơi thang vào đèn trần còn mới và chấp nhận sửa đúng mẫu. Không có khoản yêu cầu cho hạng mục khác.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 140,
+          "text": "Biên bản hai bên ghi người giao hàng làm rơi thang vào đèn trần còn mới và chấp nhận sửa đúng mẫu. Không có khoản yêu cầu cho hạng mục khác."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 140,
+          "excerpt": "Biên bản hai bên ghi người giao hàng làm rơi thang vào đèn trần còn mới và chấp nhận sửa đúng mẫu. Không có khoản yêu cầu cho hạng mục khác.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [],
+      "candidate_excluded_heuristic_ids": [
+        "wear_baseline"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-MNT-01"
+      ],
+      "candidate_label_rationale": "Đèn hỏng do va đập mới có hồ sơ đồng nhất, chưa có dữ kiện hao mòn hoặc hiện trạng có sẵn.",
+      "legal_verification_required": false,
+      "legal_question": null,
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "not_applicable"
+    },
+    {
+      "case_id": "GV1-021",
+      "scenario_type": "positive",
+      "focus_heuristic_id": "repair_reimbursement",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Tiệm kỹ thuật thay ổ khóa hỏng khi người thuê không thể khóa cửa. Người thuê đã gửi báo giá trước và xin hoàn chi phí; chủ nhà phản hồi chỉ thanh toán công thợ.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 160,
+          "text": "Tiệm kỹ thuật thay ổ khóa hỏng khi người thuê không thể khóa cửa. Người thuê đã gửi báo giá trước và xin hoàn chi phí; chủ nhà phản hồi chỉ thanh toán công thợ."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 160,
+          "excerpt": "Tiệm kỹ thuật thay ổ khóa hỏng khi người thuê không thể khóa cửa. Người thuê đã gửi báo giá trước và xin hoàn chi phí; chủ nhà phản hồi chỉ thanh toán công thợ.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [
+        "repair_reimbursement"
+      ],
+      "candidate_excluded_heuristic_ids": [
+        "repair_disruption"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-MNT-04"
+      ],
+      "candidate_label_rationale": "Có ứng tiền sửa, thông báo và phần chi phí bị từ chối hoàn cần đối chiếu.",
+      "legal_verification_required": true,
+      "legal_question": "Kiểm tra điều kiện yêu cầu hoàn chi phí và mức hợp lý.",
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "pending"
+    },
+    {
+      "case_id": "GV1-022",
+      "scenario_type": "negation",
+      "focus_heuristic_id": "repair_reimbursement",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Biên bản bảo hành ghi hãng tự thanh toán công thay bộ nguồn, người thuê không ứng tiền và không có đề nghị hoàn khoản nào.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 122,
+          "text": "Biên bản bảo hành ghi hãng tự thanh toán công thay bộ nguồn, người thuê không ứng tiền và không có đề nghị hoàn khoản nào."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 122,
+          "excerpt": "Biên bản bảo hành ghi hãng tự thanh toán công thay bộ nguồn, người thuê không ứng tiền và không có đề nghị hoàn khoản nào.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [],
+      "candidate_excluded_heuristic_ids": [
+        "repair_reimbursement"
+      ],
+      "relevant_taxonomy_codes": [
+        "A-MNT-03"
+      ],
+      "candidate_label_rationale": "Hóa đơn là hồ sơ bảo hành, không có yêu cầu hay quy định hoàn chi phí thuê.",
+      "legal_verification_required": false,
+      "legal_question": null,
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "not_applicable"
+    },
+    {
+      "case_id": "GV1-023",
+      "scenario_type": "cross_clause",
+      "focus_heuristic_id": "repair_disruption",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Điều 5. Khi thay cầu thang, lối duy nhất lên căn gác được đóng trong sáu ngày.\nĐiều 13. Tiền thuê giữ nguyên nếu chủ nhà bố trí được phòng tạm; kế hoạch không chỉ định phòng nào cho sáu ngày đó.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 78,
+          "text": "Điều 5. Khi thay cầu thang, lối duy nhất lên căn gác được đóng trong sáu ngày."
+        },
+        {
+          "clause_id": "C02",
+          "start": 79,
+          "end": 194,
+          "text": "Điều 13. Tiền thuê giữ nguyên nếu chủ nhà bố trí được phòng tạm; kế hoạch không chỉ định phòng nào cho sáu ngày đó."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 78,
+          "excerpt": "Điều 5. Khi thay cầu thang, lối duy nhất lên căn gác được đóng trong sáu ngày.",
+          "role": "anchor"
+        },
+        {
+          "clause_id": "C02",
+          "start": 79,
+          "end": 194,
+          "excerpt": "Điều 13. Tiền thuê giữ nguyên nếu chủ nhà bố trí được phòng tạm; kế hoạch không chỉ định phòng nào cho sáu ngày đó.",
+          "role": "supporting_clause"
+        }
+      ],
+      "related_clause_ids": [
+        "C01",
+        "C02"
+      ],
+      "requires_cross_clause_comparison": true,
+      "candidate_expected_heuristic_ids": [
+        "repair_disruption"
+      ],
+      "candidate_excluded_heuristic_ids": [
+        "rent_increase"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-MNT-03",
+        "A-MNT-05"
+      ],
+      "candidate_label_rationale": "Lịch mất lối vào có ngày cụ thể; lịch tính tiền và phòng tạm nằm ở điều khác.",
+      "legal_verification_required": true,
+      "legal_question": "Rà điều kiện điều chỉnh tiền thuê hoặc chi phí ở tạm.",
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "pending"
+    },
+    {
+      "case_id": "GV1-024",
+      "scenario_type": "mixed_topic",
+      "focus_heuristic_id": "repair_disruption",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Dịch vụ rửa xe tạm dừng vì thay máy bơm. Điện nước, lối vào và diện tích người thuê sử dụng theo hợp đồng không bị ảnh hưởng.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 125,
+          "text": "Dịch vụ rửa xe tạm dừng vì thay máy bơm. Điện nước, lối vào và diện tích người thuê sử dụng theo hợp đồng không bị ảnh hưởng."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 125,
+          "excerpt": "Dịch vụ rửa xe tạm dừng vì thay máy bơm. Điện nước, lối vào và diện tích người thuê sử dụng theo hợp đồng không bị ảnh hưởng.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [],
+      "candidate_excluded_heuristic_ids": [
+        "repair_disruption"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-MNT-03"
+      ],
+      "candidate_label_rationale": "Gián đoạn chỉ ảnh hưởng khu rửa xe không thuộc căn hoặc lối đi.",
+      "legal_verification_required": false,
+      "legal_question": null,
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "not_applicable"
+    },
+    {
+      "case_id": "GV1-025",
+      "scenario_type": "cross_clause",
+      "focus_heuristic_id": "rent_increase",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Điều 4. Giá căn hộ tăng theo chỉ số có trần sau mỗi năm thuê.\nPhụ lục giá. Kể từ kỳ thứ sáu, cùng căn thu theo bảng niêm yết từng tháng và không ghi trần.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 61,
+          "text": "Điều 4. Giá căn hộ tăng theo chỉ số có trần sau mỗi năm thuê."
+        },
+        {
+          "clause_id": "C02",
+          "start": 62,
+          "end": 154,
+          "text": "Phụ lục giá. Kể từ kỳ thứ sáu, cùng căn thu theo bảng niêm yết từng tháng và không ghi trần."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 61,
+          "excerpt": "Điều 4. Giá căn hộ tăng theo chỉ số có trần sau mỗi năm thuê.",
+          "role": "anchor"
+        },
+        {
+          "clause_id": "C02",
+          "start": 62,
+          "end": 154,
+          "excerpt": "Phụ lục giá. Kể từ kỳ thứ sáu, cùng căn thu theo bảng niêm yết từng tháng và không ghi trần.",
+          "role": "supporting_clause"
+        }
+      ],
+      "related_clause_ids": [
+        "C01",
+        "C02"
+      ],
+      "requires_cross_clause_comparison": true,
+      "candidate_expected_heuristic_ids": [
+        "rent_increase",
+        "annex_conflict"
+      ],
+      "candidate_excluded_heuristic_ids": [
+        "utility_service_fees"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-DEP-05",
+        "B-DEP-08"
+      ],
+      "candidate_label_rationale": "Phụ lục và điều giá có hai cách tính cho cùng căn và kỳ.",
+      "legal_verification_required": true,
+      "legal_question": "Kiểm tra hiệu lực phụ lục, thỏa thuận giá và phạm vi quyền điều chỉnh.",
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "pending"
+    },
+    {
+      "case_id": "GV1-026",
+      "scenario_type": "negative",
+      "focus_heuristic_id": "rent_increase",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Nhà đăng hai mức chào cho thuê theo lựa chọn có nội thất và không nội thất. Khách chỉ hỏi giá, chưa đặt ngày nhận hoặc ký hợp đồng.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 131,
+          "text": "Nhà đăng hai mức chào cho thuê theo lựa chọn có nội thất và không nội thất. Khách chỉ hỏi giá, chưa đặt ngày nhận hoặc ký hợp đồng."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 131,
+          "excerpt": "Nhà đăng hai mức chào cho thuê theo lựa chọn có nội thất và không nội thất. Khách chỉ hỏi giá, chưa đặt ngày nhận hoặc ký hợp đồng.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [],
+      "candidate_excluded_heuristic_ids": [
+        "rent_increase"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-DEP-05"
+      ],
+      "candidate_label_rationale": "Hai giá là hai lựa chọn trước khi ký, chưa tạo thay đổi trong kỳ thuê.",
+      "legal_verification_required": false,
+      "legal_question": null,
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "not_applicable"
+    },
+    {
+      "case_id": "GV1-027",
+      "scenario_type": "paraphrase",
+      "focus_heuristic_id": "utility_service_fees",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Tiền thắp sáng sân và hành lang được san đều vào giấy thu của bốn phòng, nhưng bảng giá phòng đã gộp dịch vụ chiếu sáng chung.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 126,
+          "text": "Tiền thắp sáng sân và hành lang được san đều vào giấy thu của bốn phòng, nhưng bảng giá phòng đã gộp dịch vụ chiếu sáng chung."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 126,
+          "excerpt": "Tiền thắp sáng sân và hành lang được san đều vào giấy thu của bốn phòng, nhưng bảng giá phòng đã gộp dịch vụ chiếu sáng chung.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [
+        "utility_service_fees"
+      ],
+      "candidate_excluded_heuristic_ids": [
+        "rent_increase"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-DEP-07"
+      ],
+      "candidate_label_rationale": "Khoản dùng chung được tính vào hóa đơn từng căn cần đối chiếu với dịch vụ gồm trong giá.",
+      "legal_verification_required": true,
+      "legal_question": "Kiểm tra đơn giá, chủ thể thu và kỳ tính phí.",
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "pending"
+    },
+    {
+      "case_id": "GV1-028",
+      "scenario_type": "negation",
+      "focus_heuristic_id": "utility_service_fees",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Bên thuê nộp theo số công tơ của phòng, không phải đóng thêm khoản bơm nước; phiếu tháng không có dòng phí bơm.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 111,
+          "text": "Bên thuê nộp theo số công tơ của phòng, không phải đóng thêm khoản bơm nước; phiếu tháng không có dòng phí bơm."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 111,
+          "excerpt": "Bên thuê nộp theo số công tơ của phòng, không phải đóng thêm khoản bơm nước; phiếu tháng không có dòng phí bơm.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [],
+      "candidate_excluded_heuristic_ids": [
+        "utility_service_fees"
+      ],
+      "relevant_taxonomy_codes": [
+        "A-DEP-07"
+      ],
+      "candidate_label_rationale": "Điều khoản ghi bên thuê không chịu phí riêng và chưa có giấy thu trái với điều đó.",
+      "legal_verification_required": false,
+      "legal_question": null,
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "not_applicable"
+    },
+    {
+      "case_id": "GV1-029",
+      "scenario_type": "cross_clause",
+      "focus_heuristic_id": "tax_incidence",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Điều 4. Tiền thuê ghi theo số chủ nhà nhận đủ sau các khoản bắt buộc.\nĐiều 9. Bên thuê làm thủ tục nộp thay nếu phát sinh nghĩa vụ, khoản đã nộp được trừ vào tiền thuê quý sau; mục tài liệu chủ nhà cung cấp còn trống.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 69,
+          "text": "Điều 4. Tiền thuê ghi theo số chủ nhà nhận đủ sau các khoản bắt buộc."
+        },
+        {
+          "clause_id": "C02",
+          "start": 70,
+          "end": 217,
+          "text": "Điều 9. Bên thuê làm thủ tục nộp thay nếu phát sinh nghĩa vụ, khoản đã nộp được trừ vào tiền thuê quý sau; mục tài liệu chủ nhà cung cấp còn trống."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 69,
+          "excerpt": "Điều 4. Tiền thuê ghi theo số chủ nhà nhận đủ sau các khoản bắt buộc.",
+          "role": "anchor"
+        },
+        {
+          "clause_id": "C02",
+          "start": 70,
+          "end": 217,
+          "excerpt": "Điều 9. Bên thuê làm thủ tục nộp thay nếu phát sinh nghĩa vụ, khoản đã nộp được trừ vào tiền thuê quý sau; mục tài liệu chủ nhà cung cấp còn trống.",
+          "role": "supporting_clause"
+        }
+      ],
+      "related_clause_ids": [
+        "C01",
+        "C02"
+      ],
+      "requires_cross_clause_comparison": true,
+      "candidate_expected_heuristic_ids": [
+        "tax_incidence"
+      ],
+      "candidate_excluded_heuristic_ids": [
+        "utility_service_fees"
+      ],
+      "relevant_taxonomy_codes": [
+        "A-TAX-05",
+        "B-TAX-03"
+      ],
+      "candidate_label_rationale": "Điều giá và nhiệm vụ nộp thay phân bổ khoản thanh toán khác nhau, thiếu hồ sơ phối hợp.",
+      "legal_verification_required": true,
+      "legal_question": "Chuyên gia cần kiểm tra chủ thể nộp, thời kỳ áp dụng và chứng từ.",
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "pending"
+    },
+    {
+      "case_id": "GV1-030",
+      "scenario_type": "mixed_topic",
+      "focus_heuristic_id": "tax_incidence",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Biên nhận mua bình nóng lạnh đã gồm thuế giao hàng.\nLịch thuê chỉ ghi khoản thuê nhà và không viện dẫn biên nhận mua thiết bị.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 51,
+          "text": "Biên nhận mua bình nóng lạnh đã gồm thuế giao hàng."
+        },
+        {
+          "clause_id": "C02",
+          "start": 52,
+          "end": 126,
+          "text": "Lịch thuê chỉ ghi khoản thuê nhà và không viện dẫn biên nhận mua thiết bị."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 51,
+          "excerpt": "Biên nhận mua bình nóng lạnh đã gồm thuế giao hàng.",
+          "role": "distractor"
+        },
+        {
+          "clause_id": "C02",
+          "start": 52,
+          "end": 126,
+          "excerpt": "Lịch thuê chỉ ghi khoản thuê nhà và không viện dẫn biên nhận mua thiết bị.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [],
+      "candidate_excluded_heuristic_ids": [
+        "tax_incidence"
+      ],
+      "relevant_taxonomy_codes": [
+        "A-TAX-05"
+      ],
+      "candidate_label_rationale": "Dòng thuế là của việc mua thiết bị, giá thuê không dẫn đến hóa đơn này.",
+      "legal_verification_required": false,
+      "legal_question": null,
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "not_applicable"
+    },
+    {
+      "case_id": "GV1-031",
+      "scenario_type": "cross_clause",
+      "focus_heuristic_id": "overlapping_remedies",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Điều 13. Nếu trả nhà trễ thì thu khoản phạt cố định, không ghi đã bao gồm tiền sử dụng thêm.\nPhụ lục quyết toán. Khoản giữ cọc cùng sự kiện trả trễ được ghi làm khoản bảo đảm và còn cộng thêm một dòng phí.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 92,
+          "text": "Điều 13. Nếu trả nhà trễ thì thu khoản phạt cố định, không ghi đã bao gồm tiền sử dụng thêm."
+        },
+        {
+          "clause_id": "C02",
+          "start": 93,
+          "end": 205,
+          "text": "Phụ lục quyết toán. Khoản giữ cọc cùng sự kiện trả trễ được ghi làm khoản bảo đảm và còn cộng thêm một dòng phí."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 92,
+          "excerpt": "Điều 13. Nếu trả nhà trễ thì thu khoản phạt cố định, không ghi đã bao gồm tiền sử dụng thêm.",
+          "role": "anchor"
+        },
+        {
+          "clause_id": "C02",
+          "start": 93,
+          "end": 205,
+          "excerpt": "Phụ lục quyết toán. Khoản giữ cọc cùng sự kiện trả trễ được ghi làm khoản bảo đảm và còn cộng thêm một dòng phí.",
+          "role": "supporting_clause"
+        }
+      ],
+      "related_clause_ids": [
+        "C01",
+        "C02"
+      ],
+      "requires_cross_clause_comparison": true,
+      "candidate_expected_heuristic_ids": [
+        "overlapping_remedies"
+      ],
+      "candidate_excluded_heuristic_ids": [
+        "deposit_deductions"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-PEN-03",
+        "B-DEP-03"
+      ],
+      "candidate_label_rationale": "Cùng lần trễ trả nhà có phạt và giữ cọc, cần xác định khoản nào được dùng để thanh toán.",
+      "legal_verification_required": true,
+      "legal_question": "Đánh giá khả năng cộng khoản và cơ chế ghi có.",
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "pending"
+    },
+    {
+      "case_id": "GV1-032",
+      "scenario_type": "negative",
+      "focus_heuristic_id": "overlapping_remedies",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Sổ thanh toán ghi cùng khoản phí ở cột phải thu và cột đã thanh toán qua chuyển khoản. Số dư bằng không và biên nhận ghi chỉ thu một lần.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 137,
+          "text": "Sổ thanh toán ghi cùng khoản phí ở cột phải thu và cột đã thanh toán qua chuyển khoản. Số dư bằng không và biên nhận ghi chỉ thu một lần."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 137,
+          "excerpt": "Sổ thanh toán ghi cùng khoản phí ở cột phải thu và cột đã thanh toán qua chuyển khoản. Số dư bằng không và biên nhận ghi chỉ thu một lần.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [],
+      "candidate_excluded_heuristic_ids": [
+        "overlapping_remedies"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-PEN-03"
+      ],
+      "candidate_label_rationale": "Một nghĩa vụ ghi ở hai cột do thay đổi cách thanh toán, kết toán ghi rõ chỉ thu một lần.",
+      "legal_verification_required": false,
+      "legal_question": null,
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "not_applicable"
+    },
+    {
+      "case_id": "GV1-033",
+      "scenario_type": "cross_clause",
+      "focus_heuristic_id": "return_milestones",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Điều 8. Bên thuê để thẻ trong tủ bàn giao ngày 6; chủ nhà kiểm tra nhà và xác nhận nhận lại ngày 9.\nĐiều 12. Tiền chậm trả bắt đầu tính khi chưa hoàn tất bước nhận tài sản, không nói bước nào tại Điều 8.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 99,
+          "text": "Điều 8. Bên thuê để thẻ trong tủ bàn giao ngày 6; chủ nhà kiểm tra nhà và xác nhận nhận lại ngày 9."
+        },
+        {
+          "clause_id": "C02",
+          "start": 100,
+          "end": 203,
+          "text": "Điều 12. Tiền chậm trả bắt đầu tính khi chưa hoàn tất bước nhận tài sản, không nói bước nào tại Điều 8."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 99,
+          "excerpt": "Điều 8. Bên thuê để thẻ trong tủ bàn giao ngày 6; chủ nhà kiểm tra nhà và xác nhận nhận lại ngày 9.",
+          "role": "anchor"
+        },
+        {
+          "clause_id": "C02",
+          "start": 100,
+          "end": 203,
+          "excerpt": "Điều 12. Tiền chậm trả bắt đầu tính khi chưa hoàn tất bước nhận tài sản, không nói bước nào tại Điều 8.",
+          "role": "supporting_clause"
+        }
+      ],
+      "related_clause_ids": [
+        "C01",
+        "C02"
+      ],
+      "requires_cross_clause_comparison": true,
+      "candidate_expected_heuristic_ids": [
+        "return_milestones"
+      ],
+      "candidate_excluded_heuristic_ids": [
+        "renewal_vs_exit"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-TRM-06",
+        "B-PEN-05"
+      ],
+      "candidate_label_rationale": "Giao thiết bị và bàn giao nhà thực tế có ngày khác nhau, còn điều chậm trả không rõ cách tính.",
+      "legal_verification_required": true,
+      "legal_question": "Kiểm tra khi nào được coi là giao trả và quá hạn.",
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "pending"
+    },
+    {
+      "case_id": "GV1-034",
+      "scenario_type": "ambiguous",
+      "focus_heuristic_id": "return_milestones",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Tin nhắn chỉ ghi sẽ để lại túi đồ cho bảo vệ vào cuối tuần, không nêu căn hay thiết bị nào.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 91,
+          "text": "Tin nhắn chỉ ghi sẽ để lại túi đồ cho bảo vệ vào cuối tuần, không nêu căn hay thiết bị nào."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 91,
+          "excerpt": "Tin nhắn chỉ ghi sẽ để lại túi đồ cho bảo vệ vào cuối tuần, không nêu căn hay thiết bị nào.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [],
+      "candidate_excluded_heuristic_ids": [
+        "return_milestones"
+      ],
+      "relevant_taxonomy_codes": [
+        "A-TRM-05"
+      ],
+      "candidate_label_rationale": "Một tin nhắn dự kiến giao thiết bị chưa xác định khu nhà, mốc giao hay nhận.",
+      "legal_verification_required": false,
+      "legal_question": null,
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "not_applicable"
+    },
+    {
+      "case_id": "GV1-035",
+      "scenario_type": "positive",
+      "focus_heuristic_id": "annex_conflict",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Phụ lục thay lịch học của người thuê và kéo dài ngày trả căn thêm hai tháng, nhưng lịch kết thúc đính kèm cùng bộ hồ sơ vẫn ghi ngày trả gốc và đều có chữ ký.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 158,
+          "text": "Phụ lục thay lịch học của người thuê và kéo dài ngày trả căn thêm hai tháng, nhưng lịch kết thúc đính kèm cùng bộ hồ sơ vẫn ghi ngày trả gốc và đều có chữ ký."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 158,
+          "excerpt": "Phụ lục thay lịch học của người thuê và kéo dài ngày trả căn thêm hai tháng, nhưng lịch kết thúc đính kèm cùng bộ hồ sơ vẫn ghi ngày trả gốc và đều có chữ ký.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [
+        "annex_conflict"
+      ],
+      "candidate_excluded_heuristic_ids": [
+        "renewal_vs_exit"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-TRM-04"
+      ],
+      "candidate_label_rationale": "Cùng thời hạn nhưng hai tài liệu ký cùng kỳ cho hai ngày kết thúc khác nhau.",
+      "legal_verification_required": true,
+      "legal_question": "Xem phạm vi sửa đổi và điều khoản ưu tiên.",
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "pending"
+    },
+    {
+      "case_id": "GV1-036",
+      "scenario_type": "negation",
+      "focus_heuristic_id": "annex_conflict",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Phụ lục thay số tổng đài quản lý. Giá thuê, kỳ thu và phương thức trả trong bảng đính kèm giữ nguyên theo hợp đồng đã ký.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 121,
+          "text": "Phụ lục thay số tổng đài quản lý. Giá thuê, kỳ thu và phương thức trả trong bảng đính kèm giữ nguyên theo hợp đồng đã ký."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 121,
+          "excerpt": "Phụ lục thay số tổng đài quản lý. Giá thuê, kỳ thu và phương thức trả trong bảng đính kèm giữ nguyên theo hợp đồng đã ký.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [],
+      "candidate_excluded_heuristic_ids": [
+        "annex_conflict"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-DEP-08"
+      ],
+      "candidate_label_rationale": "Phụ lục chủ động giữ nguyên bảng thanh toán và chỉ đổi đầu mối liên lạc.",
+      "legal_verification_required": false,
+      "legal_question": null,
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "not_applicable"
+    },
+    {
+      "case_id": "GV1-037",
+      "scenario_type": "paraphrase",
+      "focus_heuristic_id": "deposit_identity",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Số tiền gửi làm tin đã nhận được ghi vào mục thanh toán ba tháng cuối. Phiếu thu do người giữ sổ lại ghi khoản phải trả sau khi dọn đi.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 135,
+          "text": "Số tiền gửi làm tin đã nhận được ghi vào mục thanh toán ba tháng cuối. Phiếu thu do người giữ sổ lại ghi khoản phải trả sau khi dọn đi."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 135,
+          "excerpt": "Số tiền gửi làm tin đã nhận được ghi vào mục thanh toán ba tháng cuối. Phiếu thu do người giữ sổ lại ghi khoản phải trả sau khi dọn đi.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [
+        "deposit_identity"
+      ],
+      "candidate_excluded_heuristic_ids": [
+        "deposit_forfeiture"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-DEP-08"
+      ],
+      "candidate_label_rationale": "Cụm ghi có vào kỳ thanh toán trái với mô tả tiền gửi làm tin.",
+      "legal_verification_required": true,
+      "legal_question": "Kiểm tra bản chất khoản và phụ lục thanh toán.",
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "pending"
+    },
+    {
+      "case_id": "GV1-038",
+      "scenario_type": "negative",
+      "focus_heuristic_id": "deposit_refund_clock",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Cửa hàng gửi lại tiền đơn hàng đã hủy sau khi nhận lại món hàng, giấy thuê căn không có quan hệ với đơn này.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 108,
+          "text": "Cửa hàng gửi lại tiền đơn hàng đã hủy sau khi nhận lại món hàng, giấy thuê căn không có quan hệ với đơn này."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 108,
+          "excerpt": "Cửa hàng gửi lại tiền đơn hàng đã hủy sau khi nhận lại món hàng, giấy thuê căn không có quan hệ với đơn này.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [],
+      "candidate_excluded_heuristic_ids": [
+        "deposit_refund_clock"
+      ],
+      "relevant_taxonomy_codes": [
+        "A-DEP-04"
+      ],
+      "candidate_label_rationale": "Tiền gửi trả lại là phí mua cửa đã hủy, không phải khoản bảo đảm thuê.",
+      "legal_verification_required": false,
+      "legal_question": null,
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "not_applicable"
+    },
+    {
+      "case_id": "GV1-039",
+      "scenario_type": "ambiguous",
+      "focus_heuristic_id": "deposit_deductions",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Ảnh chụp góc bảng ghi một dòng âm 420 nghìn, không còn tiêu đề bảng hoặc mã giao dịch.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 86,
+          "text": "Ảnh chụp góc bảng ghi một dòng âm 420 nghìn, không còn tiêu đề bảng hoặc mã giao dịch."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 86,
+          "excerpt": "Ảnh chụp góc bảng ghi một dòng âm 420 nghìn, không còn tiêu đề bảng hoặc mã giao dịch.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [],
+      "candidate_excluded_heuristic_ids": [
+        "deposit_deductions"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-DEP-02"
+      ],
+      "candidate_label_rationale": "Thiếu nội dung từng dòng và thiếu số tiền gốc, chưa đủ để xác định khoản trừ.",
+      "legal_verification_required": false,
+      "legal_question": null,
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "not_applicable"
+    },
+    {
+      "case_id": "GV1-040",
+      "scenario_type": "paraphrase",
+      "focus_heuristic_id": "deposit_forfeiture",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Khi người thuê tự ý giao căn cho người khác để rời trước kỳ, số gửi làm tin chuyển hẳn về bên cho thuê. Phụ lục chấp thuận đổi người ở đang được để trống.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 154,
+          "text": "Khi người thuê tự ý giao căn cho người khác để rời trước kỳ, số gửi làm tin chuyển hẳn về bên cho thuê. Phụ lục chấp thuận đổi người ở đang được để trống."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 154,
+          "excerpt": "Khi người thuê tự ý giao căn cho người khác để rời trước kỳ, số gửi làm tin chuyển hẳn về bên cho thuê. Phụ lục chấp thuận đổi người ở đang được để trống.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [
+        "deposit_forfeiture"
+      ],
+      "candidate_excluded_heuristic_ids": [
+        "deposit_refund_clock"
+      ],
+      "relevant_taxonomy_codes": [
+        "A-DEP-03"
+      ],
+      "candidate_label_rationale": "Hậu quả phần tiền bảo đảm chuyển hẳn cho bên cho thuê gắn với một điều về vi phạm.",
+      "legal_verification_required": true,
+      "legal_question": "Xem điều kiện và hiệu lực của việc chuyển hẳn khoản bảo đảm.",
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "pending"
+    },
+    {
+      "case_id": "GV1-041",
+      "scenario_type": "mixed_topic",
+      "focus_heuristic_id": "termination_notice_clock",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Kế toán gửi thông báo thời điểm kê khai cho chủ nhà.\nĐiều 15. Bên thuê chỉ phải dọn sau khi hồ sơ vi phạm được giao trực tiếp và đã quá thời hạn giải trình ghi tại Điều 14.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 52,
+          "text": "Kế toán gửi thông báo thời điểm kê khai cho chủ nhà."
+        },
+        {
+          "clause_id": "C02",
+          "start": 53,
+          "end": 172,
+          "text": "Điều 15. Bên thuê chỉ phải dọn sau khi hồ sơ vi phạm được giao trực tiếp và đã quá thời hạn giải trình ghi tại Điều 14."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 52,
+          "excerpt": "Kế toán gửi thông báo thời điểm kê khai cho chủ nhà.",
+          "role": "distractor"
+        },
+        {
+          "clause_id": "C02",
+          "start": 53,
+          "end": 172,
+          "excerpt": "Điều 15. Bên thuê chỉ phải dọn sau khi hồ sơ vi phạm được giao trực tiếp và đã quá thời hạn giải trình ghi tại Điều 14.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [
+        "termination_notice_clock"
+      ],
+      "candidate_excluded_heuristic_ids": [
+        "tax_incidence"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-TRM-01"
+      ],
+      "candidate_label_rationale": "Đơn thông báo thuế ở đoạn riêng; chỉ điều giao hồ sơ vi phạm gắn với ngày kết thúc.",
+      "legal_verification_required": true,
+      "legal_question": "Kiểm tra sự kiện gửi và người được nhận.",
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "pending"
+    },
+    {
+      "case_id": "GV1-042",
+      "scenario_type": "negation",
+      "focus_heuristic_id": "renewal_vs_exit",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Phiếu nhắc hết kỳ ghi việc trao đổi lịch lần sau chưa phải là gia hạn, và bên thuê đã xác nhận trả nhà đúng lịch.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 113,
+          "text": "Phiếu nhắc hết kỳ ghi việc trao đổi lịch lần sau chưa phải là gia hạn, và bên thuê đã xác nhận trả nhà đúng lịch."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 113,
+          "excerpt": "Phiếu nhắc hết kỳ ghi việc trao đổi lịch lần sau chưa phải là gia hạn, và bên thuê đã xác nhận trả nhà đúng lịch.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [],
+      "candidate_excluded_heuristic_ids": [
+        "renewal_vs_exit"
+      ],
+      "relevant_taxonomy_codes": [
+        "A-TRM-03"
+      ],
+      "candidate_label_rationale": "Câu loại việc kéo dài tự động và chỉ nêu yêu cầu thỏa thuận riêng, không có kỳ mới đang tranh chấp.",
+      "legal_verification_required": false,
+      "legal_question": null,
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "not_applicable"
+    },
+    {
+      "case_id": "GV1-043",
+      "scenario_type": "paraphrase",
+      "focus_heuristic_id": "lessor_identity",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Người trông coi căn hộ đứng ra chốt giấy thuê, yêu cầu chuyển tiền vào ví của mình. Chủ nhà chỉ gửi tin giao nhiệm vụ giữ chìa trong tuần.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 138,
+          "text": "Người trông coi căn hộ đứng ra chốt giấy thuê, yêu cầu chuyển tiền vào ví của mình. Chủ nhà chỉ gửi tin giao nhiệm vụ giữ chìa trong tuần."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 138,
+          "excerpt": "Người trông coi căn hộ đứng ra chốt giấy thuê, yêu cầu chuyển tiền vào ví của mình. Chủ nhà chỉ gửi tin giao nhiệm vụ giữ chìa trong tuần.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [
+        "lessor_identity"
+      ],
+      "candidate_excluded_heuristic_ids": [
+        "sublease_scope"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-AUT-05"
+      ],
+      "candidate_label_rationale": "Tên người cầm chìa không đủ thay thế thẩm quyền ký hoặc thu.",
+      "legal_verification_required": true,
+      "legal_question": "Kiểm tra chấp thuận chủ nhà và phạm vi giao tiền.",
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "pending"
+    },
+    {
+      "case_id": "GV1-044",
+      "scenario_type": "ambiguous",
+      "focus_heuristic_id": "co_owner_consent",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Tin nhắn ghi hỏi thêm người nhà trước khi xem phòng; hai số điện thoại được gửi để tiện hẹn giờ, thiếu giấy hoặc lời xác nhận sở hữu.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 133,
+          "text": "Tin nhắn ghi hỏi thêm người nhà trước khi xem phòng; hai số điện thoại được gửi để tiện hẹn giờ, thiếu giấy hoặc lời xác nhận sở hữu."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 133,
+          "excerpt": "Tin nhắn ghi hỏi thêm người nhà trước khi xem phòng; hai số điện thoại được gửi để tiện hẹn giờ, thiếu giấy hoặc lời xác nhận sở hữu.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [],
+      "candidate_excluded_heuristic_ids": [
+        "co_owner_consent"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-AUT-02"
+      ],
+      "candidate_label_rationale": "Cách xưng hô gia đình và hai số điện thoại chưa xác lập sở hữu chung.",
+      "legal_verification_required": false,
+      "legal_question": null,
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "not_applicable"
+    },
+    {
+      "case_id": "GV1-045",
+      "scenario_type": "paraphrase",
+      "focus_heuristic_id": "sublease_scope",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Người thuê giao phần đang sử dụng cho hộ khác có trả tiền đều mỗi tuần. Chủ nhà chỉ chấp thuận cho dùng buồng dưới, thỏa thuận mới gồm cả phòng chứa đồ.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 152,
+          "text": "Người thuê giao phần đang sử dụng cho hộ khác có trả tiền đều mỗi tuần. Chủ nhà chỉ chấp thuận cho dùng buồng dưới, thỏa thuận mới gồm cả phòng chứa đồ."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 152,
+          "excerpt": "Người thuê giao phần đang sử dụng cho hộ khác có trả tiền đều mỗi tuần. Chủ nhà chỉ chấp thuận cho dùng buồng dưới, thỏa thuận mới gồm cả phòng chứa đồ.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [
+        "sublease_scope"
+      ],
+      "candidate_excluded_heuristic_ids": [
+        "renewal_vs_exit"
+      ],
+      "relevant_taxonomy_codes": [
+        "A-AUT-01"
+      ],
+      "candidate_label_rationale": "Người thuê cũ chuyển quyền sử dụng có thu tiền vượt diện tích đồng ý.",
+      "legal_verification_required": true,
+      "legal_question": "Xác minh bản chất giao dịch và hiệu lực đồng ý.",
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "pending"
+    },
+    {
+      "case_id": "GV1-046",
+      "scenario_type": "negation",
+      "focus_heuristic_id": "wear_baseline",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Màu tường phai theo thời gian đã được ghi nhận trong biên bản và bị gạch khỏi cột yêu cầu bồi thường tại buổi bàn giao.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 119,
+          "text": "Màu tường phai theo thời gian đã được ghi nhận trong biên bản và bị gạch khỏi cột yêu cầu bồi thường tại buổi bàn giao."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 119,
+          "excerpt": "Màu tường phai theo thời gian đã được ghi nhận trong biên bản và bị gạch khỏi cột yêu cầu bồi thường tại buổi bàn giao.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [],
+      "candidate_excluded_heuristic_ids": [
+        "wear_baseline"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-PEN-02"
+      ],
+      "candidate_label_rationale": "Hai bên đã ghi loại phần xuống màu khỏi danh sách đền và không có yêu cầu trái chiều.",
+      "legal_verification_required": false,
+      "legal_question": null,
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "not_applicable"
+    },
+    {
+      "case_id": "GV1-047",
+      "scenario_type": "ambiguous",
+      "focus_heuristic_id": "repair_reimbursement",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Tin nhắn từ thợ ghi nếu đồng ý sẽ qua vào chiều mai, không ghi người đặt việc, hạng mục hay người chịu giá.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 107,
+          "text": "Tin nhắn từ thợ ghi nếu đồng ý sẽ qua vào chiều mai, không ghi người đặt việc, hạng mục hay người chịu giá."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 107,
+          "excerpt": "Tin nhắn từ thợ ghi nếu đồng ý sẽ qua vào chiều mai, không ghi người đặt việc, hạng mục hay người chịu giá.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [],
+      "candidate_excluded_heuristic_ids": [
+        "repair_reimbursement"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-MNT-04"
+      ],
+      "candidate_label_rationale": "Chỉ có báo giá và chưa có nội dung xác định công việc, báo trước hoặc ai chịu phí.",
+      "legal_verification_required": false,
+      "legal_question": null,
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "not_applicable"
+    },
+    {
+      "case_id": "GV1-048",
+      "scenario_type": "paraphrase",
+      "focus_heuristic_id": "repair_disruption",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Trong đợt chống thấm sàn, căn buộc đóng cửa và người thuê ở nhờ chỗ khác. Phiếu thu vẫn tính tiền cho những ngày chủ nhà dặn không vào.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 135,
+          "text": "Trong đợt chống thấm sàn, căn buộc đóng cửa và người thuê ở nhờ chỗ khác. Phiếu thu vẫn tính tiền cho những ngày chủ nhà dặn không vào."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 135,
+          "excerpt": "Trong đợt chống thấm sàn, căn buộc đóng cửa và người thuê ở nhờ chỗ khác. Phiếu thu vẫn tính tiền cho những ngày chủ nhà dặn không vào.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [
+        "repair_disruption"
+      ],
+      "candidate_excluded_heuristic_ids": [
+        "wear_baseline"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-MNT-03"
+      ],
+      "candidate_label_rationale": "Việc mất công năng do công trình và lịch tính tiền cần cùng thời kỳ.",
+      "legal_verification_required": true,
+      "legal_question": "Xác minh việc phải ở nơi khác và tác động đến tiền thuê.",
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "pending"
+    },
+    {
+      "case_id": "GV1-049",
+      "scenario_type": "ambiguous",
+      "focus_heuristic_id": "tax_incidence",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Mẫu giao nhận có một ô sẽ gửi hóa đơn sau. Nội dung ô bỏ trống và chưa có chứng từ nào kèm theo.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 96,
+          "text": "Mẫu giao nhận có một ô sẽ gửi hóa đơn sau. Nội dung ô bỏ trống và chưa có chứng từ nào kèm theo."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 96,
+          "excerpt": "Mẫu giao nhận có một ô sẽ gửi hóa đơn sau. Nội dung ô bỏ trống và chưa có chứng từ nào kèm theo.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [],
+      "candidate_excluded_heuristic_ids": [
+        "tax_incidence"
+      ],
+      "relevant_taxonomy_codes": [
+        "B-TAX-03"
+      ],
+      "candidate_label_rationale": "Câu nhắc hóa đơn không có giá, chủ thể chịu hoặc thỏa thuận nộp thay.",
+      "legal_verification_required": false,
+      "legal_question": null,
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "not_applicable"
+    },
+    {
+      "case_id": "GV1-050",
+      "scenario_type": "positive",
+      "focus_heuristic_id": "return_milestones",
+      "scenario_origin": "ai_authored_synthetic_for_e5_1",
+      "source_type": "synthetic_contract",
+      "source_id": null,
+      "text_origin": "synthetic",
+      "source_verification_status": "not_applicable",
+      "contract_text": "Bên thuê cất chìa vào hộp niêm phong và báo thời điểm gửi. Điều bàn giao ghi quản lý mở hộp sau cuối tuần nhưng không xác định bên nào ký hoặc ngày hoàn tất.",
+      "clauses": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 157,
+          "text": "Bên thuê cất chìa vào hộp niêm phong và báo thời điểm gửi. Điều bàn giao ghi quản lý mở hộp sau cuối tuần nhưng không xác định bên nào ký hoặc ngày hoàn tất."
+        }
+      ],
+      "evidence_locations": [
+        {
+          "clause_id": "C01",
+          "start": 0,
+          "end": 157,
+          "excerpt": "Bên thuê cất chìa vào hộp niêm phong và báo thời điểm gửi. Điều bàn giao ghi quản lý mở hộp sau cuối tuần nhưng không xác định bên nào ký hoặc ngày hoàn tất.",
+          "role": "anchor"
+        }
+      ],
+      "related_clause_ids": [],
+      "requires_cross_clause_comparison": false,
+      "candidate_expected_heuristic_ids": [
+        "return_milestones"
+      ],
+      "candidate_excluded_heuristic_ids": [
+        "deposit_deductions"
+      ],
+      "relevant_taxonomy_codes": [
+        "A-TRM-05"
+      ],
+      "candidate_label_rationale": "Cụm điều bàn giao không xác định thời điểm nhận nếu hộp khóa được mở muộn.",
+      "legal_verification_required": true,
+      "legal_question": "Kiểm tra dấu vết tiếp nhận chìa khóa và quyền người giữ hộp.",
+      "label_status": "pending_human_review",
+      "reviewer_decision": null,
+      "legal_review_status": "pending"
+    }
+  ]
+}

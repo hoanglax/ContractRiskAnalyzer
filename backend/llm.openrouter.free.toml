@@ -1,0 +1,14 @@
+default_profile = "openrouter_free_acceptance"
+
+[profiles.openrouter_free_acceptance]
+base_url = "https://openrouter.ai/api/v1"
+model = "nvidia/nemotron-3.5-super-vl:free"
+api_key_env = "OPENROUTER_FREE_SMOKE_API_KEY"
+allow_remote = true
+timeout_s = 180
+max_concurrency = 2
+retries = 1
+
+[profiles.openrouter_free_acceptance.sampling]
+temperature = 0
+max_tokens = 6000

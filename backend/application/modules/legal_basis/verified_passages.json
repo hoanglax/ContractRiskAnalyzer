@@ -1,0 +1,28 @@
+﻿{
+  "sources": {
+    "blds_2015": {
+      "document_number": "91/2015/QH13",
+      "title": "Bộ luật Dân sự",
+      "version": "Công báo 1243–1246, 28-12-2015",
+      "official_url": "https://vanban.chinhphu.vn/?docid=183188&pageid=27160",
+      "effective_from": "2017-01-01"
+    },
+    "luat_nha_o_2023": {
+      "document_number": "27/2023/QH15",
+      "title": "Luật Nhà ở",
+      "version": "132/VBHN-VPQH, 29-08-2025",
+      "official_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/9/132-vbhn-vpqh.pdf#page=121",
+      "effective_from": "2024-08-01",
+      "effective_until": "2027-07-01"
+    }
+  },
+  "passages": [
+    {"law": "blds_2015", "article": 328, "ref": "1", "chunk_id": 837, "sha256": "164b154218f4ff96fe57c6d7d1325e96b46501f08a334df8157410457b308d73"},
+    {"law": "blds_2015", "article": 328, "ref": "2", "chunk_id": 838, "sha256": "1a17250fd3dc39ac58a2d077f600604118989d176e761f2939f1b954e8325a27"},
+    {"law": "blds_2015", "article": 363, "ref": "", "chunk_id": 916, "sha256": "69473f3999697dd326f0d2e07894aa9fb7a6a67cce673e72a4a6b60fb39e9e9a"},
+    {"law": "blds_2015", "article": 428, "ref": "1", "chunk_id": 1069, "sha256": "b84d594ce32cbc24bf32885b114055f6a8355dd04dad61beb2825d2341f5bc67"},
+    {"law": "blds_2015", "article": 428, "ref": "5", "chunk_id": 1073, "sha256": "4071b78d06217b9649ffe81acef67254e48e40292c5df385728103e2cfe13cc2"},
+    {"law": "luat_nha_o_2023", "article": 172, "ref": "3", "chunk_id": 3565, "sha256": "344a7ab5e2e729b3ad790f3e1b2bd5667adc68467831eeb815d198f7b7358bc9"},
+    {"law": "luat_nha_o_2023", "article": 172, "ref": "4", "chunk_id": 3566, "sha256": "b83c43c11e79734599354d2f33b8744277e59221374162efd06f90a4ecf0df17"}
+  ]
+}

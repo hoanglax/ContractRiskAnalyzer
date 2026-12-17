@@ -1,0 +1,1610 @@
+{
+  "blind_key": {
+    "OAB-DEV-01": {
+      "X": "A",
+      "Y": "B"
+    },
+    "OAB-DEV-02": {
+      "X": "B",
+      "Y": "A"
+    },
+    "OAB-DEV-03": {
+      "X": "B",
+      "Y": "A"
+    },
+    "OAB-DEV-04": {
+      "X": "B",
+      "Y": "A"
+    },
+    "OAB-DEV-05": {
+      "X": "B",
+      "Y": "A"
+    },
+    "OAB-DEV-06": {
+      "X": "B",
+      "Y": "A"
+    },
+    "OAB-DEV-07": {
+      "X": "B",
+      "Y": "A"
+    },
+    "OAB-DEV-08": {
+      "X": "A",
+      "Y": "B"
+    },
+    "OAB-DEV-09": {
+      "X": "A",
+      "Y": "B"
+    },
+    "OAB-DEV-10": {
+      "X": "A",
+      "Y": "B"
+    },
+    "OAB-DEV-11": {
+      "X": "A",
+      "Y": "B"
+    },
+    "OAB-DEV-12": {
+      "X": "A",
+      "Y": "B"
+    },
+    "OAB-DEV-13": {
+      "X": "B",
+      "Y": "A"
+    },
+    "OAB-DEV-14": {
+      "X": "B",
+      "Y": "A"
+    },
+    "OAB-DEV-15": {
+      "X": "A",
+      "Y": "B"
+    },
+    "OAB-DEV-16": {
+      "X": "B",
+      "Y": "A"
+    },
+    "OAB-DEV-17": {
+      "X": "A",
+      "Y": "B"
+    },
+    "OAB-DEV-18": {
+      "X": "B",
+      "Y": "A"
+    },
+    "OAB-DEV-N01": {
+      "X": "A",
+      "Y": "B"
+    },
+    "OAB-DEV-N02": {
+      "X": "A",
+      "Y": "B"
+    },
+    "OAB-DEV-N03": {
+      "X": "B",
+      "Y": "A"
+    },
+    "OAB-DEV-N04": {
+      "X": "B",
+      "Y": "A"
+    },
+    "OAB-DEV-N05": {
+      "X": "A",
+      "Y": "B"
+    },
+    "OAB-DEV-N06": {
+      "X": "B",
+      "Y": "A"
+    },
+    "OAB-DEV-N07": {
+      "X": "A",
+      "Y": "B"
+    },
+    "OAB-DEV-N08": {
+      "X": "B",
+      "Y": "A"
+    },
+    "OAB-DEV-N09": {
+      "X": "B",
+      "Y": "A"
+    },
+    "OAB-DEV-N10": {
+      "X": "B",
+      "Y": "A"
+    },
+    "OAB-DEV-N11": {
+      "X": "A",
+      "Y": "B"
+    },
+    "OAB-DEV-N12": {
+      "X": "B",
+      "Y": "A"
+    },
+    "OAB-DEV-N13": {
+      "X": "B",
+      "Y": "A"
+    },
+    "OAB-DEV-N14": {
+      "X": "B",
+      "Y": "A"
+    },
+    "OAB-P01": {
+      "X": "A",
+      "Y": "B"
+    },
+    "OAB-P02": {
+      "X": "B",
+      "Y": "A"
+    },
+    "OAB-P03": {
+      "X": "B",
+      "Y": "A"
+    },
+    "OAB-P04": {
+      "X": "B",
+      "Y": "A"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "OAB-DEV-01",
+      "clause_spans": 2,
+      "identical_messages": false,
+      "kind": "singleton",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "8b9fbd1629dda1b7e65f19d76a65f0f2ac771fa318abc2dbf3fd112e46976e97",
+        "B": "259646b30b98ad9033e97b30e7bfaddb9ea3dbbd4954306b853d6451cdb9ce83"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": true,
+      "oracle_ids": [
+        "deposit_identity"
+      ],
+      "prompt_bytes": {
+        "A": 2400,
+        "B": 3053
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-DEV-02",
+      "clause_spans": 2,
+      "identical_messages": false,
+      "kind": "singleton",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "8dafc02ab2c8a557baddf2ed2fb7ed80381f16a04b1263a7c10bc11d943b28e5",
+        "B": "b089030a57c61b904e60e43a0eb255e7521cb721175ffbf804e339f44e9699fc"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": true,
+      "oracle_ids": [
+        "deposit_refund_clock"
+      ],
+      "prompt_bytes": {
+        "A": 2379,
+        "B": 3057
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-DEV-03",
+      "clause_spans": 2,
+      "identical_messages": false,
+      "kind": "singleton",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "5001da605d91ed0d6e34920f68788289c1cbe68320b0f5ae2bf51dbb12e8a97c",
+        "B": "b7b0227891f1e84ed63b57b578e32a1d690d835b28be6cc469e095eaee49e3cc"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": true,
+      "oracle_ids": [
+        "deposit_deductions"
+      ],
+      "prompt_bytes": {
+        "A": 2400,
+        "B": 3072
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-DEV-04",
+      "clause_spans": 2,
+      "identical_messages": false,
+      "kind": "singleton",
+      "legal_ids": [
+        838
+      ],
+      "message_sha256": {
+        "A": "e5d4c77c69a4ab7105409bcdd9f86d94187215e8fc7fddd7fd18df386de4c772",
+        "B": "981061a4385ec42972106d2c59a87b99e52d67d8ec8a28ebb9558d20065dd4a5"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": true,
+      "oracle_ids": [
+        "deposit_forfeiture"
+      ],
+      "prompt_bytes": {
+        "A": 3242,
+        "B": 3908
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-DEV-05",
+      "clause_spans": 2,
+      "identical_messages": false,
+      "kind": "singleton",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "d5f453a6b5da1a08353d57be724322222e9add0fb57a3c439bb84fdddc52ccce",
+        "B": "075dad7c0feda603ddbef2c9e946bb1717a9e7a23a02be9a8d5b055f6dd8af5c"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": true,
+      "oracle_ids": [
+        "termination_notice_clock"
+      ],
+      "prompt_bytes": {
+        "A": 2424,
+        "B": 3085
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-DEV-06",
+      "clause_spans": 2,
+      "identical_messages": false,
+      "kind": "singleton",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "5839cccdef1a21bdb488bc113f21cc8732199f31e61a60796e0d61ec4e47ec89",
+        "B": "f5a87929478d62997b4d4d439ea47c3d1bdfe57e9390edcd57204d9b388557e0"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": true,
+      "oracle_ids": [
+        "renewal_vs_exit"
+      ],
+      "prompt_bytes": {
+        "A": 2372,
+        "B": 3031
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-DEV-07",
+      "clause_spans": 2,
+      "identical_messages": false,
+      "kind": "singleton",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "12287305fa2cb34213eec3f6c0af5aaa19b984316630b0675ed143fedce8d423",
+        "B": "d21d7289553e647934af2f918a1c8273d9e72eea5fee72295df3a52d9999da2c"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": true,
+      "oracle_ids": [
+        "lessor_identity"
+      ],
+      "prompt_bytes": {
+        "A": 2383,
+        "B": 3050
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-DEV-08",
+      "clause_spans": 2,
+      "identical_messages": false,
+      "kind": "singleton",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "202699b0d25afd2b19a32c4bd00b90fb6cd65649f2a8412522bb85ec4edb0648",
+        "B": "94f5e26fd4025c0aa5759cbaad4c8f73cda81a8df8ca6b14403445bf57118387"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": true,
+      "oracle_ids": [
+        "co_owner_consent"
+      ],
+      "prompt_bytes": {
+        "A": 2416,
+        "B": 3085
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-DEV-09",
+      "clause_spans": 2,
+      "identical_messages": false,
+      "kind": "singleton",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "1e42a050b1b9acc82cb2ebe83fc928115a0342ce50d0c668d404558d3e84016e",
+        "B": "2a8667762c81c2e571748921f5f0d772c685547f637de13bfaff18acc75e893c"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": true,
+      "oracle_ids": [
+        "sublease_scope"
+      ],
+      "prompt_bytes": {
+        "A": 2404,
+        "B": 3083
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-DEV-10",
+      "clause_spans": 2,
+      "identical_messages": false,
+      "kind": "singleton",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "3ad33f24842f1dcfb8513726ba526bf77ab04f0ce9431efe234db5f9c1660143",
+        "B": "d404abbfa97400828f284c29bf566f7d83dafca9874b85e83c1a4166017b528a"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": true,
+      "oracle_ids": [
+        "wear_baseline"
+      ],
+      "prompt_bytes": {
+        "A": 2362,
+        "B": 2995
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-DEV-11",
+      "clause_spans": 2,
+      "identical_messages": false,
+      "kind": "singleton",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "40d60b4359d878cd2f29f8b0d603b198ea4ba8640c27825454e67e483089411e",
+        "B": "1a1764d31e97a4abd83ede4f9152f50c8e03c4df7c46c5def6fbe70c87c20829"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": true,
+      "oracle_ids": [
+        "repair_reimbursement"
+      ],
+      "prompt_bytes": {
+        "A": 2427,
+        "B": 3101
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-DEV-12",
+      "clause_spans": 2,
+      "identical_messages": false,
+      "kind": "singleton",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "d10a416d23cb9f81d2f4eb22bdc4c018d670b6a80a449f77293949313f3fef07",
+        "B": "a6d6b2e2117f16d207b6d9298d151cf0c02a2c483375f59f06ee4dc1acff6a89"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": true,
+      "oracle_ids": [
+        "repair_disruption"
+      ],
+      "prompt_bytes": {
+        "A": 2394,
+        "B": 3059
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-DEV-13",
+      "clause_spans": 2,
+      "identical_messages": false,
+      "kind": "singleton",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "2199d8592901c65247441598a7f4903d480b8d06857d7d9c02ceab3d33df3e02",
+        "B": "c600e97aab46101e28f3dddaf05675b2f72552e40cc3bb1427008a4cba04205b"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": true,
+      "oracle_ids": [
+        "rent_increase"
+      ],
+      "prompt_bytes": {
+        "A": 2394,
+        "B": 3056
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-DEV-14",
+      "clause_spans": 2,
+      "identical_messages": false,
+      "kind": "singleton",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "8bd74d263d91d5a78ac1431af94704b3bbff959e8b826ad1b31c29e4f810f2bf",
+        "B": "24782b13df32682f7455e693568271d9f8f61c301ae47031b1e71a610c339099"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": true,
+      "oracle_ids": [
+        "utility_service_fees"
+      ],
+      "prompt_bytes": {
+        "A": 2380,
+        "B": 3057
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-DEV-15",
+      "clause_spans": 2,
+      "identical_messages": false,
+      "kind": "singleton",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "80fc157b2518992ec1db10f0dfbd147d4162952e331f7cf7799fddfcb11527ea",
+        "B": "83459dff879adfd416ffd8359438ef124b8cd9b99cc801c3a6720ce5dcb72c9c"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": true,
+      "oracle_ids": [
+        "tax_incidence"
+      ],
+      "prompt_bytes": {
+        "A": 2393,
+        "B": 3103
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-DEV-16",
+      "clause_spans": 2,
+      "identical_messages": false,
+      "kind": "singleton",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "1f26218a7a8f8bf880a4d5890d44bbb73d43a2475b74db5a88bfba31a76396b0",
+        "B": "7518ae06ebefd03e0098a873584b03854cccdcffafcc272d70327aa2a3cd0a8b"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": true,
+      "oracle_ids": [
+        "overlapping_remedies"
+      ],
+      "prompt_bytes": {
+        "A": 2393,
+        "B": 3058
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-DEV-17",
+      "clause_spans": 2,
+      "identical_messages": false,
+      "kind": "singleton",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "65a1d179f7c10ad0efa24f8893f56cc7a8dcf56d09b573a074618d0d66be7619",
+        "B": "9fa7c13f9e0c0ff44b073eca6ff113f060d99ccbf0fda2b1af02e7b1b838643b"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": true,
+      "oracle_ids": [
+        "return_milestones"
+      ],
+      "prompt_bytes": {
+        "A": 2370,
+        "B": 3056
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-DEV-18",
+      "clause_spans": 2,
+      "identical_messages": false,
+      "kind": "singleton",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "4169c7747c27570879cae7658b8aea7cb22953d3d7fd2dffed54359a6521296a",
+        "B": "7fcfb1551d4f8f9e7795ef95b211ef5dd1e0278a408da440a9bd515e2437c997"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": true,
+      "oracle_ids": [
+        "annex_conflict"
+      ],
+      "prompt_bytes": {
+        "A": 2380,
+        "B": 3103
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-DEV-N01",
+      "clause_spans": 2,
+      "identical_messages": true,
+      "kind": "negative",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "eb67ea56e74509a4426bbc90f4d92d1aa495ff365690fa3b9e4d8f2041b28833",
+        "B": "eb67ea56e74509a4426bbc90f4d92d1aa495ff365690fa3b9e4d8f2041b28833"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": null,
+      "oracle_ids": [],
+      "prompt_bytes": {
+        "A": 2396,
+        "B": 2396
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-DEV-N02",
+      "clause_spans": 2,
+      "identical_messages": true,
+      "kind": "negative",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "ff6db1336a03258327a45484d451c2dd33132f16050d4be738fc975b6e05de86",
+        "B": "ff6db1336a03258327a45484d451c2dd33132f16050d4be738fc975b6e05de86"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": null,
+      "oracle_ids": [],
+      "prompt_bytes": {
+        "A": 2388,
+        "B": 2388
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-DEV-N03",
+      "clause_spans": 1,
+      "identical_messages": true,
+      "kind": "negative",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "f9d9a411cadb200a7f34cf6ae2170656b19f3cdd41f0d359c892b07ac28184ad",
+        "B": "f9d9a411cadb200a7f34cf6ae2170656b19f3cdd41f0d359c892b07ac28184ad"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": null,
+      "oracle_ids": [],
+      "prompt_bytes": {
+        "A": 2169,
+        "B": 2169
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-DEV-N04",
+      "clause_spans": 1,
+      "identical_messages": true,
+      "kind": "negative",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "21d4b1fdfc4f7014609a8be18926e405e035a51ddc829e68277051620d57512b",
+        "B": "21d4b1fdfc4f7014609a8be18926e405e035a51ddc829e68277051620d57512b"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": null,
+      "oracle_ids": [],
+      "prompt_bytes": {
+        "A": 2149,
+        "B": 2149
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-DEV-N05",
+      "clause_spans": 1,
+      "identical_messages": true,
+      "kind": "negative",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "f756fa16a11c831fccbf27dc88fa0fb3ec14d9d7bb7892b30f52a09e6376e821",
+        "B": "f756fa16a11c831fccbf27dc88fa0fb3ec14d9d7bb7892b30f52a09e6376e821"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": null,
+      "oracle_ids": [],
+      "prompt_bytes": {
+        "A": 2156,
+        "B": 2156
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-DEV-N06",
+      "clause_spans": 1,
+      "identical_messages": true,
+      "kind": "negative",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "f43ca486455afe09de5f5a802f737667418c300d4f5be71da2e115a83efcc535",
+        "B": "f43ca486455afe09de5f5a802f737667418c300d4f5be71da2e115a83efcc535"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": null,
+      "oracle_ids": [],
+      "prompt_bytes": {
+        "A": 2150,
+        "B": 2150
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-DEV-N07",
+      "clause_spans": 1,
+      "identical_messages": true,
+      "kind": "negative",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "7f5334fe174f3f7a22432353f6d0708cf73f5f5c7c01113e78e48c51c61ae160",
+        "B": "7f5334fe174f3f7a22432353f6d0708cf73f5f5c7c01113e78e48c51c61ae160"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": null,
+      "oracle_ids": [],
+      "prompt_bytes": {
+        "A": 2161,
+        "B": 2161
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-DEV-N08",
+      "clause_spans": 1,
+      "identical_messages": true,
+      "kind": "negative",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "17524032550aafb7aa1ba0cae18d74ff4332d686c9f44544e66e93ad7157b3f8",
+        "B": "17524032550aafb7aa1ba0cae18d74ff4332d686c9f44544e66e93ad7157b3f8"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": null,
+      "oracle_ids": [],
+      "prompt_bytes": {
+        "A": 2151,
+        "B": 2151
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-DEV-N09",
+      "clause_spans": 1,
+      "identical_messages": true,
+      "kind": "negative",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "d3cb2104e6085b1c6c55761f51f1c0c552de7b95419b2c2d67788689780a154f",
+        "B": "d3cb2104e6085b1c6c55761f51f1c0c552de7b95419b2c2d67788689780a154f"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": null,
+      "oracle_ids": [],
+      "prompt_bytes": {
+        "A": 2161,
+        "B": 2161
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-DEV-N10",
+      "clause_spans": 1,
+      "identical_messages": true,
+      "kind": "negative",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "4dc4541fa9e5feb4940aaeb7178c1fe8b4cbaa24510b3e80e3af3e862a6a6a6a",
+        "B": "4dc4541fa9e5feb4940aaeb7178c1fe8b4cbaa24510b3e80e3af3e862a6a6a6a"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": null,
+      "oracle_ids": [],
+      "prompt_bytes": {
+        "A": 2171,
+        "B": 2171
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-DEV-N11",
+      "clause_spans": 1,
+      "identical_messages": true,
+      "kind": "negative",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "f6bc6a10c6238d3c5457e40364c27d928731bb5bc2943dab97891128a38495dd",
+        "B": "f6bc6a10c6238d3c5457e40364c27d928731bb5bc2943dab97891128a38495dd"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": null,
+      "oracle_ids": [],
+      "prompt_bytes": {
+        "A": 2177,
+        "B": 2177
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-DEV-N12",
+      "clause_spans": 2,
+      "identical_messages": true,
+      "kind": "negative",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "cf2a9efdc7a175c68cbe6e0dc9529eadff95edfb632b22ee9c2562581f345186",
+        "B": "cf2a9efdc7a175c68cbe6e0dc9529eadff95edfb632b22ee9c2562581f345186"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": null,
+      "oracle_ids": [],
+      "prompt_bytes": {
+        "A": 2409,
+        "B": 2409
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-DEV-N13",
+      "clause_spans": 1,
+      "identical_messages": true,
+      "kind": "negative",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "27cdcb6f69c77655a6df4cc5d3eaf1d9a2b252284f07b582df33a7e31a1523d3",
+        "B": "27cdcb6f69c77655a6df4cc5d3eaf1d9a2b252284f07b582df33a7e31a1523d3"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": null,
+      "oracle_ids": [],
+      "prompt_bytes": {
+        "A": 2211,
+        "B": 2211
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-DEV-N14",
+      "clause_spans": 1,
+      "identical_messages": true,
+      "kind": "negative",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "06caed26f1c13fc37588136da50b006a27e8df9a04211caeb9330344e1539d59",
+        "B": "06caed26f1c13fc37588136da50b006a27e8df9a04211caeb9330344e1539d59"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": null,
+      "oracle_ids": [],
+      "prompt_bytes": {
+        "A": 2164,
+        "B": 2164
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-P01",
+      "clause_spans": 2,
+      "identical_messages": false,
+      "kind": "pair",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "ceeda0d5eda8bcda797cb1e253b968a42bde1dd47e4b039d83405a2233da0f22",
+        "B": "2a6083bff778402364c9d6cfd6c355b6ec1c7febfcca59cfa3b45a28d24870b4"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": true,
+      "oracle_ids": [
+        "deposit_refund_clock",
+        "return_milestones"
+      ],
+      "prompt_bytes": {
+        "A": 2608,
+        "B": 3973
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-P02",
+      "clause_spans": 2,
+      "identical_messages": false,
+      "kind": "pair",
+      "legal_ids": [
+        838,
+        1073
+      ],
+      "message_sha256": {
+        "A": "4a418d822cb60a9be74a4432fc92dd568614ac8f5296aaca5b7f2bcd8fcb0d4f",
+        "B": "fcd5483ffcbfeca8c74a706aa20213e2253c483380aee887201cd7e166ed1ae6"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": true,
+      "oracle_ids": [
+        "deposit_forfeiture",
+        "termination_notice_clock"
+      ],
+      "prompt_bytes": {
+        "A": 4191,
+        "B": 5519
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-P03",
+      "clause_spans": 2,
+      "identical_messages": false,
+      "kind": "pair",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "114e7a211025a01dc8e205b83ee4869e5a65617048a6712007b1cc00dc970ce1",
+        "B": "958fa4d676d5f3e0926f88603b5fe4c34a9641e2662012462e5383891191c8ee"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": true,
+      "oracle_ids": [
+        "repair_reimbursement",
+        "repair_disruption"
+      ],
+      "prompt_bytes": {
+        "A": 2648,
+        "B": 3988
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    },
+    {
+      "case_id": "OAB-P04",
+      "clause_spans": 2,
+      "identical_messages": false,
+      "kind": "pair",
+      "legal_ids": [],
+      "message_sha256": {
+        "A": "ec0d6993f61423a5212a6ea5de3c311e8dc6544a6ed628247ebbdbd956b4caab",
+        "B": "e2ae1c7d30d1a01ac13cf101d8891b863b1f75c3385e4106a50df7c4950554d1"
+      },
+      "mock_arms": {
+        "A": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        },
+        "B": {
+          "accepted": true,
+          "error": null,
+          "parsed": {
+            "cited": [],
+            "recommendation": "Yêu cầu các bên xác nhận trình tự và hồ sơ liên quan.",
+            "summary": "Cần đối chiếu các đoạn được trích từ hợp đồng."
+          }
+        }
+      },
+      "normal_draft_guard_rejected": true,
+      "oracle_ids": [
+        "renewal_vs_exit",
+        "rent_increase"
+      ],
+      "prompt_bytes": {
+        "A": 2651,
+        "B": 3973
+      },
+      "relevance_provenance": "authored provisional; no independent reviewer"
+    }
+  ],
+  "covered_ids": [
+    "annex_conflict",
+    "co_owner_consent",
+    "deposit_deductions",
+    "deposit_forfeiture",
+    "deposit_identity",
+    "deposit_refund_clock",
+    "lessor_identity",
+    "overlapping_remedies",
+    "renewal_vs_exit",
+    "rent_increase",
+    "repair_disruption",
+    "repair_reimbursement",
+    "return_milestones",
+    "sublease_scope",
+    "tax_incidence",
+    "termination_notice_clock",
+    "utility_service_fees",
+    "wear_baseline"
+  ],
+  "live_calls": 0,
+  "planned_pilot": [
+    "OAB-DEV-02",
+    "OAB-DEV-11",
+    "OAB-P01",
+    "OAB-P02",
+    "OAB-DEV-N02",
+    "OAB-DEV-N08"
+  ],
+  "probes": {
+    "malformed_reply_rejected": true,
+    "out_of_scope_citation_rejected": true,
+    "uncited_legal_claim_rejected": true
+  },
+  "quality_outcomes": null,
+  "reviewed_relevance_cases": 0,
+  "seed_sha256": "110a3d323211c9e7d1031ad216669c0350b057b7a73ee6a62766a018c23f7884",
+  "stub_calls": 72,
+  "verified_register_sha256": "194eab5270f21f4ba1fc66d779304e0bcf4fa08da9ff41b1c100ce2c7c4da284"
+}

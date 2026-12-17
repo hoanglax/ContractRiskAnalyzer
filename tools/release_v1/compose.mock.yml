@@ -1,0 +1,25 @@
+services:
+  backend:
+    container_name: !reset null
+    image: contract-risk-backend:v1-audit
+    ports: !override
+      - "127.0.0.1:18167:8000"
+    env_file: !override
+      - path: .env.example
+        required: true
+    environment:
+      RELEASE_AUDIT_MODE: "1"
+      PYTHONPATH: /app/backend
+      RELEASE_SMOKE_MODE: "0"
+      RUNS_DIR: /app/audit-runs
+      OPENROUTER_API_KEY: "synthetic-audit-credential"
+      OPENROUTER_FREE_SMOKE_API_KEY: ""
+    command: ["python", "/app/audit/mock_backend.py"]
+    volumes: !override
+      - audit_runs:/app/audit-runs
+      - ./tools/release_v1:/app/audit:ro
+      - ./backend/tests/fixtures:/app/audit-fixtures:ro
+      - ./data/legal_eval/retrieval_v2.jsonl:/app/data/legal_eval/retrieval_v2.jsonl:ro
+
+volumes:
+  audit_runs:

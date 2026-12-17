@@ -142,10 +142,13 @@ class WholeDoc(unittest.TestCase):
         self.assertEqual((out["kept"][0].clause, out["kept"][0].affects), ("Điều 1", "lessee"))
         self.assertEqual((out["rejected"], out["warnings"], len(out["attempts"])), ([], [], 2))
         fix = chat.call_args_list[1].args[1]
-        self.assertEqual([m["role"] for m in fix], ["user", "assistant", "user"])
-        self.assertIn("trích dẫn không khớp nguyên văn", fix[2]["content"])
-        self.assertIn("mã 'B-XXX-01' không có trong danh sách", fix[2]["content"])
-        self.assertNotIn("mất cọc", fix[2]["content"])                    # kept findings are not sent back
+        self.assertEqual([m["role"] for m in fix], ["user"])
+        original = chat.call_args_list[0].args[1][0]["content"]
+        self.assertTrue(fix[0]["content"].startswith(original))
+        correction = fix[0]["content"][len(original):]
+        self.assertIn("trích dẫn không khớp nguyên văn", correction)
+        self.assertIn("mã 'B-XXX-01' không có trong danh sách", correction)
+        self.assertNotIn("mất cọc", correction)
 
     def test_still_rejected_after_retries_becomes_a_warning(self):
         bad = {"code": "B-DEP-02", "kind": "present", "quote": "Bên A được giữ cọc", "issue": "bịa"}

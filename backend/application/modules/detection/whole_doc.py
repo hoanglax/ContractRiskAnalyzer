@@ -62,10 +62,10 @@ def parse(text: str) -> list[dict]:
     m = re.search(r"\{.*\}", text, re.S)
     if not m:
         raise ValueError("no JSON object in the reply")
-    items = json.loads(m.group(0)).get("findings", [])
-    if not isinstance(items, list):
-        raise ValueError("'findings' is not a list")
-    return [i for i in items if isinstance(i, dict)]
+    items = json.loads(m.group(0)).get("findings")
+    if not isinstance(items, list) or not all(isinstance(item, dict) for item in items):
+        raise ValueError("Expected a findings array of objects")
+    return items
 
 
 def _why_vi(why: str) -> str:
@@ -95,43 +95,55 @@ def detect(doc: Document, lens: list[LookFor], *, task: str = "detect", max_toke
     messages = [{"role": "user", "content": prompt}]
     out = {"kept": [], "rejected": [], "warnings": [], "error": None, "attempts": []}
     for attempt in range(retries + 1):
-        r = llm.chat(task, list(messages), sampling=sampling)
+        r = llm.chat(task, messages, sampling=sampling)
         rec = {"raw": r.text, "finish": r.finish_reason, "usage": r.usage, "model": r.model, "seconds": r.seconds,
-               "kept": 0, "rejected": [], "error": None}
+               "kept": 0, "rejected": [], "error": None, "prompt_bytes": len(llm.json_bytes(messages)),
+               "repair": attempt > 0}
         out["attempts"].append(rec)
-        messages.append({"role": "assistant", "content": r.text})
         try:
+            if r.finish_reason == "length":
+                raise ValueError("output token limit reached")
             items = parse(r.text)
-        except (ValueError, json.JSONDecodeError) as e:
-            rec["error"] = f"unparseable reply ({e}); finish={r.finish_reason}"
+        except ValueError:
+            rec["error"] = "unparseable detection reply"
+            rec["response_issue"] = "output_limit" if r.finish_reason == "length" else "invalid_json"
             log.warning("attempt %d: unparseable reply (finish=%s)%s", attempt + 1, r.finish_reason,
                         ", asking again" if attempt < retries else "")
             # a broken retry keeps the earlier findings and their rejections; only a broken first reply is fatal
             if attempt == 0:
                 out["error"] = rec["error"]
-            messages.append({"role": "user", "content": FIX_JSON.format(why=e)})
+            reason = "hết giới hạn đầu ra" if r.finish_reason == "length" else "JSON không hợp lệ"
+            correction = FIX_JSON.format(why=reason) + " Viết mô tả ngắn và chỉ chép đoạn trích cần thiết."
+            if out["kept"]:
+                correction = fix_prompt(out["rejected"]) + "\n" + correction
+            messages = [{"role": "user", "content": prompt + "\n\n" + correction}]
             continue
         tag = f"whole_doc:{r.model}"
-        findings = [Finding(kind=str(i.get("kind", "")), issue=str(i.get("issue") or ""), quote=i.get("quote"),
-                            code=str(i["code"]).strip() if i.get("code") else None, detector=tag)
+        findings = [Finding(kind=str(i.get("kind", "")),
+                            issue=i["issue"] if isinstance(i.get("issue"), str) else "",
+                            quote=i["quote"] if isinstance(i.get("quote"), str) else None,
+                            code=i["code"].strip() if isinstance(i.get("code"), str) else None, detector=tag)
                     for i in items]
         kept, rejected = ground(findings, doc, lens)
-        out["kept"] += kept
+        existing = {(f.code, f.kind, f.char_start, f.char_end) for f in out["kept"]}
+        out["kept"] += [f for f in kept if (f.code, f.kind, f.char_start, f.char_end) not in existing]
         out["rejected"] = rejected
         out["error"] = None
         rec["kept"], rec["rejected"] = len(kept), [{"code": f.code, "quote": f.quote, "why": w} for f, w in rejected]
-        log.info("attempt %d: %d kept, %d rejected%s", attempt + 1, len(kept), len(rejected),
-                 f" ({', '.join(sorted({w for _, w in rejected}))})" if rejected else "")
+        log.info("attempt %d: %d kept, %d rejected", attempt + 1, len(kept), len(rejected))
         if not rejected:
             break
-        messages.append({"role": "user", "content": fix_prompt(rejected)})
+        messages = [{"role": "user", "content": prompt + "\n\n" + fix_prompt(rejected)}]
+    invalid = sum(bool(record["error"]) for record in out["attempts"])
+    if invalid:
+        out["warnings"].append(f"{invalid} unusable Detection response(s); see attempt metadata.")
     if out["error"]:
         log.warning("no findings: %s", out["error"])
     if out["error"] is None:
         if out["rejected"]:
             log.warning("%d findings still rejected after %d attempts", len(out["rejected"]), len(out["attempts"]))
-        out["warnings"] += [f"dropped after {len(out['attempts'])} attempts: {f.code} {f.kind} "
-                            f"«{(f.quote or '')[:80]}»: {why}" for f, why in out["rejected"]]
+            out["warnings"] += [f"{len(out['rejected'])} finding(s) dropped after {len(out['attempts'])} attempts"]
+    out["incomplete"] = bool(out["error"] or out["rejected"])
     return out
 
 
@@ -142,6 +154,7 @@ def detect_by_group(doc: Document, lens: list[LookFor], **kw) -> dict:
         groups.setdefault(l.meta.get("group", ""), []).append(l)
     out = {"kept": [], "rejected": [], "warnings": [], "error": None, "attempts": []}
     errors = []
+    incomplete = False
 
     def one(group):
         g, ls = group
@@ -153,6 +166,7 @@ def detect_by_group(doc: Document, lens: list[LookFor], **kw) -> dict:
         out["kept"] += r["kept"]
         out["rejected"] += r["rejected"]
         out["warnings"] += r["warnings"]
+        incomplete |= r["incomplete"]
         out["attempts"] += [{**a, "group": g} for a in r["attempts"]]
         if r["error"]:
             errors.append(f"group {g}: {r['error']}")
@@ -161,4 +175,5 @@ def detect_by_group(doc: Document, lens: list[LookFor], **kw) -> dict:
         out["error"] = "; ".join(errors)
     else:
         out["warnings"] += [f"no findings from {e}" for e in errors]
+    out["incomplete"] = incomplete
     return out

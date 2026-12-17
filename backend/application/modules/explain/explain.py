@@ -14,10 +14,12 @@ taxonomy's name, severity and consequences.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import re
 import time
+import unicodedata
 from dataclasses import dataclass, field
 
 from application.adapters import llm
@@ -35,6 +37,14 @@ _LREF = re.compile(r"\[L(\d+)\]")
 _PACKET_LREF = re.compile(r"\[\s*[Ll](?:\s*[+-]?\s*\d+|[A-Za-z0-9_-]*)\s*\]")
 # a law article written out by the model: "Điều 468 Bộ luật Dân sự", "Điều 172 khoản 1 của Luật Nhà ở" ...
 _SELF_CITED = re.compile(r"Điều\s+(\d+)\b[^.\n\[]{0,40}?\b(Bộ luật|Luật|BLDS|Nghị định|NĐ|Thông tư|TT)\b")
+_CONTRACT_REF = re.compile(r"\bđiều\s+\d+\s+(?:của|trong)\s+hợp đồng\b", re.I)
+_STATUTORY_REF = re.compile(
+    r"\b(?:điều|khoản|article|section)\s*(?:số\s*)?\d+\b|\b(?:bộ luật|nghị định|thông tư|nghị quyết|"
+    r"luật\s+(?:nhà ở|dân sự|kinh doanh|cư trú|đất đai)|blds|blđs|nđ-cp|vbhn)\b|"
+    r"\b\d+/\d{4}/[\w-]+|\[\s*[Cc]\s*\d+\s*\]", re.I,
+)
+_LEGAL_ASSERTION = re.compile(r"\b(?:pháp luật|trái luật|theo luật|vi phạm luật|luật quy định|bất hợp pháp|"
+                              r"vô hiệu|statute|civil code|housing law)\b", re.I)
 
 PROMPT = """Bạn là luật sư tư vấn cho người dân về hợp đồng thuê nhà ở. Hãy giải thích rủi ro dưới đây bằng tiếng Việt dễ hiểu cho người không học luật.
 
@@ -77,6 +87,7 @@ class Item:
     basis: list[LegalBasis] = field(default_factory=list)    # union over the codes, one per passage
     explanation: Explanation | None = None
     warnings: list[str] = field(default_factory=list)
+    grounding_issues: list[str] = field(default_factory=list)
 
 
 def _clusters(findings: list[Finding], bases: list[dict]) -> list[list[tuple[Finding, dict]]]:
@@ -110,7 +121,8 @@ def _group_items(doc, clusters, tax):
         it = Item(kind=f0.kind, codes=list(dict.fromkeys(f.code for f, _ in c)),
                   severity=max((r.severity for r in rows), key=order.index),
                   parties=sorted({f.affects for f, _ in c if f.affects}),
-                  issues={f.code: f.issue for f, _ in c}, basis=basis)
+                  issues={f.code: f.issue for f, _ in c}, basis=basis,
+                  grounding_issues=list(dict.fromkeys(issue for _, bs in c for issue in bs.get("grounding_issues", []))))
         if f0.kind == "present":
             it.char_start, it.char_end = min(f.char_start for f, _ in c), max(f.char_end for f, _ in c)
             it.quote, it.clause = doc.text[it.char_start:it.char_end], f0.clause
@@ -133,7 +145,8 @@ def prompt_for(it: Item, tax: taxonomy.Taxonomy) -> str:
                          no_law="" if it.basis else " Danh sách trống: không nhắc tới điều luật nào.")
 
 
-def check(reply: str, it: Item, *, packet_citations: bool = False) -> tuple[Explanation | None, str | None]:
+def check(reply: str, it: Item, *, packet_citations: bool = False,
+          verified_citations: bool = False) -> tuple[Explanation | None, str | None]:
     """The explanation with [Lk] resolved, or None and why it was dropped."""
     m = re.search(r"\{.*\}", reply, re.S)
     try:
@@ -143,7 +156,7 @@ def check(reply: str, it: Item, *, packet_citations: bool = False) -> tuple[Expl
     if not isinstance(d, dict) or not all(isinstance(d.get(k), str) and d[k].strip() for k in ("summary", "recommendation")):
         return None, "unparseable explain reply"
     text = d["summary"] + " " + d["recommendation"]
-    if packet_citations:
+    if packet_citations or verified_citations:
         allowed_refs = {f"[L{i}]" for i in range(1, len(it.basis) + 1)}
         for ref in _PACKET_LREF.findall(text):
             if ref not in allowed_refs:
@@ -160,6 +173,14 @@ def check(reply: str, it: Item, *, packet_citations: bool = False) -> tuple[Expl
     if own:
         return None, f"writes out Điều {own[0]} of a law, which is not in its legal basis"
     cited = sorted({int(n) for n in _LREF.findall(text)})
+    if verified_citations:
+        normalized = "".join(ch for ch in unicodedata.normalize("NFKC", text)
+                             if unicodedata.category(ch) != "Cf")
+        if (_STATUTORY_REF.search(_CONTRACT_REF.sub("", normalized))
+                or _PACKET_LREF.findall(normalized) != _PACKET_LREF.findall(text)):
+            return None, "writes a standalone or malformed legal reference"
+        if not cited and _LEGAL_ASSERTION.search(normalized):
+            return None, "makes a legal assertion without a source-verified citation"
 
     def resolve(s: str) -> str:
         s = _LREF.sub(lambda m: f"({it.basis[int(m.group(1)) - 1].label})", s)
@@ -170,7 +191,8 @@ def check(reply: str, it: Item, *, packet_citations: bool = False) -> tuple[Expl
 
 def explain(doc: Document, findings: list[Finding], bases: list[dict], *, tax: taxonomy.Taxonomy | None = None,
             task: str = "explain", context_run_id: str | None = None,
-            context_traces: list[dict] | None = None) -> dict:
+            context_traces: list[dict] | None = None, verified_citations: bool = False,
+            prioritize_supported: bool = False) -> dict:
     """{"items": [Item], "warnings": [str], "attempts": [{"codes", "raw", "finish", "usage", "model", "seconds"}]}"""
     tax = tax or taxonomy.load()
     if context_run_id is not None and len(findings) != len(bases):
@@ -185,22 +207,29 @@ def explain(doc: Document, findings: list[Finding], bases: list[dict], *, tax: t
     attempts, warnings = [], []
 
     context = None
-    short_term = context_run_id is not None and packet_context.short_term_enabled()
+    release = packet_context.release_enabled()
+    short_term = context_run_id is not None and (packet_context.short_term_enabled() or release)
     messages_overridden = False
     if context_run_id is not None:
         try:
+            if release and not packet_context.short_term_enabled():
+                raise ValueError("The Memory release flags are inactive")
             context = packet_context.PacketContext.configure(context_run_id, task, tax)
         except packet_context.MessageOverrideError:
             messages_overridden = True
         except (ValueError, TypeError, llm.LLMError):
             warnings.append("context packet disabled for this run: check the explanation profile and context budget")
 
+    jobs = list(zip(items, clusters))
+    if prioritize_supported:
+        jobs.sort(key=lambda job: not job[0].basis)
+
     def prepared():
-        for it, cluster in zip(items, clusters):
+        for it, cluster in jobs:
             detail = None
             if short_term:
                 detail = {"run_id": context_run_id, "codes": list(it.codes),
-                          "mode": "skipped", "packet": None, "packet_sent": False}
+                          "mode": "skipped", "packet": None, "packet_sent": False, "dispatch_attempted": False}
                 if context_traces is not None:
                     context_traces.append(detail)
             if messages_overridden:
@@ -208,7 +237,7 @@ def explain(doc: Document, findings: list[Finding], bases: list[dict], *, tax: t
                     detail["fallback_reason"] = "profile_overrides_messages"
                 it.warnings.append("no explanation: model profile overrides explanation messages")
                 continue
-            if context_run_id is not None and any(
+            if (context_run_id is not None or verified_citations) and any(
                 "code" in basis and basis["code"] != finding.code for finding, basis in cluster
             ):
                 if detail is not None:
@@ -216,11 +245,19 @@ def explain(doc: Document, findings: list[Finding], bases: list[dict], *, tax: t
                 it.basis = []
                 it.warnings.append("no explanation: legal attachments do not align with findings")
                 continue
-            messages = [{"role": "user", "content": prompt_for(it, tax)}]
+            prompt = prompt_for(it, tax)
+            if verified_citations:
+                prompt += "\n" + packet_context.VERIFIED_CITATION_INSTRUCTIONS
+            messages = [{"role": "user", "content": prompt}]
             if context is None:
+                if release:
+                    if detail is not None:
+                        detail["skip_reason"] = "invalid_packet_configuration"
+                    it.warnings.append("no explanation: no validated release prompt budget")
+                    continue
                 if detail is not None:
                     detail.update(mode="legacy", fallback_reason="invalid_packet_configuration")
-                yield it, it, messages, False, None
+                yield it, it, messages, False, None, detail
                 continue
             packet = None
             try:
@@ -237,6 +274,9 @@ def explain(doc: Document, findings: list[Finding], bases: list[dict], *, tax: t
                 strict = packet is not None
                 if not strict:
                     packet = context.build(doc, cluster)
+                if any(d.code in {"invalid_legal_attachment", "conflicting_legal_attachment"}
+                       for d in packet.diagnostics):
+                    raise packet_context.LegalAttachmentError("Invalid or conflicting legal attachments")
                 if detail is not None:
                     detail.update(
                         packet=packet.data.to_json() if packet.data else None,
@@ -244,7 +284,13 @@ def explain(doc: Document, findings: list[Finding], bases: list[dict], *, tax: t
                         packet_diagnostics=[{"code": d.code, "ids": list(d.ids)} for d in packet.diagnostics],
                         packet_policy="strict" if strict else "legacy",
                     )
-                enhanced = context.enhanced(packet, it, short_term=strict, detail=detail)
+                enhanced = context.enhanced(packet, it, doc, short_term=strict, detail=detail,
+                                            verified_citations=verified_citations)
+            except packet_context.LegalAttachmentError:
+                if detail is not None:
+                    detail["skip_reason"] = "invalid_legal_attachment"
+                it.warnings.append("no explanation: invalid or conflicting legal attachments")
+                continue
             except Exception as exc:
                 if detail is not None:
                     detail.setdefault("fallback_reason", "packet_error")
@@ -257,17 +303,10 @@ def explain(doc: Document, findings: list[Finding], bases: list[dict], *, tax: t
                 ))
             if enhanced is not None:
                 payload, scoped = enhanced
+                trace = packet_context.trace_for(packet, scoped, enhanced=True)
                 if detail is not None:
-                    detail.update(mode="enhanced", packet_sent=True)
-                yield it, scoped, payload, True, packet_context.trace_for(packet, scoped, enhanced=True)
-                continue
-            if packet is not None and any(
-                d.code in {"invalid_legal_attachment", "conflicting_legal_attachment"}
-                for d in packet.diagnostics
-            ):
-                if detail is not None:
-                    detail["skip_reason"] = "invalid_legal_attachment"
-                it.warnings.append("no explanation: invalid or conflicting legal attachments")
+                    detail.update(mode="enhanced", packed_clause_ids=trace["clause_ids"])
+                yield it, scoped, payload, True, trace, detail
                 continue
             if packet is not None and packet.data and packet.data.guidance:
                 it.warnings.append("context packet guidance omitted")
@@ -282,17 +321,29 @@ def explain(doc: Document, findings: list[Finding], bases: list[dict], *, tax: t
             trace = packet_context.trace_for(packet, it, enhanced=False) if packet else None
             if detail is not None:
                 detail["mode"] = "legacy"
-            yield it, it, messages, False, trace
+            yield it, it, messages, False, trace, detail
 
     def one(job):
-        try:
-            if context is not None:
-                return llm.chat(task, job[2], cfg=context.llm_config)
-            return llm.chat(task, job[2])
-        except llm.LLMError as e:
-            return e
+        _, _, messages, enhanced, _, detail = job
+        options = {"cfg": context.llm_config} if context is not None else {}
+        if detail is not None:
+            def dispatched():
+                detail.update(dispatch_attempted=True, packet_sent=enhanced,
+                              message_sha256=hashlib.sha256(llm.json_bytes(messages)).hexdigest())
 
-    for (it, scoped, _, enhanced, trace), r in llm.map_calls(task, one, prepared(), with_inputs=True):
+            options["on_dispatch"] = dispatched
+        try:
+            result = llm.chat(task, messages, **options)
+        except llm.LLMError as e:
+            result = e
+        if detail is not None:
+            detail["dispatch_outcome"] = (
+                ("provider_error" if detail["dispatch_attempted"] else "adapter_rejected")
+                if isinstance(result, llm.LLMError) else "response"
+            )
+        return result
+
+    for (it, scoped, _, enhanced, trace, _), r in llm.map_calls(task, one, prepared(), with_inputs=True):
         if isinstance(r, llm.LLMError):
             it.warnings.append(f"no explanation: {r}")
             log.warning("%s: no explanation (%s)", "+".join(it.codes), r)
@@ -300,7 +351,8 @@ def explain(doc: Document, findings: list[Finding], bases: list[dict], *, tax: t
         attempts.append({"codes": it.codes, "raw": r.text, "finish": r.finish_reason, "usage": r.usage, "model": r.model, "seconds": r.seconds})
         if trace is not None:
             attempts[-1]["context_packet"] = trace
-        it.explanation, why = check(r.text, scoped, packet_citations=enhanced)
+        it.explanation, why = check(r.text, scoped, packet_citations=enhanced,
+                                    verified_citations=verified_citations)
         if why:
             it.warnings.append(f"explanation dropped: {why}")
             log.warning("%s: explanation dropped: %s", "+".join(it.codes), why)

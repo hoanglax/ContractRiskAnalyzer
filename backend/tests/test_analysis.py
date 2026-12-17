@@ -9,7 +9,7 @@ from fastapi.testclient import TestClient
 
 from application.adapters.llm import LLMError, LLMResult
 from application.analysis import run
-from application.main import app
+from application.main import app, basis, frontend
 from application.modules.legal_basis.basis import attach
 from application.modules.legal_retrieval import kb
 from tests.docx_fixtures import plain_docx
@@ -58,7 +58,9 @@ class Analysis(unittest.TestCase):
             p = mock.patch.object(target, "RUNS_DIR", value)
             p.start()
             self.addCleanup(p.stop)
-        for p in (mock.patch.dict(os.environ, {"STRUCTURE_LLM": "off"}),
+        for p in (mock.patch.dict(os.environ, {"STRUCTURE_LLM": "off", "DETECTION_MODE": "group",
+                                               "EXPLANATION_CONTEXT_PACKET": "0"}),
+                  mock.patch.object(basis, "DEFAULT_DB", self.db),
                   mock.patch("application.analysis.run.m4.attach",
                              side_effect=lambda findings: attach(findings, db_path=self.db)),
                   mock.patch("application.modules.legal_basis.basis.default_retriever",
@@ -66,9 +68,9 @@ class Analysis(unittest.TestCase):
                   mock.patch("application.adapters.llm.chat", side_effect=fake_chat)):
             p.start()
             self.addCleanup(p.stop)
-        self.client = TestClient(app)
+        self.client = TestClient(app, base_url="http://127.0.0.1")
 
-    def test_post_then_poll_gives_the_whole_result(self):
+    def assert_upload_result(self):
         r = self.client.post("/analyses", files={"file": ("hd.txt", CONTRACT, "text/plain")})
         self.assertEqual(r.status_code, 201)
         rid = r.json()["id"]
@@ -82,11 +84,39 @@ class Analysis(unittest.TestCase):
         self.assertEqual(len(rec["calls"]["detect"]), 7)       # one per taxonomy group
         self.assertIn("detect", rec["versions"]["models"])
         self.assertIn("text", rec["document"])
+        self.assertTrue(item["basis"])
+        self.assertEqual(item["basis"][0]["provenance"]["document_number"], "91/2015/QH13")
+        self.assertEqual(item["basis"][0]["provenance"]["status"], "text_verified")
+        self.assertNotIn("raw", rec["calls"]["explain"][0])
+
+    def test_post_then_poll_gives_the_whole_result(self):
+        self.assert_upload_result()
+
+    def test_successful_run_is_retained_until_deleted(self):
+        rid = self.client.post("/analyses", files={"file": ("hd.txt", CONTRACT)}).json()["id"]
+        self.assertEqual(self.client.get(f"/analyses/{rid}").json()["status"], "done")
+        self.assertTrue((run.RUNS_DIR / f"{rid}.upload").exists())
+        self.assertEqual(self.client.delete(f"/analyses/{rid}").status_code, 204)
+        self.assertFalse(list(run.RUNS_DIR.glob(f"{rid}.*")))
 
     def test_unreadable_file_fails_with_the_ingest_code(self):
         rid = self.client.post("/analyses", files={"file": ("x.txt", b"ngan qua", "text/plain")}).json()["id"]
         rec = self.client.get(f"/analyses/{rid}").json()
         self.assertEqual((rec["status"], rec["stage"], rec["error"]["code"]), ("failed", "ingest", "no_text"))
+
+    def test_existing_run_does_not_present_legacy_or_stale_citations(self):
+        rid = self.client.post("/analyses", files={"file": ("hd.txt", CONTRACT, "text/plain")}).json()["id"]
+        with mock.patch.object(basis, "DEFAULT_DB", self.db.with_name("missing.db")):
+            stale = self.client.get(f"/analyses/{rid}").json()
+        self.assertEqual(stale["items"][0]["basis"], [])
+        self.assertIsNone(stale["items"][0]["explanation"])
+        self.assertTrue(stale["warnings"])
+        record = run.load(rid)
+        del record["citation_policy"]
+        with mock.patch.object(run, "load", return_value=record):
+            legacy = self.client.get(f"/analyses/{rid}").json()
+        self.assertEqual(legacy["items"][0]["basis"], [])
+        self.assertIsNone(legacy["items"][0]["explanation"])
 
     def test_docx_and_text_pdf_still_complete(self):
         cases = [("hd.docx", plain_docx(CONTRACT.decode(), running=False)),
@@ -105,16 +135,16 @@ class Analysis(unittest.TestCase):
         with mock.patch("application.modules.ingestion.ingest._pdftotext", return_value=[CONTRACT.decode(), ""]), \
              mock.patch("application.modules.ingestion.ingest._pdf_page_count", return_value=2), \
              mock.patch("application.analysis.run.detection.run") as detect:
-            for filename, data, code in [("photo.png", b"\x89PNG\r\n\x1a\n" + b"0" * 64, "unsupported_type"),
-                                          ("renamed.pdf", b"\xff\xd8\xff" + b"0" * 64, "unsupported_type"),
-                                          ("mixed.pdf", b"%PDF-1.7 mocked", "no_text")]:
+            for filename, data in [("photo.png", b"\x89PNG\r\n\x1a\n" + b"0" * 64),
+                                   ("renamed.pdf", b"\xff\xd8\xff" + b"0" * 64)]:
                 with self.subTest(filename=filename):
                     response = self.client.post("/analyses", files={"file": (filename, data)})
-                    self.assertEqual(response.status_code, 201)
-                    rec = self.client.get(f"/analyses/{response.json()['id']}").json()
-                    self.assertEqual((rec["status"], rec["stage"], rec["error"]["code"]),
-                                     ("failed", "ingest", code))
-                    self.assertEqual(rec["items"], [])
+                    self.assertEqual(response.status_code, 415)
+            response = self.client.post("/analyses", files={"file": ("mixed.pdf", b"%PDF-1.7 mocked")})
+            rec = self.client.get(f"/analyses/{response.json()['id']}").json()
+            self.assertEqual((rec["status"], rec["stage"], rec["error"]["code"]),
+                             ("failed", "ingest", "no_text"))
+            self.assertEqual(rec["items"], [])
             detect.assert_not_called()
 
     def test_demo_advertises_only_supported_formats(self):
@@ -144,6 +174,71 @@ class Analysis(unittest.TestCase):
         for rid in ("0123456789ab", "..%2F..%2Fllm", "x" * 12):
             self.assertEqual(self.client.get(f"/analyses/{rid}").status_code, 404, rid)
         self.assertEqual(self.client.post("/analyses", files={"file": ("e.txt", b"", "text/plain")}).status_code, 400)
+
+    def test_production_frontend_and_api_share_origin(self):
+        with tempfile.TemporaryDirectory() as directory:
+            dist = Path(directory)
+            (dist / "assets").mkdir()
+            index = ('<div id="root"></div><script type="module" src="/assets/app.js"></script>'
+                     '<link rel="stylesheet" href="/assets/app.css">')
+            (dist / "index.html").write_text(index, encoding="utf-8")
+            (dist / "assets" / "app.js").write_text("export {}", encoding="utf-8")
+            (dist / "assets" / "app.css").write_text("body {}", encoding="utf-8")
+            with mock.patch.object(frontend, "DIST", dist), mock.patch.object(basis, "DEFAULT_DB", self.db):
+                headers = {"Accept": "text/html"}
+                root = self.client.get("/")
+                self.assertEqual((root.status_code, root.text), (200, index))
+                self.assertEqual(self.client.head("/").status_code, 200)
+                for url, media in (("/assets/app.js", "javascript"), ("/assets/app.css", "text/css")):
+                    response = self.client.get(url)
+                    self.assertEqual(response.status_code, 200)
+                    self.assertIn(media, response.headers["content-type"])
+                self.assertEqual(self.client.get("/review/current", headers=headers).text, index)
+                for url in ("/review/current.json", "/assets/missing.js", "/assets/%2e%2e/index.html",
+                            "/analyses/abc", "/analyses/abc/extra", "/docs/missing"):
+                    response = self.client.get(url, headers=headers)
+                    self.assertEqual(response.status_code, 404, url)
+                    self.assertIn("application/json", response.headers["content-type"])
+                self.assertEqual(self.client.get("/analyses", headers=headers).status_code, 405)
+                self.assertEqual(self.client.get("/review/current").status_code, 404)
+                ready = self.client.get("/ready")
+                self.assertEqual(ready.status_code, 200)
+                self.assertEqual(ready.json(), {"status": "ready", "checks": {
+                    "frontend": "ok", "legal_kb": "ok", "runs": "ok"}})
+                self.assert_upload_result()
+
+                (dist / "assets" / "app.js").write_bytes(b"")
+                self.assertEqual(self.client.get("/ready").json()["checks"]["frontend"], "unavailable")
+                (dist / "assets" / "app.js").unlink()
+                self.assertEqual(self.client.get("/ready").status_code, 503)
+                (dist / "index.html").write_text("Not a Vite build", encoding="utf-8")
+                self.assertEqual(self.client.get("/ready").status_code, 503)
+                (dist / "index.html").unlink()
+                self.assertEqual(self.client.get("/").status_code, 503)
+                self.assertEqual(self.client.get("/review/current", headers=headers).status_code, 503)
+                self.assertEqual(self.client.get("/health").status_code, 200)
+
+    def test_readiness_reports_missing_runtime_dependencies(self):
+        with mock.patch.object(basis, "DEFAULT_DB", self.db.with_name("missing.db")), \
+             mock.patch.object(run, "RUNS_DIR", self.db):
+            response = self.client.get("/ready")
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(response.json()["checks"]["legal_kb"], "unavailable")
+        self.assertEqual(response.json()["checks"]["runs"], "unavailable")
+
+    def test_built_assets_and_upload(self):
+        if not (frontend.DIST / "index.html").is_file():
+            self.skipTest("Build frontend/dist to exercise the actual Vite output")
+        with mock.patch.object(basis, "DEFAULT_DB", self.db):
+            root = self.client.get("/")
+            self.assertEqual(root.status_code, 200)
+            self.assertIn('id="root"', root.text)
+            assets = frontend.BuildAssets()
+            assets.feed(root.text)
+            for url in assets.scripts + assets.styles:
+                self.assertEqual(self.client.get(url).status_code, 200, url)
+            self.assertEqual(self.client.get("/ready").status_code, 200)
+            self.assert_upload_result()
 
 
 if __name__ == "__main__":

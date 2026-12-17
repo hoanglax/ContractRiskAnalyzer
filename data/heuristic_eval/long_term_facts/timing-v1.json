@@ -1,0 +1,23 @@
+{
+  "challenges": {
+    "extractor_median_ms": 0.278,
+    "gate_median_ms": 0.179,
+    "pipeline_median_ms": 327.938,
+    "retrieval_median_ms": {
+      "exact_v2": 4.356,
+      "hybrid": 327.525,
+      "taxonomy_only": 0.311
+    }
+  },
+  "model_setup_and_index_ms": 25616.05,
+  "prior": {
+    "extractor_median_ms": 0.189,
+    "gate_median_ms": 0.098,
+    "pipeline_median_ms": 298.415,
+    "retrieval_median_ms": {
+      "exact_v2": 4.412,
+      "hybrid": 298.189,
+      "taxonomy_only": 0.261
+    }
+  }
+}

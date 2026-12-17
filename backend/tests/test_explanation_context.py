@@ -39,6 +39,8 @@ def case(monkeypatch):
     def fake_chat(task, messages, **options):
         assert task == "explain"
         calls.append(messages)
+        if on_dispatch := options.get("on_dispatch"):
+            on_dispatch()
         return LLMResult(json.dumps({"summary": "Nội dung [L1].", "recommendation": "Hỏi lại."}),
                          "stop", {}, "fixture", "fixture")
 
@@ -77,6 +79,7 @@ def test_flag_off_and_flag_on_without_approved_entries(case, monkeypatch, runs_d
         "attempts": [], "warnings": [], "error": None, "findings": findings,
     })
     monkeypatch.setattr(run.m4, "attach", lambda *_: {"items": bases, "warnings": []})
+    monkeypatch.setenv("RUN_TRACE_MODE", "full")
     monkeypatch.delenv(packet_context.FLAG, raising=False)
     if short_flag:
         monkeypatch.setenv(packet_context.SHORT_TERM_FLAG, "1")
@@ -87,7 +90,7 @@ def test_flag_off_and_flag_on_without_approved_entries(case, monkeypatch, runs_d
         return load(**options)
 
     monkeypatch.setattr(packet_context, "load", draft_snapshot)
-    baseline = ex.explain(doc, findings, bases, tax=tax)
+    baseline = ex.explain(doc, findings, bases, tax=tax, verified_citations=True)
     disabled = run.analyze(run.create(b"fixture", "fixture.txt"))
     assert disabled["status"] == "done"
     assert not calls_to_loader
@@ -329,7 +332,11 @@ def test_short_term_rejects_citation_to_omitted_legal_passage(short_term_case, m
     bases[0]["basis"].append(replace(PASSAGE, chunk_id=72, text="oversized " * 2000))
     reply = LLMResult(json.dumps({"summary": "Synthetic [L2].", "recommendation": "Ask."}),
                       "stop", {}, "fixture", "fixture")
-    monkeypatch.setattr(ex.llm, "chat", lambda *_, **__: reply)
+    def simulated_transport(*args, on_dispatch, **kwargs):
+        on_dispatch()
+        return reply
+
+    monkeypatch.setattr(ex.llm, "chat", simulated_transport)
     _, out, trace = make()
     assert trace["packet_sent"]
     assert out["attempts"][0]["context_packet"]["citation_chunks"] == {"L1": 71}
@@ -433,7 +440,70 @@ def test_short_term_requires_configured_context_packet(short_term_case, monkeypa
     assert out["items"][0].explanation.cited == [PASSAGE.label]
 
 
-def test_short_term_trace_is_saved_outside_run_response(short_term_case, monkeypatch, runs_directory):
+def test_short_term_exact_dispatch_envelope_boundary(short_term_case, monkeypatch):
+    make, calls, _ = short_term_case
+    _, _, first = make()
+    full_size = first["full_prompt_bytes"]
+    reserve = 400 + packet_context.SAFETY_MARGIN
+    monkeypatch.setenv(packet_context.WINDOW, str(full_size + reserve))
+    _, _, exact = make()
+    assert exact["packet_sent"]
+    assert exact["full_prompt_bytes"] == exact["prompt_allowance"] == full_size
+
+    monkeypatch.setenv(packet_context.WINDOW, str(full_size + reserve - 1))
+    before = len(calls)
+    _, _, smaller = make()
+    assert not smaller["packet_sent"]
+    assert smaller["fallback_reason"] == "full_prompt_over_budget"
+    for messages in calls[before:]:
+        assert packet_context.message_size(messages) <= smaller["prompt_allowance"]
+
+
+def test_short_term_serialization_failure_falls_back(short_term_case, monkeypatch):
+    make, calls, _ = short_term_case
+    original = ex.llm.json_bytes
+
+    def encode(value):
+        if isinstance(value, list) and value[0]["role"] == "system":
+            raise TypeError("synthetic private serialization error")
+        return original(value)
+
+    monkeypatch.setattr(ex.llm, "json_bytes", encode)
+    _, out, trace = make()
+    assert [message["role"] for message in calls[-1]] == ["user"]
+    assert (trace["fallback_reason"], trace["dispatch_attempted"], trace["packet_sent"]) == ("packet_error", True, False)
+    assert out["items"][0].explanation.cited == [PASSAGE.label]
+    assert "synthetic private serialization error" not in str(out["items"][0].warnings)
+
+
+def test_short_term_forged_reference_never_dispatches(short_term_case, monkeypatch):
+    make, calls, _ = short_term_case
+    original = packet_context.PacketContext.build_short_term
+
+    def forged(self, *args):
+        packet = original(self, *args)
+        contract = tuple(replace(part, text="Fabricated clause") if part.relation == "reference" else part
+                         for part in packet.data.contract)
+        return replace(packet, data=replace(packet.data, contract=contract))
+
+    monkeypatch.setattr(packet_context.PacketContext, "build_short_term", forged)
+    _, _, trace = make()
+    assert not trace["packet_sent"] and trace["fallback_reason"] == "packet_error"
+    assert "Fabricated clause" not in json.dumps(calls)
+
+
+def test_release_rejects_legacy_dispatch_if_config_changes(short_term_case, monkeypatch):
+    make, calls, _ = short_term_case
+    monkeypatch.setenv(packet_context.RELEASE_PROFILE, "1")
+    monkeypatch.setenv(packet_context.WINDOW, "invalid")
+    _, out, trace = make()
+    assert not calls and trace["skip_reason"] == "invalid_packet_configuration"
+    assert not out["items"][0].explanation
+    assert out["items"][0].basis == [PASSAGE]
+
+
+@pytest.mark.parametrize("mode", ["off", "metadata", "full"])
+def test_short_term_trace_is_saved_outside_run_response(short_term_case, monkeypatch, runs_directory, mode):
     make, calls, bases = short_term_case
     doc, _, _ = make()
     risk = Finding("present", "Synthetic risk.", CODE, f"{QUOTE} Xem Điều 4.")
@@ -444,9 +514,22 @@ def test_short_term_trace_is_saved_outside_run_response(short_term_case, monkeyp
         "attempts": [], "warnings": [], "error": None, "findings": findings,
     })
     monkeypatch.setattr(run.m4, "attach", lambda *_: {"items": bases, "warnings": []})
+    monkeypatch.setenv("RUN_TRACE_MODE", mode)
     rid = run.create(b"fixture", "fixture.txt")
     assert run.analyze(rid)["status"] == "done"
-    trace, = json.loads((run.RUNS_DIR / f"{rid}.short-term-context.json").read_text(encoding="utf-8"))
-    assert trace["packet"] == calls[-1][1]["content"]
-    assert trace["packet_sent"]
-    assert "packet" not in run.load(rid)["calls"]["explain"][0]["context_packet"]
+    path = run.RUNS_DIR / f"{rid}.short-term-context.json"
+    if mode == "off":
+        assert not path.exists()
+    else:
+        trace, = json.loads(path.read_text(encoding="utf-8"))
+        assert trace["packet_sent"]
+        assert trace["dispatch_attempted"]
+        assert trace["dispatch_outcome"] == "response"
+        if mode == "full":
+            assert trace["packet"] == calls[-1][1]["content"]
+        else:
+            assert "packet" not in trace
+            assert QUOTE not in path.read_text(encoding="utf-8")
+    attempt = run.load(rid)["calls"]["explain"][0]
+    assert "packet" not in attempt["context_packet"]
+    assert ("raw" in attempt) == (mode == "full")

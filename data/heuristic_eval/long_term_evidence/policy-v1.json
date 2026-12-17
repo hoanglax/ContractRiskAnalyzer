@@ -1,0 +1,223 @@
+{
+  "anchor_minimum": 0.77,
+  "encoder": {
+    "device": "cpu",
+    "dimensions": 768,
+    "files_sha256": {
+      "config.json": "9dab198f24c8c0879e481cf7822005d5ecbceedbacb390ffafa594e28d31bac4",
+      "model.safetensors": "a18a44fad1d0b46ded15928144138cff1135d5cc8233bdd90be5f18822de09a7",
+      "tokenizer.json": "62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626",
+      "tokenizer_config.json": "efb5c0d09722e5fe59a462cd2a9976ee216d55b037597d997cd3fe833216da15"
+    },
+    "kind": "local_multilingual_e5",
+    "max_tokens": 512,
+    "model": "intfloat/multilingual-e5-base",
+    "revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+    "threads": 2,
+    "torch": "2.14.1+cpu",
+    "transformers": "5.20.0"
+  },
+  "evidence_rules": {
+    "annex_conflict": {
+      "all_of": [
+        "original_version_term",
+        "amendment_term",
+        "different_same_field"
+      ],
+      "excludes": [
+        "draft_only"
+      ],
+      "separate_clauses": true
+    },
+    "co_owner_consent": {
+      "all_of": [
+        "shared_title",
+        "lease_signature",
+        "consent_scope_unclear"
+      ],
+      "excludes": [],
+      "separate_clauses": false
+    },
+    "deposit_deductions": {
+      "all_of": [
+        "security_balance",
+        "deduction_item",
+        "charge_discrepancy"
+      ],
+      "excludes": [
+        "separate_rent_credit"
+      ],
+      "separate_clauses": false
+    },
+    "deposit_forfeiture": {
+      "all_of": [
+        "security_forfeiture",
+        "exit_event",
+        "exception_or_trigger"
+      ],
+      "excludes": [],
+      "separate_clauses": false
+    },
+    "deposit_identity": {
+      "all_of": [
+        "security_transfer",
+        "rent_credit",
+        "allocation_ambiguity"
+      ],
+      "excludes": [
+        "distinct_transfers"
+      ],
+      "separate_clauses": false
+    },
+    "deposit_refund_clock": {
+      "all_of": [
+        "refundable_balance",
+        "refund_deadline",
+        "start_condition"
+      ],
+      "excludes": [],
+      "separate_clauses": false
+    },
+    "lessor_identity": {
+      "all_of": [
+        "identified_unit",
+        "signing_role",
+        "authority_gap"
+      ],
+      "excludes": [
+        "authorized_roles_reconciled"
+      ],
+      "separate_clauses": false
+    },
+    "overlapping_remedies": {
+      "all_of": [
+        "breach_event",
+        "remedy_one",
+        "remedy_two",
+        "same_loss_or_offset"
+      ],
+      "excludes": [],
+      "separate_clauses": false
+    },
+    "renewal_vs_exit": {
+      "all_of": [
+        "original_term",
+        "renewal_mechanism",
+        "notice_or_price_conflict"
+      ],
+      "excludes": [],
+      "separate_clauses": true
+    },
+    "rent_increase": {
+      "all_of": [
+        "base_rent",
+        "later_rent",
+        "comparable_period"
+      ],
+      "excludes": [
+        "first_quote_only"
+      ],
+      "separate_clauses": true
+    },
+    "repair_disruption": {
+      "all_of": [
+        "repair_window",
+        "loss_of_use",
+        "rent_or_relief_issue"
+      ],
+      "excludes": [
+        "uninterrupted_use"
+      ],
+      "separate_clauses": false
+    },
+    "repair_reimbursement": {
+      "all_of": [
+        "defect_or_work",
+        "tenant_outlay",
+        "repayment_issue"
+      ],
+      "excludes": [
+        "third_party_pays_only"
+      ],
+      "separate_clauses": false
+    },
+    "return_milestones": {
+      "all_of": [
+        "vacating_event",
+        "tender_or_receipt",
+        "different_effect"
+      ],
+      "excludes": [],
+      "separate_clauses": true
+    },
+    "sublease_scope": {
+      "all_of": [
+        "head_lease",
+        "sublet_grant",
+        "scope_difference"
+      ],
+      "excludes": [
+        "guests_only"
+      ],
+      "separate_clauses": true
+    },
+    "tax_incidence": {
+      "all_of": [
+        "identified_tax",
+        "payer_or_remitter",
+        "allocation_gap"
+      ],
+      "excludes": [],
+      "separate_clauses": false
+    },
+    "termination_notice_clock": {
+      "all_of": [
+        "active_term_exit",
+        "notice_event",
+        "timing_condition"
+      ],
+      "excludes": [
+        "nonrenewal_only"
+      ],
+      "separate_clauses": true
+    },
+    "utility_service_fees": {
+      "all_of": [
+        "fee_item",
+        "billing_basis",
+        "charge_mismatch"
+      ],
+      "excludes": [
+        "ordinary_bill_reconciled"
+      ],
+      "separate_clauses": false
+    },
+    "wear_baseline": {
+      "all_of": [
+        "move_in_condition",
+        "move_out_condition",
+        "damage_charge"
+      ],
+      "excludes": [],
+      "separate_clauses": true
+    }
+  },
+  "fingerprints": {
+    "backend/application/modules/context_packet/models.py": "d09e17d97d113b7c1546086c960fd7507c05961dcc6493935cb2e5047dd82627",
+    "backend/application/modules/explain/packet_context.py": "c00e517f6ae7ec8c1f12a44695247d771e4ff008a35dc543f062ad7e4fb3269b",
+    "backend/application/modules/heuristic_memory/rental_matching.py": "ee65922311032aca0a65e22c4b9867d8590e96c6a9388d05916b7ca2ae629d20",
+    "backend/application/modules/heuristic_memory/retriever.py": "7d26df0e299a4dc37e8acbec20553e3609c9ba9ca98bd5bfd2a0a830d0f59bbe",
+    "data/heuristic_eval/long_term_evidence/development-v1.json": "786ea4f2a87be4013c5b0d2d7a8e6d14505f01dab401b0d60e50e2e129ba884f",
+    "data/heuristic_eval/long_term_evidence/development_cases.py": "45771405fab6c45e2fd1bb19a6a89ae6cc590f72d05c8a8337f7d9a3b70ba074",
+    "data/heuristic_eval/long_term_evidence/evidence_gate.py": "09f55a48d4c0e261c43acb72bda1c29948bc5c3bca502e8f78b95bc48b0e3d2e",
+    "data/heuristic_eval/long_term_evidence/experiment.py": "b15a03e8abce6fd74a8d566f51c78542ffca02ce8ab7352080e3410258db1cdd",
+    "data/heuristic_eval/long_term_semantic/cohort-v1.json": "4e1acb5c7986bb90e78162115f0efcee17d5e7cf98a9561c7d3bcc68bebab771",
+    "data/heuristic_eval/long_term_semantic/semantic_experiment.py": "0414943c65c1cfe76771aca038c69dde7c890adae8744a8e4d4fede73b9818fb",
+    "data/heuristics/vn_residential_rental.json": "110a3d323211c9e7d1031ad216669c0350b057b7a73ee6a62766a018c23f7884",
+    "data/taxonomy/taxonomy.json": "0800de52f5f06c15b95640e8f6270d2f518d6cf891a4e4b7e19c5eb80f0b33d6"
+  },
+  "guidance_bytes": 2000,
+  "message_bytes": 11744,
+  "slots": 2,
+  "version": "long-term-evidence-gate-v1"
+}

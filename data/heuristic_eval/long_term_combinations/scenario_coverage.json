@@ -1,0 +1,2593 @@
+{
+  "cut_at": 3,
+  "independent_oracle": {
+    "review_sheet_rows": 50,
+    "reviewed": 0,
+    "scored": false
+  },
+  "cohorts": {
+    "e4_development": {
+      "cases": [
+        {
+          "case_id": "E42-001",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "deposit_identity"
+          ],
+          "exact_v2": [
+            "deposit_identity"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-002",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-003",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-004",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "deposit_identity"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "deposit_identity"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-005",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "deposit_identity"
+          ],
+          "exact_v2": [
+            "deposit_identity"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-006",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "deposit_identity"
+          ],
+          "exact_v2": [
+            "deposit_identity"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-007",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-008",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "deposit_refund_clock"
+          ],
+          "exact_v2": [
+            "deposit_refund_clock"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-009",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-010",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-011",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "deposit_refund_clock"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "deposit_refund_clock"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-012",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "deposit_refund_clock"
+          ],
+          "exact_v2": [
+            "deposit_refund_clock"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-013",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "deposit_refund_clock"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "deposit_refund_clock"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-014",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-015",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "deposit_deductions"
+          ],
+          "exact_v2": [
+            "deposit_deductions"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-016",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-017",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-018",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [
+            "deposit_deductions"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-019",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "deposit_deductions"
+          ],
+          "exact_v2": [
+            "deposit_deductions"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-020",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "deposit_deductions"
+          ],
+          "exact_v2": [
+            "deposit_deductions"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-021",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-022",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "deposit_forfeiture"
+          ],
+          "exact_v2": [
+            "deposit_forfeiture"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-023",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-024",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-025",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "deposit_forfeiture"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "deposit_forfeiture"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-026",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "deposit_forfeiture"
+          ],
+          "exact_v2": [
+            "deposit_forfeiture"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-027",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "deposit_forfeiture"
+          ],
+          "exact_v2": [
+            "deposit_forfeiture"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-028",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-029",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "termination_notice_clock"
+          ],
+          "exact_v2": [
+            "termination_notice_clock"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-030",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-031",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-032",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "termination_notice_clock"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "termination_notice_clock"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-033",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "termination_notice_clock"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "termination_notice_clock"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-034",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "termination_notice_clock"
+          ],
+          "exact_v2": [
+            "termination_notice_clock"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-035",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-036",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "renewal_vs_exit"
+          ],
+          "exact_v2": [
+            "renewal_vs_exit"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-037",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-038",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [
+            "renewal_vs_exit"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-039",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "renewal_vs_exit"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "renewal_vs_exit"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-040",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "renewal_vs_exit"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "renewal_vs_exit"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-041",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "renewal_vs_exit"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "renewal_vs_exit"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-042",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-043",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "lessor_identity"
+          ],
+          "exact_v2": [
+            "lessor_identity"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-044",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-045",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [
+            "lessor_identity"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-046",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [
+            "lessor_identity"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-047",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "lessor_identity"
+          ],
+          "exact_v2": [
+            "lessor_identity"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-048",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "lessor_identity"
+          ],
+          "exact_v2": [
+            "lessor_identity"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-049",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-050",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "co_owner_consent"
+          ],
+          "exact_v2": [
+            "co_owner_consent"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-051",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-052",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-053",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "co_owner_consent"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "co_owner_consent"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-054",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "co_owner_consent"
+          ],
+          "exact_v2": [
+            "co_owner_consent"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-055",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "co_owner_consent"
+          ],
+          "exact_v2": [
+            "co_owner_consent"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-056",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-057",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "sublease_scope"
+          ],
+          "exact_v2": [
+            "sublease_scope"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-058",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-059",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [
+            "sublease_scope"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-060",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "sublease_scope"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "sublease_scope"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-061",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "sublease_scope"
+          ],
+          "exact_v2": [
+            "sublease_scope"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-062",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "sublease_scope"
+          ],
+          "exact_v2": [
+            "sublease_scope"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-063",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-064",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "wear_baseline"
+          ],
+          "exact_v2": [
+            "wear_baseline"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-065",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-066",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [
+            "wear_baseline"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-067",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "wear_baseline"
+          ],
+          "exact_v2": [
+            "return_milestones"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "wear_baseline"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-068",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "wear_baseline"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "wear_baseline"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-069",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "wear_baseline"
+          ],
+          "exact_v2": [
+            "return_milestones",
+            "wear_baseline"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-070",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-071",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "repair_reimbursement"
+          ],
+          "exact_v2": [
+            "repair_reimbursement"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-072",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-073",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [
+            "repair_reimbursement"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-074",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "repair_reimbursement"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "repair_reimbursement"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-075",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "repair_reimbursement"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "repair_reimbursement"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-076",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "repair_reimbursement"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "repair_reimbursement"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-077",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-078",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "repair_disruption"
+          ],
+          "exact_v2": [
+            "repair_disruption"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-079",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-080",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [
+            "repair_disruption"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-081",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [
+            "repair_disruption"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-082",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "repair_disruption"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "repair_disruption"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-083",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "repair_disruption"
+          ],
+          "exact_v2": [
+            "repair_disruption"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-084",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-085",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "rent_increase"
+          ],
+          "exact_v2": [
+            "rent_increase"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-086",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-087",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-088",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "rent_increase"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "rent_increase"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-089",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "rent_increase"
+          ],
+          "exact_v2": [
+            "annex_conflict",
+            "rent_increase"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-090",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "rent_increase"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "rent_increase"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-091",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-092",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "utility_service_fees"
+          ],
+          "exact_v2": [
+            "utility_service_fees"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-093",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-094",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [
+            "utility_service_fees"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-095",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "utility_service_fees"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "utility_service_fees"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-096",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "utility_service_fees"
+          ],
+          "exact_v2": [
+            "utility_service_fees"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-097",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "utility_service_fees"
+          ],
+          "exact_v2": [
+            "utility_service_fees"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-098",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-099",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "tax_incidence"
+          ],
+          "exact_v2": [
+            "tax_incidence"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-100",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [
+            "tax_incidence"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-101",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [
+            "tax_incidence"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-102",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [
+            "tax_incidence"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-103",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "tax_incidence"
+          ],
+          "exact_v2": [
+            "tax_incidence"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-104",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "tax_incidence"
+          ],
+          "exact_v2": [
+            "tax_incidence"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-105",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-106",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "overlapping_remedies"
+          ],
+          "exact_v2": [
+            "overlapping_remedies"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-107",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-108",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [
+            "overlapping_remedies"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-109",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [
+            "deposit_deductions",
+            "overlapping_remedies"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-110",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "overlapping_remedies"
+          ],
+          "exact_v2": [
+            "overlapping_remedies"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-111",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "overlapping_remedies"
+          ],
+          "exact_v2": [
+            "overlapping_remedies"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-112",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-113",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "return_milestones"
+          ],
+          "exact_v2": [
+            "return_milestones"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-114",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-115",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-116",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "return_milestones"
+          ],
+          "exact_v2": [
+            "return_milestones"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-117",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "return_milestones"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "return_milestones"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-118",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "return_milestones"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "return_milestones"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-119",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-120",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "annex_conflict"
+          ],
+          "exact_v2": [
+            "annex_conflict"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-121",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-122",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-123",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-124",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "annex_conflict"
+          ],
+          "exact_v2": [
+            "utility_service_fees"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "annex_conflict"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-125",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [
+            "annex_conflict"
+          ],
+          "exact_v2": [
+            "annex_conflict"
+          ],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "E42-126",
+          "label_origin": "development labels",
+          "assumed_codes": [],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        }
+      ],
+      "scores": {
+        "exact_v2": {
+          "tp": 43,
+          "fp": 20,
+          "fn": 23,
+          "correct_empty": 45
+        },
+        "taxonomy_only": null,
+        "approved_only": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 66,
+          "correct_empty": 60
+        }
+      }
+    },
+    "e6_ai_prereview": {
+      "cases": [
+        {
+          "case_id": "GV1-003",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "B-DEP-04"
+          ],
+          "reference_ids": [
+            "deposit_refund_clock"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "annex_conflict",
+            "deposit_identity",
+            "deposit_refund_clock"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "deposit_refund_clock"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-005",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "B-DEP-02"
+          ],
+          "reference_ids": [
+            "deposit_deductions"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "deposit_deductions"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "deposit_deductions"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-006",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "A-DEP-02"
+          ],
+          "reference_ids": [
+            "deposit_deductions"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "deposit_deductions"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "deposit_deductions"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-007",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "B-DEP-03"
+          ],
+          "reference_ids": [
+            "deposit_forfeiture"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "deposit_forfeiture",
+            "overlapping_remedies"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "deposit_forfeiture"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-008",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "B-DEP-03"
+          ],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "deposit_forfeiture",
+            "overlapping_remedies"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-010",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "B-TRM-03"
+          ],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "termination_notice_clock"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-011",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "A-TRM-03",
+            "B-TRM-04"
+          ],
+          "reference_ids": [
+            "renewal_vs_exit"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "renewal_vs_exit",
+            "annex_conflict"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "renewal_vs_exit"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-013",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "B-AUT-05",
+            "B-AUT-01"
+          ],
+          "reference_ids": [
+            "lessor_identity"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "lessor_identity",
+            "sublease_scope"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "lessor_identity"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-014",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "B-AUT-05"
+          ],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "lessor_identity"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-015",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "A-AUT-02",
+            "B-AUT-02"
+          ],
+          "reference_ids": [
+            "co_owner_consent"
+          ],
+          "exact_v2": [
+            "co_owner_consent"
+          ],
+          "taxonomy_only": [
+            "co_owner_consent"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-016",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "B-AUT-02"
+          ],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "co_owner_consent"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-017",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "B-AUT-01"
+          ],
+          "reference_ids": [
+            "sublease_scope"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "lessor_identity",
+            "sublease_scope"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "sublease_scope"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-018",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "A-AUT-01"
+          ],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "lessor_identity",
+            "sublease_scope"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-019",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "B-TRM-05",
+            "B-DEP-02"
+          ],
+          "reference_ids": [
+            "wear_baseline",
+            "deposit_deductions"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "deposit_deductions",
+            "wear_baseline"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "deposit_deductions",
+            "wear_baseline"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-020",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "B-MNT-01"
+          ],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "wear_baseline"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-021",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "B-MNT-04"
+          ],
+          "reference_ids": [
+            "repair_reimbursement"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "repair_reimbursement"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "repair_reimbursement"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-022",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "A-MNT-03"
+          ],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "repair_reimbursement"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-023",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "B-MNT-03",
+            "A-MNT-05"
+          ],
+          "reference_ids": [
+            "repair_disruption"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "repair_disruption"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "repair_disruption"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-024",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "B-MNT-03"
+          ],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "repair_disruption"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-026",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "B-DEP-05"
+          ],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "rent_increase"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-027",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "B-DEP-07"
+          ],
+          "reference_ids": [
+            "utility_service_fees"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "utility_service_fees"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "utility_service_fees"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-028",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "A-DEP-07"
+          ],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "utility_service_fees"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-030",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "A-TAX-05"
+          ],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "tax_incidence"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-032",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "B-PEN-03"
+          ],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "overlapping_remedies"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-033",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "B-TRM-06",
+            "B-PEN-05"
+          ],
+          "reference_ids": [
+            "return_milestones"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "return_milestones"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "return_milestones"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-034",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "A-TRM-05"
+          ],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "return_milestones"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-037",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "B-DEP-08"
+          ],
+          "reference_ids": [
+            "deposit_identity"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "annex_conflict",
+            "deposit_identity",
+            "utility_service_fees"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "deposit_identity"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-038",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "A-DEP-04"
+          ],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "deposit_refund_clock"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-040",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "A-DEP-03"
+          ],
+          "reference_ids": [
+            "deposit_forfeiture"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "deposit_forfeiture"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "deposit_forfeiture"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-042",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "A-TRM-03"
+          ],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "renewal_vs_exit"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-043",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "B-AUT-05"
+          ],
+          "reference_ids": [
+            "lessor_identity"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "lessor_identity"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "lessor_identity"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-044",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "B-AUT-02"
+          ],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "co_owner_consent"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-045",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "A-AUT-01"
+          ],
+          "reference_ids": [
+            "sublease_scope"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "lessor_identity",
+            "sublease_scope"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "sublease_scope"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-046",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "B-PEN-02"
+          ],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "wear_baseline"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-047",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "B-MNT-04"
+          ],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "repair_reimbursement"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-048",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "B-MNT-03"
+          ],
+          "reference_ids": [
+            "repair_disruption"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "repair_disruption"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "repair_disruption"
+          ],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-049",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "B-TAX-03"
+          ],
+          "reference_ids": [],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "tax_incidence"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [],
+          "cutoff_misses": []
+        },
+        {
+          "case_id": "GV1-050",
+          "label_origin": "AI pre-review",
+          "assumed_codes": [
+            "A-TRM-05"
+          ],
+          "reference_ids": [
+            "return_milestones"
+          ],
+          "exact_v2": [],
+          "taxonomy_only": [
+            "return_milestones"
+          ],
+          "approved_only": [],
+          "lexical_admission_misses": [
+            "return_milestones"
+          ],
+          "cutoff_misses": []
+        }
+      ],
+      "scores": {
+        "exact_v2": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 19,
+          "correct_empty": 19
+        },
+        "taxonomy_only": {
+          "tp": 20,
+          "fp": 30,
+          "fn": 0,
+          "correct_empty": 0
+        },
+        "approved_only": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 20,
+          "correct_empty": 19
+        }
+      }
+    }
+  },
+  "e6_1_failure_causes": {
+    "no_positive_trigger_group": 15,
+    "some_trigger_groups_missing_everywhere": 4
+  },
+  "e4_3_frozen_clause_at_3": {
+    "A": {
+      "scenarios": 126,
+      "expected_empty": 60,
+      "correct_empty": 45,
+      "false_positives": 20,
+      "false_negatives": 23,
+      "precision": 0.6904761904761905,
+      "recall": 0.6984126984126984,
+      "hit": 0.6984126984126984,
+      "selected_ids": 63,
+      "eligible_ids": 63,
+      "omitted_ids": 0,
+      "excluded_ids": 13,
+      "passage_veto_ids": 13,
+      "unmatched_ids": 2192
+    },
+    "B": {
+      "scenarios": 126,
+      "expected_empty": 60,
+      "correct_empty": 42,
+      "false_positives": 23,
+      "false_negatives": 16,
+      "precision": 0.7222222222222222,
+      "recall": 0.7301587301587301,
+      "hit": 0.7301587301587301,
+      "selected_ids": 73,
+      "eligible_ids": 73,
+      "omitted_ids": 0,
+      "excluded_ids": 9,
+      "passage_veto_ids": 9,
+      "unmatched_ids": 2186
+    },
+    "C": {
+      "scenarios": 126,
+      "expected_empty": 60,
+      "correct_empty": 45,
+      "false_positives": 20,
+      "false_negatives": 21,
+      "precision": 0.7063492063492064,
+      "recall": 0.7142857142857143,
+      "hit": 0.7142857142857143,
+      "selected_ids": 65,
+      "eligible_ids": 65,
+      "omitted_ids": 0,
+      "excluded_ids": 13,
+      "passage_veto_ids": 13,
+      "unmatched_ids": 2190
+    }
+  },
+  "probes": [
+    {
+      "id": "receipt-and-refund",
+      "assumed_risk_code": "B-DEP-04",
+      "clause_texts": [
+        "Bên thuê đặt cọc và trả trước tiền thuê. Bên A hoàn cọc trong 7 ngày kể từ khi ký biên bản trả nhà.",
+        "Khi bàn giao, bên thuê giao chìa khóa và hai bên ký biên bản."
+      ],
+      "approved_packed": [],
+      "lexical_ids": [
+        "deposit_identity",
+        "deposit_refund_clock",
+        "return_milestones"
+      ],
+      "lexical_mask": 65539,
+      "taxonomy_only": [
+        "annex_conflict",
+        "deposit_identity",
+        "deposit_refund_clock"
+      ],
+      "taxonomy_mask": 131075,
+      "full_pool_packed": [
+        "deposit_identity",
+        "deposit_refund_clock"
+      ],
+      "full_pool_diagnostics": [
+        "guidance_outside_item_scope",
+        "missing_legal_evidence"
+      ],
+      "base_prompt_bytes": 2341,
+      "full_pool_prompt_bytes": 3847,
+      "packable_masks": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "notice-and-return",
+      "assumed_risk_code": "B-TRM-06",
+      "clause_texts": [
+        "Khi chấm dứt hợp đồng, bên thuê báo trước 30 ngày và bàn giao chìa khóa theo biên bản.",
+        "Điều khoản hoàn cọc quy định trả lại tiền cọc sau khi ký biên bản."
+      ],
+      "approved_packed": [],
+      "lexical_ids": [
+        "return_milestones",
+        "termination_notice_clock",
+        "deposit_refund_clock"
+      ],
+      "lexical_mask": 65554,
+      "taxonomy_only": [
+        "return_milestones"
+      ],
+      "taxonomy_mask": 65536,
+      "full_pool_packed": [
+        "return_milestones",
+        "termination_notice_clock"
+      ],
+      "full_pool_diagnostics": [
+        "guidance_outside_item_scope",
+        "missing_legal_evidence"
+      ],
+      "base_prompt_bytes": 2333,
+      "full_pool_prompt_bytes": 3903,
+      "packable_masks": [
+        0,
+        16,
+        65536,
+        65552
+      ]
+    },
+    {
+      "id": "fees-and-deductions",
+      "assumed_risk_code": "B-DEP-02",
+      "clause_texts": [
+        "Bên A khấu trừ tiền cọc để trả tiền điện theo chỉ số công tơ và phí quản lý theo hóa đơn.",
+        "Bảng quyết toán ghi số dư sau khi trừ hóa đơn và chi phí sửa cửa."
+      ],
+      "approved_packed": [],
+      "lexical_ids": [
+        "deposit_deductions",
+        "utility_service_fees"
+      ],
+      "lexical_mask": 8196,
+      "taxonomy_only": [
+        "deposit_deductions"
+      ],
+      "taxonomy_mask": 4,
+      "full_pool_packed": [
+        "deposit_deductions",
+        "utility_service_fees"
+      ],
+      "full_pool_diagnostics": [
+        "missing_legal_evidence"
+      ],
+      "base_prompt_bytes": 2343,
+      "full_pool_prompt_bytes": 3887,
+      "packable_masks": [
+        0,
+        4,
+        8192,
+        8196
+      ]
+    },
+    {
+      "id": "unrelated-anchor",
+      "assumed_risk_code": "B-DEP-04",
+      "clause_texts": [
+        "Bên thuê được nuôi một con mèo trong căn hộ."
+      ],
+      "approved_packed": [],
+      "lexical_ids": [],
+      "lexical_mask": 0,
+      "taxonomy_only": [
+        "annex_conflict",
+        "deposit_identity",
+        "deposit_refund_clock"
+      ],
+      "taxonomy_mask": 131075,
+      "full_pool_packed": [],
+      "full_pool_diagnostics": [
+        "missing_legal_evidence",
+        "no_guidance_packed"
+      ],
+      "base_prompt_bytes": 2038,
+      "full_pool_prompt_bytes": 2038,
+      "packable_masks": [
+        0
+      ]
+    }
+  ]
+}

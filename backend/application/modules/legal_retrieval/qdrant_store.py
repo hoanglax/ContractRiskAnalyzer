@@ -15,6 +15,7 @@ import json
 import re
 import shutil
 import sqlite3
+from contextlib import closing
 from functools import lru_cache
 from pathlib import Path
 
@@ -48,10 +49,10 @@ def index(tag: str, db_path: Path = DEFAULT_DB, path: Path = QDRANT_DIR, cache: 
     mat = np.load(cache / f"vec_{tag}.npy")
     meta_file = cache / f"vec_{tag}.json"
     meta = json.loads(meta_file.read_text(encoding="utf-8")) if meta_file.exists() else {}
-    con = sqlite3.connect(db_path)
-    check_kb(tag, meta, con, len(mat))
-    laws = [r[0] for r in con.execute(
-        "SELECT a.law FROM chunks c JOIN articles a ON a.id = c.article_id ORDER BY c.id")]
+    with closing(sqlite3.connect(db_path)) as con:
+        check_kb(tag, meta, con, len(mat))
+        laws = [r[0] for r in con.execute(
+            "SELECT a.law FROM chunks c JOIN articles a ON a.id = c.article_id ORDER BY c.id")]
     cl, name = client(path), collection(tag)
     if cl.collection_exists(name):
         cl.delete_collection(name)

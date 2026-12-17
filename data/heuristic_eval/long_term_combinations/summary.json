@@ -1,0 +1,979 @@
+{
+  "total_subsets": 262144,
+  "totals": {
+    "total": 262144,
+    "valid_capacity": 172,
+    "invalid_capacity": 261972,
+    "over_count": 261972,
+    "over_guidance": 261156,
+    "over_prompt": 3150,
+    "production_approved": 1
+  },
+  "by_size": {
+    "0": {
+      "total": 1,
+      "valid_capacity": 1,
+      "invalid_capacity": 0,
+      "over_count": 0,
+      "over_guidance": 0,
+      "over_prompt": 0,
+      "production_approved": 1
+    },
+    "1": {
+      "total": 18,
+      "valid_capacity": 18,
+      "invalid_capacity": 0,
+      "over_count": 0,
+      "over_guidance": 0,
+      "over_prompt": 0,
+      "production_approved": 0
+    },
+    "2": {
+      "total": 153,
+      "valid_capacity": 153,
+      "invalid_capacity": 0,
+      "over_count": 0,
+      "over_guidance": 0,
+      "over_prompt": 0,
+      "production_approved": 0
+    },
+    "3": {
+      "total": 816,
+      "valid_capacity": 0,
+      "invalid_capacity": 816,
+      "over_count": 816,
+      "over_guidance": 0,
+      "over_prompt": 0,
+      "production_approved": 0
+    },
+    "4": {
+      "total": 3060,
+      "valid_capacity": 0,
+      "invalid_capacity": 3060,
+      "over_count": 3060,
+      "over_guidance": 3060,
+      "over_prompt": 0,
+      "production_approved": 0
+    },
+    "5": {
+      "total": 8568,
+      "valid_capacity": 0,
+      "invalid_capacity": 8568,
+      "over_count": 8568,
+      "over_guidance": 8568,
+      "over_prompt": 0,
+      "production_approved": 0
+    },
+    "6": {
+      "total": 18564,
+      "valid_capacity": 0,
+      "invalid_capacity": 18564,
+      "over_count": 18564,
+      "over_guidance": 18564,
+      "over_prompt": 0,
+      "production_approved": 0
+    },
+    "7": {
+      "total": 31824,
+      "valid_capacity": 0,
+      "invalid_capacity": 31824,
+      "over_count": 31824,
+      "over_guidance": 31824,
+      "over_prompt": 0,
+      "production_approved": 0
+    },
+    "8": {
+      "total": 43758,
+      "valid_capacity": 0,
+      "invalid_capacity": 43758,
+      "over_count": 43758,
+      "over_guidance": 43758,
+      "over_prompt": 0,
+      "production_approved": 0
+    },
+    "9": {
+      "total": 48620,
+      "valid_capacity": 0,
+      "invalid_capacity": 48620,
+      "over_count": 48620,
+      "over_guidance": 48620,
+      "over_prompt": 0,
+      "production_approved": 0
+    },
+    "10": {
+      "total": 43758,
+      "valid_capacity": 0,
+      "invalid_capacity": 43758,
+      "over_count": 43758,
+      "over_guidance": 43758,
+      "over_prompt": 0,
+      "production_approved": 0
+    },
+    "11": {
+      "total": 31824,
+      "valid_capacity": 0,
+      "invalid_capacity": 31824,
+      "over_count": 31824,
+      "over_guidance": 31824,
+      "over_prompt": 0,
+      "production_approved": 0
+    },
+    "12": {
+      "total": 18564,
+      "valid_capacity": 0,
+      "invalid_capacity": 18564,
+      "over_count": 18564,
+      "over_guidance": 18564,
+      "over_prompt": 0,
+      "production_approved": 0
+    },
+    "13": {
+      "total": 8568,
+      "valid_capacity": 0,
+      "invalid_capacity": 8568,
+      "over_count": 8568,
+      "over_guidance": 8568,
+      "over_prompt": 0,
+      "production_approved": 0
+    },
+    "14": {
+      "total": 3060,
+      "valid_capacity": 0,
+      "invalid_capacity": 3060,
+      "over_count": 3060,
+      "over_guidance": 3060,
+      "over_prompt": 2162,
+      "production_approved": 0
+    },
+    "15": {
+      "total": 816,
+      "valid_capacity": 0,
+      "invalid_capacity": 816,
+      "over_count": 816,
+      "over_guidance": 816,
+      "over_prompt": 816,
+      "production_approved": 0
+    },
+    "16": {
+      "total": 153,
+      "valid_capacity": 0,
+      "invalid_capacity": 153,
+      "over_count": 153,
+      "over_guidance": 153,
+      "over_prompt": 153,
+      "production_approved": 0
+    },
+    "17": {
+      "total": 18,
+      "valid_capacity": 0,
+      "invalid_capacity": 18,
+      "over_count": 18,
+      "over_guidance": 18,
+      "over_prompt": 18,
+      "production_approved": 0
+    },
+    "18": {
+      "total": 1,
+      "valid_capacity": 0,
+      "invalid_capacity": 1,
+      "over_count": 1,
+      "over_guidance": 1,
+      "over_prompt": 1,
+      "production_approved": 0
+    }
+  },
+  "coverage_histogram": [
+    {
+      "codes": 0,
+      "groups": 0,
+      "subsets": 1
+    },
+    {
+      "codes": 2,
+      "groups": 1,
+      "subsets": 9
+    },
+    {
+      "codes": 3,
+      "groups": 1,
+      "subsets": 5
+    },
+    {
+      "codes": 3,
+      "groups": 2,
+      "subsets": 6
+    },
+    {
+      "codes": 3,
+      "groups": 3,
+      "subsets": 1
+    },
+    {
+      "codes": 4,
+      "groups": 1,
+      "subsets": 8
+    },
+    {
+      "codes": 4,
+      "groups": 2,
+      "subsets": 33
+    },
+    {
+      "codes": 5,
+      "groups": 1,
+      "subsets": 8
+    },
+    {
+      "codes": 5,
+      "groups": 2,
+      "subsets": 52
+    },
+    {
+      "codes": 5,
+      "groups": 3,
+      "subsets": 35
+    },
+    {
+      "codes": 5,
+      "groups": 4,
+      "subsets": 6
+    },
+    {
+      "codes": 6,
+      "groups": 1,
+      "subsets": 4
+    },
+    {
+      "codes": 6,
+      "groups": 2,
+      "subsets": 72
+    },
+    {
+      "codes": 6,
+      "groups": 3,
+      "subsets": 92
+    },
+    {
+      "codes": 6,
+      "groups": 4,
+      "subsets": 11
+    },
+    {
+      "codes": 7,
+      "groups": 1,
+      "subsets": 6
+    },
+    {
+      "codes": 7,
+      "groups": 2,
+      "subsets": 102
+    },
+    {
+      "codes": 7,
+      "groups": 3,
+      "subsets": 215
+    },
+    {
+      "codes": 7,
+      "groups": 4,
+      "subsets": 88
+    },
+    {
+      "codes": 7,
+      "groups": 5,
+      "subsets": 8
+    },
+    {
+      "codes": 8,
+      "groups": 1,
+      "subsets": 1
+    },
+    {
+      "codes": 8,
+      "groups": 2,
+      "subsets": 87
+    },
+    {
+      "codes": 8,
+      "groups": 3,
+      "subsets": 351
+    },
+    {
+      "codes": 8,
+      "groups": 4,
+      "subsets": 241
+    },
+    {
+      "codes": 8,
+      "groups": 5,
+      "subsets": 30
+    },
+    {
+      "codes": 9,
+      "groups": 1,
+      "subsets": 2
+    },
+    {
+      "codes": 9,
+      "groups": 2,
+      "subsets": 101
+    },
+    {
+      "codes": 9,
+      "groups": 3,
+      "subsets": 510
+    },
+    {
+      "codes": 9,
+      "groups": 4,
+      "subsets": 539
+    },
+    {
+      "codes": 9,
+      "groups": 5,
+      "subsets": 112
+    },
+    {
+      "codes": 10,
+      "groups": 2,
+      "subsets": 70
+    },
+    {
+      "codes": 10,
+      "groups": 3,
+      "subsets": 629
+    },
+    {
+      "codes": 10,
+      "groups": 4,
+      "subsets": 1071
+    },
+    {
+      "codes": 10,
+      "groups": 5,
+      "subsets": 358
+    },
+    {
+      "codes": 10,
+      "groups": 6,
+      "subsets": 8
+    },
+    {
+      "codes": 11,
+      "groups": 2,
+      "subsets": 52
+    },
+    {
+      "codes": 11,
+      "groups": 3,
+      "subsets": 682
+    },
+    {
+      "codes": 11,
+      "groups": 4,
+      "subsets": 1645
+    },
+    {
+      "codes": 11,
+      "groups": 5,
+      "subsets": 799
+    },
+    {
+      "codes": 11,
+      "groups": 6,
+      "subsets": 24
+    },
+    {
+      "codes": 12,
+      "groups": 2,
+      "subsets": 40
+    },
+    {
+      "codes": 12,
+      "groups": 3,
+      "subsets": 670
+    },
+    {
+      "codes": 12,
+      "groups": 4,
+      "subsets": 2422
+    },
+    {
+      "codes": 12,
+      "groups": 5,
+      "subsets": 1683
+    },
+    {
+      "codes": 12,
+      "groups": 6,
+      "subsets": 102
+    },
+    {
+      "codes": 13,
+      "groups": 2,
+      "subsets": 12
+    },
+    {
+      "codes": 13,
+      "groups": 3,
+      "subsets": 558
+    },
+    {
+      "codes": 13,
+      "groups": 4,
+      "subsets": 3017
+    },
+    {
+      "codes": 13,
+      "groups": 5,
+      "subsets": 2975
+    },
+    {
+      "codes": 13,
+      "groups": 6,
+      "subsets": 270
+    },
+    {
+      "codes": 14,
+      "groups": 2,
+      "subsets": 14
+    },
+    {
+      "codes": 14,
+      "groups": 3,
+      "subsets": 459
+    },
+    {
+      "codes": 14,
+      "groups": 4,
+      "subsets": 3459
+    },
+    {
+      "codes": 14,
+      "groups": 5,
+      "subsets": 4686
+    },
+    {
+      "codes": 14,
+      "groups": 6,
+      "subsets": 593
+    },
+    {
+      "codes": 15,
+      "groups": 2,
+      "subsets": 1
+    },
+    {
+      "codes": 15,
+      "groups": 3,
+      "subsets": 299
+    },
+    {
+      "codes": 15,
+      "groups": 4,
+      "subsets": 3641
+    },
+    {
+      "codes": 15,
+      "groups": 5,
+      "subsets": 6831
+    },
+    {
+      "codes": 15,
+      "groups": 6,
+      "subsets": 1230
+    },
+    {
+      "codes": 16,
+      "groups": 2,
+      "subsets": 2
+    },
+    {
+      "codes": 16,
+      "groups": 3,
+      "subsets": 199
+    },
+    {
+      "codes": 16,
+      "groups": 4,
+      "subsets": 3440
+    },
+    {
+      "codes": 16,
+      "groups": 5,
+      "subsets": 8847
+    },
+    {
+      "codes": 16,
+      "groups": 6,
+      "subsets": 2086
+    },
+    {
+      "codes": 17,
+      "groups": 3,
+      "subsets": 115
+    },
+    {
+      "codes": 17,
+      "groups": 4,
+      "subsets": 3100
+    },
+    {
+      "codes": 17,
+      "groups": 5,
+      "subsets": 10829
+    },
+    {
+      "codes": 17,
+      "groups": 6,
+      "subsets": 3349
+    },
+    {
+      "codes": 18,
+      "groups": 3,
+      "subsets": 48
+    },
+    {
+      "codes": 18,
+      "groups": 4,
+      "subsets": 2529
+    },
+    {
+      "codes": 18,
+      "groups": 5,
+      "subsets": 12134
+    },
+    {
+      "codes": 18,
+      "groups": 6,
+      "subsets": 4851
+    },
+    {
+      "codes": 19,
+      "groups": 3,
+      "subsets": 31
+    },
+    {
+      "codes": 19,
+      "groups": 4,
+      "subsets": 1976
+    },
+    {
+      "codes": 19,
+      "groups": 5,
+      "subsets": 12763
+    },
+    {
+      "codes": 19,
+      "groups": 6,
+      "subsets": 6365
+    },
+    {
+      "codes": 20,
+      "groups": 3,
+      "subsets": 4
+    },
+    {
+      "codes": 20,
+      "groups": 4,
+      "subsets": 1433
+    },
+    {
+      "codes": 20,
+      "groups": 5,
+      "subsets": 12671
+    },
+    {
+      "codes": 20,
+      "groups": 6,
+      "subsets": 7973
+    },
+    {
+      "codes": 21,
+      "groups": 3,
+      "subsets": 4
+    },
+    {
+      "codes": 21,
+      "groups": 4,
+      "subsets": 984
+    },
+    {
+      "codes": 21,
+      "groups": 5,
+      "subsets": 11727
+    },
+    {
+      "codes": 21,
+      "groups": 6,
+      "subsets": 9066
+    },
+    {
+      "codes": 22,
+      "groups": 4,
+      "subsets": 645
+    },
+    {
+      "codes": 22,
+      "groups": 5,
+      "subsets": 10395
+    },
+    {
+      "codes": 22,
+      "groups": 6,
+      "subsets": 9817
+    },
+    {
+      "codes": 23,
+      "groups": 4,
+      "subsets": 389
+    },
+    {
+      "codes": 23,
+      "groups": 5,
+      "subsets": 8607
+    },
+    {
+      "codes": 23,
+      "groups": 6,
+      "subsets": 9979
+    },
+    {
+      "codes": 24,
+      "groups": 4,
+      "subsets": 234
+    },
+    {
+      "codes": 24,
+      "groups": 5,
+      "subsets": 6801
+    },
+    {
+      "codes": 24,
+      "groups": 6,
+      "subsets": 9459
+    },
+    {
+      "codes": 25,
+      "groups": 4,
+      "subsets": 122
+    },
+    {
+      "codes": 25,
+      "groups": 5,
+      "subsets": 5058
+    },
+    {
+      "codes": 25,
+      "groups": 6,
+      "subsets": 8606
+    },
+    {
+      "codes": 26,
+      "groups": 4,
+      "subsets": 63
+    },
+    {
+      "codes": 26,
+      "groups": 5,
+      "subsets": 3534
+    },
+    {
+      "codes": 26,
+      "groups": 6,
+      "subsets": 7275
+    },
+    {
+      "codes": 27,
+      "groups": 4,
+      "subsets": 29
+    },
+    {
+      "codes": 27,
+      "groups": 5,
+      "subsets": 2339
+    },
+    {
+      "codes": 27,
+      "groups": 6,
+      "subsets": 5864
+    },
+    {
+      "codes": 28,
+      "groups": 4,
+      "subsets": 9
+    },
+    {
+      "codes": 28,
+      "groups": 5,
+      "subsets": 1416
+    },
+    {
+      "codes": 28,
+      "groups": 6,
+      "subsets": 4442
+    },
+    {
+      "codes": 29,
+      "groups": 4,
+      "subsets": 4
+    },
+    {
+      "codes": 29,
+      "groups": 5,
+      "subsets": 813
+    },
+    {
+      "codes": 29,
+      "groups": 6,
+      "subsets": 3149
+    },
+    {
+      "codes": 30,
+      "groups": 5,
+      "subsets": 412
+    },
+    {
+      "codes": 30,
+      "groups": 6,
+      "subsets": 2109
+    },
+    {
+      "codes": 31,
+      "groups": 5,
+      "subsets": 190
+    },
+    {
+      "codes": 31,
+      "groups": 6,
+      "subsets": 1294
+    },
+    {
+      "codes": 32,
+      "groups": 5,
+      "subsets": 79
+    },
+    {
+      "codes": 32,
+      "groups": 6,
+      "subsets": 750
+    },
+    {
+      "codes": 33,
+      "groups": 5,
+      "subsets": 22
+    },
+    {
+      "codes": 33,
+      "groups": 6,
+      "subsets": 383
+    },
+    {
+      "codes": 34,
+      "groups": 5,
+      "subsets": 8
+    },
+    {
+      "codes": 34,
+      "groups": 6,
+      "subsets": 181
+    },
+    {
+      "codes": 35,
+      "groups": 6,
+      "subsets": 75
+    },
+    {
+      "codes": 36,
+      "groups": 6,
+      "subsets": 22
+    },
+    {
+      "codes": 37,
+      "groups": 6,
+      "subsets": 8
+    }
+  ],
+  "subsets_with_interaction": {
+    "shared_code": 211456,
+    "shared_group": 261416,
+    "literal_overlap": 208896,
+    "trigger_veto": 0,
+    "shared_substep": 227584,
+    "scope_tension": 213760,
+    "complement": 247888
+  },
+  "scenario_feasibility": {
+    "receipt-and-refund": {
+      "any_lexical_candidate": 229376,
+      "any_taxonomy_candidate": 229376,
+      "all_members_packable": 4
+    },
+    "notice-and-return": {
+      "any_lexical_candidate": 229376,
+      "any_taxonomy_candidate": 131072,
+      "all_members_packable": 4
+    },
+    "fees-and-deductions": {
+      "any_lexical_candidate": 196608,
+      "any_taxonomy_candidate": 131072,
+      "all_members_packable": 4
+    },
+    "unrelated-anchor": {
+      "any_lexical_candidate": 0,
+      "any_taxonomy_candidate": 229376,
+      "all_members_packable": 1
+    }
+  },
+  "base_prompt_bytes": 2341,
+  "stream_sha256": "9e5e8cb99428a6cdf35b8ab12be52910a894ae345c7142cdcd6011a31205a400",
+  "examples": [
+    {
+      "mask": 0,
+      "ids": [],
+      "codes": [],
+      "groups": [],
+      "guidance_floor_bytes": 2,
+      "prompt_floor_bytes": 2341,
+      "valid_capacity": true,
+      "interactions": {
+        "shared_code": 0,
+        "shared_group": 0,
+        "literal_overlap": 0,
+        "trigger_veto": 0,
+        "shared_substep": 0,
+        "scope_tension": 0,
+        "complement": 0
+      },
+      "packable_scenarios": [
+        "receipt-and-refund",
+        "notice-and-return",
+        "fees-and-deductions",
+        "unrelated-anchor"
+      ]
+    },
+    {
+      "mask": 262143,
+      "ids": [
+        "deposit_identity",
+        "deposit_refund_clock",
+        "deposit_deductions",
+        "deposit_forfeiture",
+        "termination_notice_clock",
+        "renewal_vs_exit",
+        "lessor_identity",
+        "co_owner_consent",
+        "sublease_scope",
+        "wear_baseline",
+        "repair_reimbursement",
+        "repair_disruption",
+        "rent_increase",
+        "utility_service_fees",
+        "tax_incidence",
+        "overlapping_remedies",
+        "return_milestones",
+        "annex_conflict"
+      ],
+      "codes": [
+        "A-AUT-01",
+        "A-AUT-02",
+        "A-DEP-02",
+        "A-DEP-03",
+        "A-DEP-04",
+        "A-DEP-05",
+        "A-DEP-07",
+        "A-MNT-03",
+        "A-MNT-04",
+        "A-MNT-05",
+        "A-PEN-06",
+        "A-TAX-04",
+        "A-TAX-05",
+        "A-TRM-03",
+        "A-TRM-05",
+        "B-AUT-01",
+        "B-AUT-02",
+        "B-AUT-05",
+        "B-DEP-02",
+        "B-DEP-03",
+        "B-DEP-04",
+        "B-DEP-05",
+        "B-DEP-07",
+        "B-DEP-08",
+        "B-MNT-01",
+        "B-MNT-03",
+        "B-MNT-04",
+        "B-PEN-02",
+        "B-PEN-03",
+        "B-PEN-04",
+        "B-PEN-05",
+        "B-TAX-03",
+        "B-TRM-01",
+        "B-TRM-03",
+        "B-TRM-04",
+        "B-TRM-05",
+        "B-TRM-06"
+      ],
+      "groups": [
+        "AUT",
+        "DEP",
+        "MNT",
+        "PEN",
+        "TAX",
+        "TRM"
+      ],
+      "guidance_floor_bytes": 11326,
+      "prompt_floor_bytes": 14457,
+      "valid_capacity": false,
+      "interactions": {
+        "shared_code": 8,
+        "shared_group": 50,
+        "literal_overlap": 7,
+        "trigger_veto": 0,
+        "shared_substep": 9,
+        "scope_tension": 7,
+        "complement": 13
+      },
+      "packable_scenarios": []
+    }
+  ],
+  "id_bit_order": [
+    "deposit_identity",
+    "deposit_refund_clock",
+    "deposit_deductions",
+    "deposit_forfeiture",
+    "termination_notice_clock",
+    "renewal_vs_exit",
+    "lessor_identity",
+    "co_owner_consent",
+    "sublease_scope",
+    "wear_baseline",
+    "repair_reimbursement",
+    "repair_disruption",
+    "rent_increase",
+    "utility_service_fees",
+    "tax_incidence",
+    "overlapping_remedies",
+    "return_milestones",
+    "annex_conflict"
+  ],
+  "budget": {
+    "context_window": 18000,
+    "completion_reserve": 6000,
+    "safety_margin": 256,
+    "max_guidance_tokens": 2000,
+    "max_guidance": 2
+  },
+  "input_sha256": {
+    "data/heuristics/vn_residential_rental.json": "110a3d323211c9e7d1031ad216669c0350b057b7a73ee6a62766a018c23f7884",
+    "data/taxonomy/taxonomy.json": "0800de52f5f06c15b95640e8f6270d2f518d6cf891a4e4b7e19c5eb80f0b33d6",
+    "data/heuristic_eval/long_term_combinations/review_notes.json": "4622a1b917e1670ad90b45b18443833f9becb6bdd0e58e04173ab507e21fb583",
+    "data/heuristic_eval/e4_2/synthetic-scenarios.json": "ecdd8de9fdbfbe1601ef06079a4a2c8fe1ab670690da14a3aba06b30058b7a00",
+    "data/heuristic_eval/e4_3/abc-results.json": "f22c05ffd4910d9e0711cbd8243123495fdf2c8985ffa7a0a45eba3907e1865d",
+    "data/heuristic_eval/e6_provisional/evaluation-results.json": "2531cb804b8df8c318f0c5d2b667588473e576304989dba4b2a9c31a7091a30d",
+    "data/heuristic_eval/e6_1_diagnosis/failure-traces.json": "46147f96205ba66f29f1022cabf11b1bef62fe56af9d7fc79c76ddaabaa215d9",
+    "data/heuristic_eval/golden_v1/candidate-scenarios.json": "8f041a8d91df5b126cb1f14555fb8d411722c27e64b59b6e5eef14511a7644bc",
+    "data/heuristic_eval/golden_v1/human-review-sheet.csv": "3317965e9e54c761e18422dedd5685ca4a3749ecbee7e29c7dc1d7b1c42a383b"
+  },
+  "exact_cross_record_veto_pairs": 0,
+  "semantic_conflict_status": "No explicit contradictory instruction identified in preliminary review"
+}

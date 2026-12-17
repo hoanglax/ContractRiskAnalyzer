@@ -1,0 +1,692 @@
+{
+  "schema_version": 1,
+  "source_kb": "vn_residential_rental.json",
+  "source_candidates": "candidate-scenarios.json",
+  "audit_type": "static_KB_mapping_and_literal_text_diagnostic_not_retriever_evaluation",
+  "case_count": 50,
+  "heuristic_count": 18,
+  "mapping_pass": 50,
+  "excluded_overlap_cases": 24,
+  "positive_cases": 28,
+  "positive_full_literal_trigger_match": 0,
+  "cases": [
+    {
+      "case_id": "GV1-001",
+      "focus_heuristic_id": "deposit_identity",
+      "scenario_type": "positive",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": false,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false,
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-002",
+      "focus_heuristic_id": "deposit_identity",
+      "scenario_type": "ambiguous",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": true,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false,
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-003",
+      "focus_heuristic_id": "deposit_refund_clock",
+      "scenario_type": "cross_clause",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": false,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-004",
+      "focus_heuristic_id": "deposit_refund_clock",
+      "scenario_type": "paraphrase",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": false,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-005",
+      "focus_heuristic_id": "deposit_deductions",
+      "scenario_type": "positive",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": false,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-006",
+      "focus_heuristic_id": "deposit_deductions",
+      "scenario_type": "mixed_topic",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": false,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-007",
+      "focus_heuristic_id": "deposit_forfeiture",
+      "scenario_type": "cross_clause",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": false,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-008",
+      "focus_heuristic_id": "deposit_forfeiture",
+      "scenario_type": "negation",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": true,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-009",
+      "focus_heuristic_id": "termination_notice_clock",
+      "scenario_type": "cross_clause",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": false,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        true,
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-010",
+      "focus_heuristic_id": "termination_notice_clock",
+      "scenario_type": "ambiguous",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": true,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false,
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-011",
+      "focus_heuristic_id": "renewal_vs_exit",
+      "scenario_type": "positive",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": false,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false,
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-012",
+      "focus_heuristic_id": "renewal_vs_exit",
+      "scenario_type": "paraphrase",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": false,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false,
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-013",
+      "focus_heuristic_id": "lessor_identity",
+      "scenario_type": "cross_clause",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": false,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        true,
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-014",
+      "focus_heuristic_id": "lessor_identity",
+      "scenario_type": "negative",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": true,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false,
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-015",
+      "focus_heuristic_id": "co_owner_consent",
+      "scenario_type": "positive",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": false,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-016",
+      "focus_heuristic_id": "co_owner_consent",
+      "scenario_type": "mixed_topic",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": true,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-017",
+      "focus_heuristic_id": "sublease_scope",
+      "scenario_type": "cross_clause",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": false,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-018",
+      "focus_heuristic_id": "sublease_scope",
+      "scenario_type": "negation",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": true,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-019",
+      "focus_heuristic_id": "wear_baseline",
+      "scenario_type": "cross_clause",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": false,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-020",
+      "focus_heuristic_id": "wear_baseline",
+      "scenario_type": "negative",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": true,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-021",
+      "focus_heuristic_id": "repair_reimbursement",
+      "scenario_type": "positive",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": false,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false,
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-022",
+      "focus_heuristic_id": "repair_reimbursement",
+      "scenario_type": "negation",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": true,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false,
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-023",
+      "focus_heuristic_id": "repair_disruption",
+      "scenario_type": "cross_clause",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": false,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false,
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-024",
+      "focus_heuristic_id": "repair_disruption",
+      "scenario_type": "mixed_topic",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": true,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false,
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-025",
+      "focus_heuristic_id": "rent_increase",
+      "scenario_type": "cross_clause",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": true,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-026",
+      "focus_heuristic_id": "rent_increase",
+      "scenario_type": "negative",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": true,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-027",
+      "focus_heuristic_id": "utility_service_fees",
+      "scenario_type": "paraphrase",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": false,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-028",
+      "focus_heuristic_id": "utility_service_fees",
+      "scenario_type": "negation",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": true,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-029",
+      "focus_heuristic_id": "tax_incidence",
+      "scenario_type": "cross_clause",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": false,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false,
+        true
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-030",
+      "focus_heuristic_id": "tax_incidence",
+      "scenario_type": "mixed_topic",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": true,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        true,
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-031",
+      "focus_heuristic_id": "overlapping_remedies",
+      "scenario_type": "cross_clause",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": false,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false,
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-032",
+      "focus_heuristic_id": "overlapping_remedies",
+      "scenario_type": "negative",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": true,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false,
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-033",
+      "focus_heuristic_id": "return_milestones",
+      "scenario_type": "cross_clause",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": false,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        true,
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-034",
+      "focus_heuristic_id": "return_milestones",
+      "scenario_type": "ambiguous",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": true,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false,
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-035",
+      "focus_heuristic_id": "annex_conflict",
+      "scenario_type": "positive",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": true,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        true,
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-036",
+      "focus_heuristic_id": "annex_conflict",
+      "scenario_type": "negation",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": true,
+      "trigger_full_literal_match": true,
+      "trigger_groups": [
+        true,
+        true
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-037",
+      "focus_heuristic_id": "deposit_identity",
+      "scenario_type": "paraphrase",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": false,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false,
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-038",
+      "focus_heuristic_id": "deposit_refund_clock",
+      "scenario_type": "negative",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": true,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-039",
+      "focus_heuristic_id": "deposit_deductions",
+      "scenario_type": "ambiguous",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": true,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-040",
+      "focus_heuristic_id": "deposit_forfeiture",
+      "scenario_type": "paraphrase",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": false,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-041",
+      "focus_heuristic_id": "termination_notice_clock",
+      "scenario_type": "mixed_topic",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": false,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false,
+        true
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-042",
+      "focus_heuristic_id": "renewal_vs_exit",
+      "scenario_type": "negation",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": true,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        true,
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-043",
+      "focus_heuristic_id": "lessor_identity",
+      "scenario_type": "paraphrase",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": false,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        true,
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-044",
+      "focus_heuristic_id": "co_owner_consent",
+      "scenario_type": "ambiguous",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": true,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-045",
+      "focus_heuristic_id": "sublease_scope",
+      "scenario_type": "paraphrase",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": false,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-046",
+      "focus_heuristic_id": "wear_baseline",
+      "scenario_type": "negation",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": true,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-047",
+      "focus_heuristic_id": "repair_reimbursement",
+      "scenario_type": "ambiguous",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": true,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false,
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-048",
+      "focus_heuristic_id": "repair_disruption",
+      "scenario_type": "paraphrase",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": false,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        false,
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-049",
+      "focus_heuristic_id": "tax_incidence",
+      "scenario_type": "ambiguous",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": true,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        true,
+        false
+      ],
+      "explicit_exclusions_found": []
+    },
+    {
+      "case_id": "GV1-050",
+      "focus_heuristic_id": "return_milestones",
+      "scenario_type": "positive",
+      "focus_mapped": true,
+      "all_expected_mapped": true,
+      "excluded_mapped": false,
+      "trigger_full_literal_match": false,
+      "trigger_groups": [
+        true,
+        false
+      ],
+      "explicit_exclusions_found": []
+    }
+  ]
+}

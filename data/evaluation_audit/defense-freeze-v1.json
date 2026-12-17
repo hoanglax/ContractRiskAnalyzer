@@ -1,0 +1,2346 @@
+{
+  "pack_id": "cra-v1-defense-2026-12-22",
+  "demo_fixture": "backend/tests/fixtures/memory-distant-rental.txt",
+  "inputs_sha256_lf": {
+    "tools/release_v1/freeze_pack.py": "f5ae396c7978a6fd4797c45d7a7b57192e858733c32d939fd664f9806de3ca8d",
+    "data/heuristic_eval/golden_v1/ai_prereview/golden_v1_ai_prereview_kb_checked.csv": "3fc2337d0a5e57ea81668da6df2ac3a0117bd012218e430ded42868bb3458a39",
+    "data/heuristic_eval/golden_v1/human-review-sheet.csv": "3317965e9e54c761e18422dedd5685ca4a3749ecbee7e29c7dc1d7b1c42a383b",
+    "backend/tests/fixtures/memory-distant-rental.txt": "06d9c777f3c41c4c1542a880880659ae6e11c4324688380ec1c318c474dfc7a3",
+    "data/legal_eval/retrieval_v2.jsonl": "03b14c912be170e9d01effea7dae8ac0107fcc113d24ccf879d74957c1498f39",
+    "data/context_eval/context_selection_synthetic_v1.json": "ab5cb91c888a35ea75f3523be950fe1e376c06e7da9e2607139bde8bfd43c0e2",
+    "data/heuristic_eval/explanation_ab_v1.json": "524adcd25b4f14317d86cc4e0f8b71686f254d6aee96a2a1999ab965a208b88a"
+  },
+  "detection": [
+    {
+      "case_id": "GV1-001",
+      "scenario_type": "positive",
+      "text": "Điều 2. Khoản chuyển lúc đăng ký làm hồ sơ được người môi giới nhận thay chủ căn hộ.\nĐiều 6. Bảng nhận tiền ghi khoản đó là tiền thuê quý đầu, còn lịch nghĩa vụ tính đủ cả quý và ghi khoản đã nhận là bảo đảm chìa khóa.",
+      "label_status": "provisional_ai_heuristic_proxy",
+      "candidate_taxonomy_codes": [
+        "B-DEP-08"
+      ],
+      "candidate_evidence_clause_ids": [
+        "C01",
+        "C02"
+      ],
+      "candidate_expected_heuristics": "deposit_identity",
+      "candidate_excluded_heuristics": "deposit_deductions",
+      "provisional_rationale": "Cùng khoản tiền bị ghi là tiền thuê quý đầu và bảo đảm chìa khóa, đồng thời lịch vẫn tính đủ quý; rationale gốc chưa nêu mâu thuẫn trọng tâm.",
+      "prior_human_decision": null,
+      "prediction_status": "NOT EVALUATED",
+      "predicted_findings": null,
+      "reviewed_findings": null,
+      "reviewer": null,
+      "review_notes": null
+    },
+    {
+      "case_id": "GV1-002",
+      "scenario_type": "ambiguous",
+      "text": "Phiếu giao tiền ghi riêng dòng tiền đợt một, phần tên giao dịch và số phòng bị bỏ trống.",
+      "label_status": "provisional_ai_heuristic_proxy",
+      "candidate_taxonomy_codes": [
+        "B-DEP-08"
+      ],
+      "candidate_evidence_clause_ids": [
+        "C01"
+      ],
+      "candidate_expected_heuristics": "",
+      "candidate_excluded_heuristics": "deposit_identity",
+      "provisional_rationale": "Chứng từ thiếu nội dung và tên giao dịch. Không đủ dữ liệu kết luận liên quan cọc, nhưng thiếu thông tin cũng chính là tín hiệu cần xác minh identity; nhãn loại trừ cứng có thể gây tranh cãi.",
+      "prior_human_decision": null,
+      "prediction_status": "NOT EVALUATED",
+      "predicted_findings": null,
+      "reviewed_findings": null,
+      "reviewer": null,
+      "review_notes": null
+    },
+    {
+      "case_id": "GV1-003",
+      "scenario_type": "cross_clause",
+      "text": "Điều 4. Ngân hàng hoàn khoản tiền bảo đảm cho bên thuê trong ba ngày làm việc sau lúc nhận xác nhận theo Điều 12.\nĐiều 12. Người quản lý ký trước khi kiểm kê; bên cho thuê xác nhận bản kiểm kê vào buổi khác nhưng không ghi hạn ký.",
+      "label_status": "provisional_ai_heuristic_proxy",
+      "candidate_taxonomy_codes": [
+        "B-DEP-04"
+      ],
+      "candidate_evidence_clause_ids": [
+        "C01",
+        "C02"
+      ],
+      "candidate_expected_heuristics": "deposit_refund_clock",
+      "candidate_excluded_heuristics": "deposit_forfeiture",
+      "provisional_rationale": "Mốc ba ngày phụ thuộc xác nhận kiểm kê nhưng hạn xác nhận không rõ; phải đọc cả hai điều.",
+      "prior_human_decision": null,
+      "prediction_status": "NOT EVALUATED",
+      "predicted_findings": null,
+      "reviewed_findings": null,
+      "reviewer": null,
+      "review_notes": null
+    },
+    {
+      "case_id": "GV1-004",
+      "scenario_type": "paraphrase",
+      "text": "Khi ban quản lý ghi nhận thiết bị điều khiển cửa cuốn đã được gửi về quầy, chủ nhà phải mở phong tỏa số tiền ký quỹ cho người thuê chậm nhất vào thứ Sáu kế tiếp.",
+      "label_status": "provisional_ai_heuristic_proxy",
+      "candidate_taxonomy_codes": [
+        "B-DEP-04"
+      ],
+      "candidate_evidence_clause_ids": [
+        "C01"
+      ],
+      "candidate_expected_heuristics": "deposit_refund_clock",
+      "candidate_excluded_heuristics": "deposit_deductions",
+      "provisional_rationale": "Có mốc kết thúc rõ (thứ Sáu kế tiếp); heuristic về thời hạn hoàn bảo đảm vẫn có thể liên quan, nhưng chưa thấy rủi ro về đồng hồ không xác định.",
+      "prior_human_decision": null,
+      "prediction_status": "NOT EVALUATED",
+      "predicted_findings": null,
+      "reviewed_findings": null,
+      "reviewer": null,
+      "review_notes": null
+    },
+    {
+      "case_id": "GV1-005",
+      "scenario_type": "positive",
+      "text": "Bảng quyết toán bên thuê ghi giữ lại hai lượt làm sạch máy hút mùi từ tiền bảo đảm, dù nhật ký dịch vụ chỉ thể hiện một lượt.",
+      "label_status": "provisional_ai_heuristic_proxy",
+      "candidate_taxonomy_codes": [
+        "B-DEP-02"
+      ],
+      "candidate_evidence_clause_ids": [
+        "C01"
+      ],
+      "candidate_expected_heuristics": "deposit_deductions",
+      "candidate_excluded_heuristics": "deposit_forfeiture",
+      "provisional_rationale": "Bảng trừ cọc hai lượt vệ sinh nhưng nhật ký chỉ ghi một lượt; đối chiếu chứng từ khấu trừ.",
+      "prior_human_decision": null,
+      "prediction_status": "NOT EVALUATED",
+      "predicted_findings": null,
+      "reviewed_findings": null,
+      "reviewer": null,
+      "review_notes": null
+    },
+    {
+      "case_id": "GV1-008",
+      "scenario_type": "negation",
+      "text": "Biên bản kết thúc ghi hai bên đã nhận đủ tài sản và không giữ bất kỳ phần nào của khoản đặt cọc vì việc đổi chỗ ở.",
+      "label_status": "provisional_ai_heuristic_proxy",
+      "candidate_taxonomy_codes": [
+        "B-DEP-03"
+      ],
+      "candidate_evidence_clause_ids": [
+        "C01"
+      ],
+      "candidate_expected_heuristics": "",
+      "candidate_excluded_heuristics": "deposit_forfeiture",
+      "provisional_rationale": "Câu phủ định rõ việc giữ cọc; nhãn loại trừ hợp lý.",
+      "prior_human_decision": null,
+      "prediction_status": "NOT EVALUATED",
+      "predicted_findings": null,
+      "reviewed_findings": null,
+      "reviewer": null,
+      "review_notes": null
+    },
+    {
+      "case_id": "GV1-009",
+      "scenario_type": "cross_clause",
+      "text": "Điều 10. Yêu cầu sửa vi phạm được giao cho người đại diện ghi tại Điều 2. Người nhận có quyền nộp ảnh chứng minh đã xử lý.\nĐiều 15. Hợp đồng chấm dứt nếu quá hạn xử lý tính từ ngày bên cho thuê đưa thư vào hộp thư nhà.",
+      "label_status": "provisional_ai_heuristic_proxy",
+      "candidate_taxonomy_codes": [
+        "B-TRM-01",
+        "A-PEN-06"
+      ],
+      "candidate_evidence_clause_ids": [
+        "C01",
+        "C02"
+      ],
+      "candidate_expected_heuristics": "termination_notice_clock",
+      "candidate_excluded_heuristics": "renewal_vs_exit",
+      "provisional_rationale": "Thời điểm giao thông báo và thời điểm gửi thư có thể lệch, nhưng Điều 2 được dẫn chiếu lại không có trong tình huống.",
+      "prior_human_decision": null,
+      "prediction_status": "NOT EVALUATED",
+      "predicted_findings": null,
+      "reviewed_findings": null,
+      "reviewer": null,
+      "review_notes": null
+    },
+    {
+      "case_id": "GV1-011",
+      "scenario_type": "positive",
+      "text": "Mỗi kỳ ghi 11 tháng; ngày cuối kỳ nếu chưa thống nhất giá mới thì tổng thời hạn tiếp theo theo xác nhận của chủ nhà. Dòng dưới quy định chỉ giữ chỗ thêm một tháng.",
+      "label_status": "provisional_ai_heuristic_proxy",
+      "candidate_taxonomy_codes": [
+        "A-TRM-03",
+        "B-TRM-04"
+      ],
+      "candidate_evidence_clause_ids": [
+        "C01"
+      ],
+      "candidate_expected_heuristics": "renewal_vs_exit",
+      "candidate_excluded_heuristics": "termination_notice_clock",
+      "provisional_rationale": "Kỳ mới và thời hạn giữ chỗ một tháng có diễn giải khác nhau; liên quan cơ chế gia hạn.",
+      "prior_human_decision": null,
+      "prediction_status": "NOT EVALUATED",
+      "predicted_findings": null,
+      "reviewed_findings": null,
+      "reviewer": null,
+      "review_notes": null
+    },
+    {
+      "case_id": "GV1-013",
+      "scenario_type": "cross_clause",
+      "text": "Điều 1. Người ký thay bên cho thuê theo giấy đính kèm, toàn bộ tiền thanh toán vào tài khoản người quản lý cụm nhà.\nPhụ lục A. Giấy đính kèm chỉ cho người ký thay quyền giao chìa và kiểm tra nhà, không nói việc ký hoặc thu.",
+      "label_status": "provisional_ai_heuristic_proxy",
+      "candidate_taxonomy_codes": [
+        "B-AUT-05",
+        "B-AUT-01"
+      ],
+      "candidate_evidence_clause_ids": [
+        "C01",
+        "C02"
+      ],
+      "candidate_expected_heuristics": "lessor_identity",
+      "candidate_excluded_heuristics": "co_owner_consent",
+      "provisional_rationale": "Giấy đính kèm chỉ cho giao chìa/kiểm tra, không ghi ủy quyền ký hoặc thu tiền.",
+      "prior_human_decision": null,
+      "prediction_status": "NOT EVALUATED",
+      "predicted_findings": null,
+      "reviewed_findings": null,
+      "reviewer": null,
+      "review_notes": null
+    },
+    {
+      "case_id": "GV1-014",
+      "scenario_type": "negative",
+      "text": "Phiếu internet ghi nhân viên bán gói cước thu tiền hộ nhà mạng. Hợp đồng thuê không dẫn phiếu này và phí internet được giao dịch riêng.",
+      "label_status": "provisional_ai_heuristic_proxy",
+      "candidate_taxonomy_codes": [
+        "B-AUT-05"
+      ],
+      "candidate_evidence_clause_ids": [
+        "C01"
+      ],
+      "candidate_expected_heuristics": "",
+      "candidate_excluded_heuristics": "lessor_identity",
+      "provisional_rationale": "Người thu hộ nhà mạng không liên quan thẩm quyền ký hợp đồng thuê.",
+      "prior_human_decision": null,
+      "prediction_status": "NOT EVALUATED",
+      "predicted_findings": null,
+      "reviewed_findings": null,
+      "reviewer": null,
+      "review_notes": null
+    },
+    {
+      "case_id": "GV1-016",
+      "scenario_type": "mixed_topic",
+      "text": "Người thuê tầng hai và tầng ba góp mua máy giặt dùng chung tại sân. Chủ nhà ghi mỗi gia đình nhận một chìa riêng; hợp đồng thuê không nói máy giặt là một phần nhà.",
+      "label_status": "provisional_ai_heuristic_proxy",
+      "candidate_taxonomy_codes": [
+        "B-AUT-02"
+      ],
+      "candidate_evidence_clause_ids": [
+        "C01"
+      ],
+      "candidate_expected_heuristics": "",
+      "candidate_excluded_heuristics": "co_owner_consent",
+      "provisional_rationale": "Cùng mua máy giặt của những người thuê không phải chứng cứ đồng sở hữu căn nhà.",
+      "prior_human_decision": null,
+      "prediction_status": "NOT EVALUATED",
+      "predicted_findings": null,
+      "reviewed_findings": null,
+      "reviewer": null,
+      "review_notes": null
+    },
+    {
+      "case_id": "GV1-018",
+      "scenario_type": "negation",
+      "text": "Nội quy cho khách ngủ lại tối đa hai đêm, cấm nhận bất kỳ khoản tiền nào từ khách và ghi khách không tiếp nhận quyền thuê.",
+      "label_status": "provisional_ai_heuristic_proxy",
+      "candidate_taxonomy_codes": [
+        "A-AUT-01"
+      ],
+      "candidate_evidence_clause_ids": [
+        "C01"
+      ],
+      "candidate_expected_heuristics": "",
+      "candidate_excluded_heuristics": "sublease_scope",
+      "provisional_rationale": "Khách ở nhờ không có trả tiền hay nhận quyền thuê, không đủ điều kiện suy ra cho thuê lại.",
+      "prior_human_decision": null,
+      "prediction_status": "NOT EVALUATED",
+      "predicted_findings": null,
+      "reviewed_findings": null,
+      "reviewer": null,
+      "review_notes": null
+    },
+    {
+      "case_id": "GV1-019",
+      "scenario_type": "cross_clause",
+      "text": "Biên bản đầu kỳ. Khung cửa sổ phía bếp đã bị ố và ron có khe hở.\nQuyết toán. Tính tiền thay toàn bộ cụm cửa sổ phía bếp từ khoản cọc vì ron và vết ố khi trả.",
+      "label_status": "provisional_ai_heuristic_proxy",
+      "candidate_taxonomy_codes": [
+        "B-TRM-05",
+        "B-DEP-02"
+      ],
+      "candidate_evidence_clause_ids": [
+        "C01",
+        "C02"
+      ],
+      "candidate_expected_heuristics": "wear_baseline; deposit_deductions",
+      "candidate_excluded_heuristics": "deposit_forfeiture",
+      "provisional_rationale": "Khấu trừ thay toàn bộ cửa sổ vì hư hại có sẵn; đồng thời liên quan wear_baseline và deposit_deductions.",
+      "prior_human_decision": null,
+      "prediction_status": "NOT EVALUATED",
+      "predicted_findings": null,
+      "reviewed_findings": null,
+      "reviewer": null,
+      "review_notes": null
+    },
+    {
+      "case_id": "GV1-020",
+      "scenario_type": "negative",
+      "text": "Biên bản hai bên ghi người giao hàng làm rơi thang vào đèn trần còn mới và chấp nhận sửa đúng mẫu. Không có khoản yêu cầu cho hạng mục khác.",
+      "label_status": "provisional_ai_heuristic_proxy",
+      "candidate_taxonomy_codes": [
+        "B-MNT-01"
+      ],
+      "candidate_evidence_clause_ids": [
+        "C01"
+      ],
+      "candidate_expected_heuristics": "",
+      "candidate_excluded_heuristics": "wear_baseline",
+      "provisional_rationale": "Hư hại mới do người giao hàng, đã thống nhất sửa; không có tranh chấp hao mòn ban đầu.",
+      "prior_human_decision": null,
+      "prediction_status": "NOT EVALUATED",
+      "predicted_findings": null,
+      "reviewed_findings": null,
+      "reviewer": null,
+      "review_notes": null
+    },
+    {
+      "case_id": "GV1-021",
+      "scenario_type": "positive",
+      "text": "Tiệm kỹ thuật thay ổ khóa hỏng khi người thuê không thể khóa cửa. Người thuê đã gửi báo giá trước và xin hoàn chi phí; chủ nhà phản hồi chỉ thanh toán công thợ.",
+      "label_status": "provisional_ai_heuristic_proxy",
+      "candidate_taxonomy_codes": [
+        "B-MNT-04"
+      ],
+      "candidate_evidence_clause_ids": [
+        "C01"
+      ],
+      "candidate_expected_heuristics": "repair_reimbursement",
+      "candidate_excluded_heuristics": "repair_disruption",
+      "provisional_rationale": "Có ứng chi sửa khóa và bất đồng phạm vi hoàn chi phí; reimbursement đúng chủ đề.",
+      "prior_human_decision": null,
+      "prediction_status": "NOT EVALUATED",
+      "predicted_findings": null,
+      "reviewed_findings": null,
+      "reviewer": null,
+      "review_notes": null
+    },
+    {
+      "case_id": "GV1-023",
+      "scenario_type": "cross_clause",
+      "text": "Điều 5. Khi thay cầu thang, lối duy nhất lên căn gác được đóng trong sáu ngày.\nĐiều 13. Tiền thuê giữ nguyên nếu chủ nhà bố trí được phòng tạm; kế hoạch không chỉ định phòng nào cho sáu ngày đó.",
+      "label_status": "provisional_ai_heuristic_proxy",
+      "candidate_taxonomy_codes": [
+        "B-MNT-03",
+        "A-MNT-05"
+      ],
+      "candidate_evidence_clause_ids": [
+        "C01",
+        "C02"
+      ],
+      "candidate_expected_heuristics": "repair_disruption",
+      "candidate_excluded_heuristics": "rent_increase",
+      "provisional_rationale": "Sửa chữa chặn lối lên nhà sáu ngày, giảm nhẹ tiền thuê phụ thuộc phòng tạm chưa xác định.",
+      "prior_human_decision": null,
+      "prediction_status": "NOT EVALUATED",
+      "predicted_findings": null,
+      "reviewed_findings": null,
+      "reviewer": null,
+      "review_notes": null
+    },
+    {
+      "case_id": "GV1-025",
+      "scenario_type": "cross_clause",
+      "text": "Điều 4. Giá căn hộ tăng theo chỉ số có trần sau mỗi năm thuê.\nPhụ lục giá. Kể từ kỳ thứ sáu, cùng căn thu theo bảng niêm yết từng tháng và không ghi trần.",
+      "label_status": "provisional_ai_heuristic_proxy",
+      "candidate_taxonomy_codes": [
+        "B-DEP-05",
+        "B-DEP-08"
+      ],
+      "candidate_evidence_clause_ids": [
+        "C01",
+        "C02"
+      ],
+      "candidate_expected_heuristics": "rent_increase; annex_conflict",
+      "candidate_excluded_heuristics": "utility_service_fees",
+      "provisional_rationale": "Giá tăng theo năm có trần nhưng phụ lục giá theo tháng không trần: rent_increase + annex_conflict phù hợp; mã B-DEP-05/B-DEP-08 cần kiểm chứng vì có dấu hiệu taxonomy sai phạm vi.",
+      "prior_human_decision": null,
+      "prediction_status": "NOT EVALUATED",
+      "predicted_findings": null,
+      "reviewed_findings": null,
+      "reviewer": null,
+      "review_notes": null
+    },
+    {
+      "case_id": "GV1-026",
+      "scenario_type": "negative",
+      "text": "Nhà đăng hai mức chào cho thuê theo lựa chọn có nội thất và không nội thất. Khách chỉ hỏi giá, chưa đặt ngày nhận hoặc ký hợp đồng.",
+      "label_status": "provisional_ai_heuristic_proxy",
+      "candidate_taxonomy_codes": [
+        "B-DEP-05"
+      ],
+      "candidate_evidence_clause_ids": [
+        "C01"
+      ],
+      "candidate_expected_heuristics": "",
+      "candidate_excluded_heuristics": "rent_increase",
+      "provisional_rationale": "Hai giá chào trước giao dịch không phải thay đổi giá đang áp dụng theo hợp đồng.",
+      "prior_human_decision": null,
+      "prediction_status": "NOT EVALUATED",
+      "predicted_findings": null,
+      "reviewed_findings": null,
+      "reviewer": null,
+      "review_notes": null
+    },
+    {
+      "case_id": "GV1-029",
+      "scenario_type": "cross_clause",
+      "text": "Điều 4. Tiền thuê ghi theo số chủ nhà nhận đủ sau các khoản bắt buộc.\nĐiều 9. Bên thuê làm thủ tục nộp thay nếu phát sinh nghĩa vụ, khoản đã nộp được trừ vào tiền thuê quý sau; mục tài liệu chủ nhà cung cấp còn trống.",
+      "label_status": "provisional_ai_heuristic_proxy",
+      "candidate_taxonomy_codes": [
+        "A-TAX-05",
+        "B-TAX-03"
+      ],
+      "candidate_evidence_clause_ids": [
+        "C01",
+        "C02"
+      ],
+      "candidate_expected_heuristics": "tax_incidence",
+      "candidate_excluded_heuristics": "utility_service_fees",
+      "provisional_rationale": "Tiền thuê ròng và nghĩa vụ nộp thay/trừ lại liên quan phân bổ thuế, nhưng không rõ loại khoản bắt buộc hay chứng từ nộp; không suy ra nghĩa vụ luật.",
+      "prior_human_decision": null,
+      "prediction_status": "NOT EVALUATED",
+      "predicted_findings": null,
+      "reviewed_findings": null,
+      "reviewer": null,
+      "review_notes": null
+    },
+    {
+      "case_id": "GV1-030",
+      "scenario_type": "mixed_topic",
+      "text": "Biên nhận mua bình nóng lạnh đã gồm thuế giao hàng.\nLịch thuê chỉ ghi khoản thuê nhà và không viện dẫn biên nhận mua thiết bị.",
+      "label_status": "provisional_ai_heuristic_proxy",
+      "candidate_taxonomy_codes": [
+        "A-TAX-05"
+      ],
+      "candidate_evidence_clause_ids": [
+        "C02"
+      ],
+      "candidate_expected_heuristics": "",
+      "candidate_excluded_heuristics": "tax_incidence",
+      "provisional_rationale": "Thuế giao hàng trong giao dịch mua thiết bị là khoản khác với thuế thuê nhà.",
+      "prior_human_decision": null,
+      "prediction_status": "NOT EVALUATED",
+      "predicted_findings": null,
+      "reviewed_findings": null,
+      "reviewer": null,
+      "review_notes": null
+    },
+    {
+      "case_id": "GV1-031",
+      "scenario_type": "cross_clause",
+      "text": "Điều 13. Nếu trả nhà trễ thì thu khoản phạt cố định, không ghi đã bao gồm tiền sử dụng thêm.\nPhụ lục quyết toán. Khoản giữ cọc cùng sự kiện trả trễ được ghi làm khoản bảo đảm và còn cộng thêm một dòng phí.",
+      "label_status": "provisional_ai_heuristic_proxy",
+      "candidate_taxonomy_codes": [
+        "B-PEN-03",
+        "B-DEP-03"
+      ],
+      "candidate_evidence_clause_ids": [
+        "C01",
+        "C02"
+      ],
+      "candidate_expected_heuristics": "overlapping_remedies",
+      "candidate_excluded_heuristics": "deposit_deductions",
+      "provisional_rationale": "Phạt cố định, giữ cọc và cộng phí cùng sự kiện có khả năng trùng chế tài, nhưng deposit_deductions cũng có thể là heuristic liên quan; loại trừ cứng hơi mạnh.",
+      "prior_human_decision": null,
+      "prediction_status": "NOT EVALUATED",
+      "predicted_findings": null,
+      "reviewed_findings": null,
+      "reviewer": null,
+      "review_notes": null
+    },
+    {
+      "case_id": "GV1-032",
+      "scenario_type": "negative",
+      "text": "Sổ thanh toán ghi cùng khoản phí ở cột phải thu và cột đã thanh toán qua chuyển khoản. Số dư bằng không và biên nhận ghi chỉ thu một lần.",
+      "label_status": "provisional_ai_heuristic_proxy",
+      "candidate_taxonomy_codes": [
+        "B-PEN-03"
+      ],
+      "candidate_evidence_clause_ids": [
+        "C01"
+      ],
+      "candidate_expected_heuristics": "",
+      "candidate_excluded_heuristics": "overlapping_remedies",
+      "provisional_rationale": "Bút toán phải thu và đã thu chỉ một khoản có số dư không; không phải thu hai lần.",
+      "prior_human_decision": null,
+      "prediction_status": "NOT EVALUATED",
+      "predicted_findings": null,
+      "reviewed_findings": null,
+      "reviewer": null,
+      "review_notes": null
+    },
+    {
+      "case_id": "GV1-033",
+      "scenario_type": "cross_clause",
+      "text": "Điều 8. Bên thuê để thẻ trong tủ bàn giao ngày 6; chủ nhà kiểm tra nhà và xác nhận nhận lại ngày 9.\nĐiều 12. Tiền chậm trả bắt đầu tính khi chưa hoàn tất bước nhận tài sản, không nói bước nào tại Điều 8.",
+      "label_status": "provisional_ai_heuristic_proxy",
+      "candidate_taxonomy_codes": [
+        "B-TRM-06",
+        "B-PEN-05"
+      ],
+      "candidate_evidence_clause_ids": [
+        "C01",
+        "C02"
+      ],
+      "candidate_expected_heuristics": "return_milestones",
+      "candidate_excluded_heuristics": "renewal_vs_exit",
+      "provisional_rationale": "Mốc đặt thẻ ngày 6 và xác nhận ngày 9, nhưng điều kiện tính phí trả trễ không nói mốc nào; cần so sánh.",
+      "prior_human_decision": null,
+      "prediction_status": "NOT EVALUATED",
+      "predicted_findings": null,
+      "reviewed_findings": null,
+      "reviewer": null,
+      "review_notes": null
+    },
+    {
+      "case_id": "GV1-047",
+      "scenario_type": "ambiguous",
+      "text": "Tin nhắn từ thợ ghi nếu đồng ý sẽ qua vào chiều mai, không ghi người đặt việc, hạng mục hay người chịu giá.",
+      "label_status": "provisional_ai_heuristic_proxy",
+      "candidate_taxonomy_codes": [
+        "B-MNT-04"
+      ],
+      "candidate_evidence_clause_ids": [
+        "C01"
+      ],
+      "candidate_expected_heuristics": "",
+      "candidate_excluded_heuristics": "repair_reimbursement",
+      "provisional_rationale": "Tin thợ không cho biết ai trả, ai ứng hay hạng mục; không đủ dữ liệu hoàn trả sửa chữa.",
+      "prior_human_decision": null,
+      "prediction_status": "NOT EVALUATED",
+      "predicted_findings": null,
+      "reviewed_findings": null,
+      "reviewer": null,
+      "review_notes": null
+    }
+  ],
+  "legal_retrieval": {
+    "fixture_scores": {
+      "all": {
+        "n": 13,
+        "recall@5": 0.7692307692307693,
+        "mrr": 0.5754807692307693
+      },
+      "question": {
+        "n": 7,
+        "recall@5": 0.8571428571428571,
+        "mrr": 0.7857142857142857
+      },
+      "legacy": {
+        "n": 7,
+        "recall@5": 0.8571428571428571,
+        "mrr": 0.7857142857142857
+      },
+      "test": {
+        "n": 13,
+        "recall@5": 0.7692307692307693,
+        "mrr": 0.5754807692307693
+      },
+      "concept": {
+        "n": 6,
+        "recall@5": 0.6666666666666666,
+        "mrr": 0.3302083333333333
+      },
+      "title_match": {
+        "n": 4,
+        "recall@5": 0.5,
+        "mrr": 0.1203125
+      },
+      "rd_anchor": {
+        "n": 2,
+        "recall@5": 1.0,
+        "mrr": 0.75
+      }
+    },
+    "articles": 1292,
+    "chunks": 5749,
+    "queries": [
+      {
+        "id": "Q-02",
+        "style": "question",
+        "tier": "legacy",
+        "split": "test",
+        "q": "hợp đồng cho thuê nhà ở phải công chứng chứng thực thời điểm có hiệu lực",
+        "gold": [
+          {
+            "law": "luat_nha_o_2023.txt",
+            "dieu": 164
+          }
+        ],
+        "gold_source": "hand",
+        "note": "câu hỏi viết tay (bộ eval cũ)",
+        "label_status": "historical_human_authored_article_label",
+        "lexical_rank": 1,
+        "lexical_top_article": {
+          "law": "luat_nha_o_2023",
+          "article": 164
+        }
+      },
+      {
+        "id": "Q-04",
+        "style": "question",
+        "tier": "legacy",
+        "split": "test",
+        "q": "bảo trì cải tạo nhà ở đang cho thuê trách nhiệm bên cho thuê",
+        "gold": [
+          {
+            "law": "luat_nha_o_2023.txt",
+            "dieu": 132
+          }
+        ],
+        "gold_source": "hand",
+        "note": "câu hỏi viết tay (bộ eval cũ)",
+        "label_status": "historical_human_authored_article_label",
+        "lexical_rank": 1,
+        "lexical_top_article": {
+          "law": "luat_nha_o_2023",
+          "article": 132
+        }
+      },
+      {
+        "id": "Q-06",
+        "style": "question",
+        "tier": "legacy",
+        "split": "test",
+        "q": "nghĩa vụ bảo đảm giá trị sử dụng của tài sản thuê cho bên thuê",
+        "gold": [
+          {
+            "law": "blds_2015.txt",
+            "dieu": 477
+          }
+        ],
+        "gold_source": "hand",
+        "note": "câu hỏi viết tay (bộ eval cũ)",
+        "label_status": "historical_human_authored_article_label",
+        "lexical_rank": 1,
+        "lexical_top_article": {
+          "law": "blds_2015",
+          "article": 477
+        }
+      },
+      {
+        "id": "Q-08",
+        "style": "question",
+        "tier": "legacy",
+        "split": "test",
+        "q": "thỏa thuận phạt vi phạm hợp đồng mức phạt",
+        "gold": [
+          {
+            "law": "blds_2015.txt",
+            "dieu": 418
+          }
+        ],
+        "gold_source": "hand",
+        "note": "câu hỏi viết tay (bộ eval cũ)",
+        "label_status": "historical_human_authored_article_label",
+        "lexical_rank": 1,
+        "lexical_top_article": {
+          "law": "blds_2015",
+          "article": 418
+        }
+      },
+      {
+        "id": "Q-10",
+        "style": "question",
+        "tier": "legacy",
+        "split": "test",
+        "q": "lãi suất trong hợp đồng thỏa thuận lãi suất cho vay",
+        "gold": [
+          {
+            "law": "blds_2015.txt",
+            "dieu": 468
+          }
+        ],
+        "gold_source": "hand",
+        "note": "câu hỏi viết tay (bộ eval cũ)",
+        "label_status": "historical_human_authored_article_label",
+        "lexical_rank": 2,
+        "lexical_top_article": {
+          "law": "blds_2015",
+          "article": 466
+        }
+      },
+      {
+        "id": "Q-12",
+        "style": "question",
+        "tier": "legacy",
+        "split": "test",
+        "q": "thời hạn thuê nhà ở giá thuê và hình thức trả tiền thuê",
+        "gold": [
+          {
+            "law": "luat_nha_o_2023.txt",
+            "dieu": 170
+          }
+        ],
+        "gold_source": "hand",
+        "note": "câu hỏi viết tay (bộ eval cũ)",
+        "label_status": "historical_human_authored_article_label",
+        "lexical_rank": 1,
+        "lexical_top_article": {
+          "law": "luat_nha_o_2023",
+          "article": 170
+        }
+      },
+      {
+        "id": "Q-14",
+        "style": "question",
+        "tier": "legacy",
+        "split": "test",
+        "q": "hợp đồng thuê nhà ở theo mẫu ban hành kèm nghị định về kinh doanh bất động sản",
+        "gold": [
+          {
+            "law": "nd96_2024_fuluc2_hop_dong_thue_nha_o.txt",
+            "dieu": 6
+          }
+        ],
+        "gold_source": "hand",
+        "note": "câu hỏi viết tay (bộ eval cũ)",
+        "label_status": "historical_human_authored_article_label",
+        "lexical_rank": null,
+        "lexical_top_article": {
+          "law": "nd96_2024",
+          "article": 12
+        }
+      },
+      {
+        "id": "C-DEP-03",
+        "style": "concept",
+        "tier": "title_match",
+        "split": "test",
+        "q": "Tăng giá thuê bất hợp lý. \"Giá thuê có thể điều chỉnh theo thị trường\", \"Bên cho thuê có quyền tăng giá sau X tháng\" Không khống chế mức giá trần cho thuê, bên cho thuê có thể nâng giá để ép bên thuê rời đi",
+        "gold": [
+          {
+            "law": "luat_nha_o_2023.txt",
+            "dieu": 170
+          }
+        ],
+        "gold_source": "title_match",
+        "note": "ĐỀ XUẤT: 170 Thời hạn thuê, giá thuê (k1 các bên thỏa thuận giá thuê)",
+        "label_status": "historical_source_derived_article_label",
+        "lexical_rank": 4,
+        "lexical_top_article": {
+          "law": "luat_nha_o_2023",
+          "article": 172
+        }
+      },
+      {
+        "id": "C-DEP-04",
+        "style": "concept",
+        "tier": "rd_anchor",
+        "split": "test",
+        "q": "Phạt chậm thanh toán vượt trần luật định. \"Chậm thanh toán phạt X%/ngày\", \"Phạt X% tiền thuê nếu chậm A ngày\" Phạt quá mức quy định của BLDS 2015 điều 357, quy định tại điều 468",
+        "gold": [
+          {
+            "law": "blds_2015.txt",
+            "dieu": 357
+          },
+          {
+            "law": "blds_2015.txt",
+            "dieu": 468
+          }
+        ],
+        "gold_source": "rd_anchor",
+        "note": "catalog ghi \"điều 357, quy định tại điều 468\"",
+        "label_status": "historical_source_derived_article_label",
+        "lexical_rank": 1,
+        "lexical_top_article": {
+          "law": "blds_2015",
+          "article": 357
+        }
+      },
+      {
+        "id": "C-TRM-02",
+        "style": "concept",
+        "tier": "title_match",
+        "split": "test",
+        "q": "Mất quyền ưu tiên gia hạn hợp đồng. \"Hợp đồng tự động thanh lý khi hết hạn\" (Bên thuê không được ưu tiên thuê tiếp khi hết hợp đồng) Bên thuê kinh doanh/sinh hoạt ổn định nhưng bị bên cho thuê lấy lại bất động sản để cho bên khác thuê giá cao hơn",
+        "gold": [
+          {
+            "law": "luat_nha_o_2023.txt",
+            "dieu": 173
+          }
+        ],
+        "gold_source": "title_match",
+        "note": "ĐỀ XUẤT: 173 Quyền tiếp tục thuê nhà ở",
+        "label_status": "historical_source_derived_article_label",
+        "lexical_rank": null,
+        "lexical_top_article": {
+          "law": "luat_nha_o_2023",
+          "article": 2
+        }
+      },
+      {
+        "id": "C-MNT-02",
+        "style": "concept",
+        "tier": "rd_anchor",
+        "split": "test",
+        "q": "Đòi hỏi bồi thường cả hao mòn tự nhiên. \"Trả lại nhà nguyên trạng như mới\", \"Bồi thường nếu sơn bị cũ, phai màu\" Vi phạm điều 479 BLDS năm 2015 để đòi bồi thường những hao mòn không phải do bên thuê gây ra",
+        "gold": [
+          {
+            "law": "blds_2015.txt",
+            "dieu": 479
+          }
+        ],
+        "gold_source": "rd_anchor",
+        "note": "catalog ghi \"Vi phạm điều 479 BLDS năm 2015\"",
+        "label_status": "historical_source_derived_article_label",
+        "lexical_rank": 2,
+        "lexical_top_article": {
+          "law": "blds_2015",
+          "article": 482
+        }
+      },
+      {
+        "id": "C-MNT-03",
+        "style": "concept",
+        "tier": "title_match",
+        "split": "test",
+        "q": "Cấm/Phạt nặng khi cải tạo/decor cơ bản. \"Không được khoan tường hay thay đổi bất kì chi tiết nào\" \"Phạt nếu tự ý lắp đièu hòa/rèm cửa\" Hạn chế sinh hoạt cơ bản của bên thuê, hoặc phạt tiền vô lý",
+        "gold": [
+          {
+            "law": "luat_nha_o_2023.txt",
+            "dieu": 132
+          }
+        ],
+        "gold_source": "title_match",
+        "note": "ĐỀ XUẤT: 132 Bảo trì, cải tạo nhà ở đang cho thuê",
+        "label_status": "historical_source_derived_article_label",
+        "lexical_rank": 5,
+        "lexical_top_article": {
+          "law": "nd96_2024_fuluc2_hop_dong_thue_nha_o",
+          "article": 7
+        }
+      },
+      {
+        "id": "C-PEN-02",
+        "style": "concept",
+        "tier": "title_match",
+        "split": "test",
+        "q": "Mất cân bằng nghĩa vụ bồi thường. \"Bên thuê vi phạm phạt X tháng tiền thuê\", \"Bên cho thuê vi phạm hoàn trả tiền cọc\" Phân bổ rủi ro 1 chiều (dồn cho bên thuê)",
+        "gold": [
+          {
+            "law": "blds_2015.txt",
+            "dieu": 360
+          }
+        ],
+        "gold_source": "title_match",
+        "note": "ĐỀ XUẤT: 360 Trách nhiệm bồi thường thiệt hại do vi phạm nghĩa vụ",
+        "label_status": "historical_source_derived_article_label",
+        "lexical_rank": 32,
+        "lexical_top_article": {
+          "law": "blds_2015",
+          "article": 482
+        }
+      }
+    ]
+  },
+  "short_term_memory": {
+    "commit": "136c4c5d3fc003df01ad67cb196d27a08901f81a",
+    "dataset": "context_selection_synthetic_v1.json",
+    "dataset_sha256": "ab5cb91c888a35ea75f3523be950fe1e376c06e7da9e2607139bde8bfd43c0e2",
+    "k": 3,
+    "p2_replay": {
+      "dataset": "context_selection_synthetic_v1.json",
+      "synthetic": true,
+      "k": 3,
+      "case_count": 5,
+      "recall_case_count": 3,
+      "macro_recall_at_k": 0.5,
+      "macro_context_coverage": 0.7333333333333333,
+      "omitted_reference_count": 2,
+      "budget_compliant_cases": 5,
+      "cases": [
+        {
+          "id": "distant",
+          "status": "ready",
+          "expected_status": "ready",
+          "selected_clause_ids": [
+            "clause-0-52",
+            "clause-73-89",
+            "clause-53-72"
+          ],
+          "selected_reference_ids": [
+            "clause-73-89"
+          ],
+          "recall_at_k": 1.0,
+          "context_coverage": 1.0,
+          "omitted_references": [],
+          "invalid_references": [],
+          "used_bytes": 119,
+          "budget_bytes": 1000,
+          "budget_compliant": true
+        },
+        {
+          "id": "competing",
+          "status": "ready",
+          "expected_status": "ready",
+          "selected_clause_ids": [
+            "clause-0-58",
+            "clause-79-113"
+          ],
+          "selected_reference_ids": [
+            "clause-79-113"
+          ],
+          "recall_at_k": 0.5,
+          "context_coverage": 0.6666666666666666,
+          "omitted_references": [
+            {
+              "reason": "over_budget",
+              "clause_id": "clause-114-141",
+              "source_clause_id": "clause-0-58",
+              "matching_text": "Xem Phụ lục 1",
+              "source_start": 17,
+              "source_end": 30,
+              "role": "reference"
+            }
+          ],
+          "invalid_references": [],
+          "used_bytes": 115,
+          "budget_bytes": 115,
+          "budget_compliant": true
+        },
+        {
+          "id": "ambiguous-and-missing",
+          "status": "ready",
+          "expected_status": "ready",
+          "selected_clause_ids": [
+            "clause-0-44",
+            "clause-45-60"
+          ],
+          "selected_reference_ids": [],
+          "recall_at_k": null,
+          "context_coverage": 1.0,
+          "omitted_references": [],
+          "invalid_references": [
+            {
+              "reason": "ambiguous_target",
+              "clause_id": null,
+              "source_clause_id": "clause-0-44",
+              "matching_text": "Theo Điều 5",
+              "source_start": 18,
+              "source_end": 29,
+              "role": null
+            },
+            {
+              "reason": "missing_target",
+              "clause_id": null,
+              "source_clause_id": "clause-0-44",
+              "matching_text": "Theo Điều 12",
+              "source_start": 31,
+              "source_end": 43,
+              "role": null
+            }
+          ],
+          "used_bytes": 79,
+          "budget_bytes": 1000,
+          "budget_compliant": true
+        },
+        {
+          "id": "no-explicit-reference",
+          "status": "ready",
+          "expected_status": "ready",
+          "selected_clause_ids": [
+            "clause-0-16",
+            "clause-17-34"
+          ],
+          "selected_reference_ids": [],
+          "recall_at_k": null,
+          "context_coverage": 1.0,
+          "omitted_references": [],
+          "invalid_references": [],
+          "used_bytes": 46,
+          "budget_bytes": 1000,
+          "budget_compliant": true
+        },
+        {
+          "id": "mandatory-overflow",
+          "status": "mandatory_over_budget",
+          "expected_status": "mandatory_over_budget",
+          "selected_clause_ids": [],
+          "selected_reference_ids": [],
+          "recall_at_k": 0.0,
+          "context_coverage": 0.0,
+          "omitted_references": [
+            {
+              "reason": "blocked_by_mandatory_budget",
+              "clause_id": "clause-30-46",
+              "source_clause_id": "clause-0-29",
+              "matching_text": "Theo Điều 5",
+              "source_start": 17,
+              "source_end": 28,
+              "role": "reference"
+            }
+          ],
+          "invalid_references": [],
+          "used_bytes": 0,
+          "budget_bytes": 1,
+          "budget_compliant": true
+        }
+      ]
+    },
+    "paired_summary": {
+      "0": {
+        "cases": 5,
+        "recall_cases": 3,
+        "macro_reference_recall_at_k": 0.0,
+        "expected_reference_targets": 4,
+        "expected_reference_hits_at_k": 0,
+        "secondary_spans_sent": 0,
+        "unlabeled_secondary_spans_sent": 0,
+        "ready_packet_cases": 5,
+        "dispatch_counts": {
+          "legacy": 5
+        },
+        "prompt_budget_compliant_cases": 5,
+        "total_prompt_bytes": 7212,
+        "total_contract_bytes": 261
+      },
+      "1": {
+        "cases": 5,
+        "recall_cases": 3,
+        "macro_reference_recall_at_k": 0.5,
+        "expected_reference_targets": 4,
+        "expected_reference_hits_at_k": 2,
+        "secondary_spans_sent": 5,
+        "unlabeled_secondary_spans_sent": 3,
+        "ready_packet_cases": 5,
+        "dispatch_counts": {
+          "enhanced": 4,
+          "legacy": 1
+        },
+        "prompt_budget_compliant_cases": 5,
+        "total_prompt_bytes": 9106,
+        "total_contract_bytes": 398
+      }
+    },
+    "paired": [
+      {
+        "id": "distant",
+        "flag": "0",
+        "expected_secondary": [
+          "clause-73-89"
+        ],
+        "sent_secondary": [],
+        "sent_references": [],
+        "hit_at_k": 0,
+        "recall_at_k": 0.0,
+        "secondary_tp": 0,
+        "secondary_unlabeled": [],
+        "prompt_bytes": 1461,
+        "prompt_allowance": 9344,
+        "contract_bytes": 70,
+        "contract_budget": 1000,
+        "packet_status": "ready",
+        "dispatch": "legacy",
+        "short_term_trace": {}
+      },
+      {
+        "id": "distant",
+        "flag": "1",
+        "expected_secondary": [
+          "clause-73-89"
+        ],
+        "sent_secondary": [
+          "clause-53-72",
+          "clause-73-89"
+        ],
+        "sent_references": [
+          "clause-73-89"
+        ],
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "secondary_tp": 1,
+        "secondary_unlabeled": [
+          "clause-53-72"
+        ],
+        "prompt_bytes": 2068,
+        "prompt_allowance": 9344,
+        "contract_bytes": 119,
+        "contract_budget": 1000,
+        "packet_status": "ready",
+        "dispatch": "enhanced",
+        "short_term_trace": {
+          "run_id": "distant",
+          "codes": [
+            "B-DEP-04"
+          ],
+          "mode": "enhanced",
+          "packet": "{\"schema_version\":1,\"run_id\":\"distant\",\"document_sha256\":\"ccd11b6d68af492dc8d788f2eda8494a2e4c8b88a4e45b0010ca99bccd4e86d0\",\"domain\":\"vn_residential_rental\",\"risks\":[{\"code\":\"B-DEP-04\",\"kind\":\"present\",\"issue\":\"Synthetic risk\",\"evidence_id\":\"clause-0-52\"}],\"contract\":[{\"clause_id\":\"clause-0-52\",\"label\":\"Điều 1. Tiền cọc\",\"start\":0,\"end\":52,\"text\":\"Điều 1. Tiền cọc\\nBên thuê nhận lại tiền theo Điều 5.\",\"relation\":\"anchor\",\"provenance\":\"grounded_span\"},{\"clause_id\":\"clause-53-72\",\"label\":\"Điều 2. Sử dụng nhà\",\"start\":53,\"end\":72,\"text\":\"Điều 2. Sử dụng nhà\",\"relation\":\"neighbor\",\"provenance\":\"clause_map\"},{\"clause_id\":\"clause-73-89\",\"label\":\"Điều 5. Hoàn cọc\",\"start\":73,\"end\":89,\"text\":\"Điều 5. Hoàn cọc\",\"relation\":\"reference\",\"provenance\":\"clause_map\"}],\"legal_passages\":[],\"guidance\":[]}",
+          "packet_sent": false,
+          "dispatch_attempted": false,
+          "prompt_budget": {
+            "context_window": 10000,
+            "completion_reserve": 400,
+            "safety_margin": 256,
+            "max_guidance_tokens": 2000
+          },
+          "prompt_allowance": 9344,
+          "contract_budget_bytes": 1000,
+          "document_sha256": "ccd11b6d68af492dc8d788f2eda8494a2e4c8b88a4e45b0010ca99bccd4e86d0",
+          "selection_status": "ready",
+          "selected_text_bytes": 119,
+          "mandatory_text_bytes": 70,
+          "selected": [
+            {
+              "clause_id": "clause-0-52",
+              "role": "anchor",
+              "reason": "grounded_evidence",
+              "relation": null
+            },
+            {
+              "clause_id": "clause-73-89",
+              "role": "reference",
+              "reason": "Dẫn chiếu khớp với một tiêu đề được lập chỉ mục.",
+              "relation": {
+                "source_clause_id": "clause-0-52",
+                "target_clause_id": "clause-73-89",
+                "relation_type": "article",
+                "matching_text": "theo Điều 5",
+                "reason": "Dẫn chiếu khớp với một tiêu đề được lập chỉ mục.",
+                "priority": 1,
+                "source_start": 40,
+                "source_end": 51,
+                "target_start": 73,
+                "target_end": 89,
+                "embedded_heading_span": null
+              }
+            },
+            {
+              "clause_id": "clause-53-72",
+              "role": "neighbor",
+              "reason": "adjacent_to_primary",
+              "relation": null
+            }
+          ],
+          "omitted": [],
+          "selection_diagnostics": [],
+          "packing_diagnostics": [],
+          "packet_status": "ready",
+          "packet_diagnostics": [
+            {
+              "code": "missing_legal_evidence",
+              "ids": [
+                "B-DEP-04"
+              ]
+            },
+            {
+              "code": "no_guidance_packed",
+              "ids": []
+            }
+          ],
+          "packet_policy": "strict",
+          "full_prompt_bytes": 2068,
+          "packed_clause_ids": [
+            "clause-0-52",
+            "clause-53-72",
+            "clause-73-89"
+          ],
+          "dispatch_outcome": "response"
+        }
+      },
+      {
+        "id": "competing",
+        "flag": "0",
+        "expected_secondary": [
+          "clause-114-141",
+          "clause-79-113"
+        ],
+        "sent_secondary": [],
+        "sent_references": [],
+        "hit_at_k": 0,
+        "recall_at_k": 0.0,
+        "secondary_tp": 0,
+        "secondary_unlabeled": [],
+        "prompt_bytes": 1461,
+        "prompt_allowance": 9344,
+        "contract_bytes": 73,
+        "contract_budget": 115,
+        "packet_status": "ready",
+        "dispatch": "legacy",
+        "short_term_trace": {}
+      },
+      {
+        "id": "competing",
+        "flag": "1",
+        "expected_secondary": [
+          "clause-114-141",
+          "clause-79-113"
+        ],
+        "sent_secondary": [
+          "clause-79-113"
+        ],
+        "sent_references": [
+          "clause-79-113"
+        ],
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "secondary_tp": 1,
+        "secondary_unlabeled": [],
+        "prompt_bytes": 1897,
+        "prompt_allowance": 9344,
+        "contract_bytes": 115,
+        "contract_budget": 115,
+        "packet_status": "ready",
+        "dispatch": "enhanced",
+        "short_term_trace": {
+          "run_id": "competing",
+          "codes": [
+            "B-DEP-04"
+          ],
+          "mode": "enhanced",
+          "packet": "{\"schema_version\":1,\"run_id\":\"competing\",\"document_sha256\":\"1ea5a963b1ab93b0408c9439addd0210d98b9df3b12faa7ff88d2c7c3cf39479\",\"domain\":\"vn_residential_rental\",\"risks\":[{\"code\":\"B-DEP-04\",\"kind\":\"present\",\"issue\":\"Synthetic risk\",\"evidence_id\":\"clause-0-58\"}],\"contract\":[{\"clause_id\":\"clause-0-58\",\"label\":\"Điều 1. Bàn giao\",\"start\":0,\"end\":58,\"text\":\"Điều 1. Bàn giao\\nXem Phụ lục 1. Tham chiếu Khoản 2 Điều 7.\",\"relation\":\"anchor\",\"provenance\":\"grounded_span\"},{\"clause_id\":\"clause-79-113\",\"label\":\"Điều 7. Trả nhà\",\"start\":79,\"end\":113,\"text\":\"Điều 7. Trả nhà\\n2. Giao chìa khóa.\",\"relation\":\"reference\",\"provenance\":\"clause_map\"}],\"legal_passages\":[],\"guidance\":[]}",
+          "packet_sent": false,
+          "dispatch_attempted": false,
+          "prompt_budget": {
+            "context_window": 10000,
+            "completion_reserve": 400,
+            "safety_margin": 256,
+            "max_guidance_tokens": 2000
+          },
+          "prompt_allowance": 9344,
+          "contract_budget_bytes": 115,
+          "document_sha256": "1ea5a963b1ab93b0408c9439addd0210d98b9df3b12faa7ff88d2c7c3cf39479",
+          "selection_status": "ready",
+          "selected_text_bytes": 115,
+          "mandatory_text_bytes": 73,
+          "selected": [
+            {
+              "clause_id": "clause-0-58",
+              "role": "anchor",
+              "reason": "grounded_evidence",
+              "relation": null
+            },
+            {
+              "clause_id": "clause-79-113",
+              "role": "reference",
+              "reason": "Dẫn chiếu khớp với một Điều và một dấu đầu dòng Khoản duy nhất trong Điều đó.",
+              "relation": {
+                "source_clause_id": "clause-0-58",
+                "target_clause_id": "clause-79-113",
+                "relation_type": "paragraph",
+                "matching_text": "Tham chiếu Khoản 2 Điều 7",
+                "reason": "Dẫn chiếu khớp với một Điều và một dấu đầu dòng Khoản duy nhất trong Điều đó.",
+                "priority": 2,
+                "source_start": 32,
+                "source_end": 57,
+                "target_start": 79,
+                "target_end": 113,
+                "embedded_heading_span": null
+              }
+            }
+          ],
+          "omitted": [
+            {
+              "reason": "over_budget",
+              "clause_id": "clause-114-141",
+              "source_clause_id": "clause-0-58",
+              "matching_text": "Xem Phụ lục 1",
+              "source_start": 17,
+              "source_end": 30,
+              "role": "reference"
+            },
+            {
+              "reason": "over_budget",
+              "clause_id": "clause-59-78",
+              "source_clause_id": null,
+              "matching_text": null,
+              "source_start": null,
+              "source_end": null,
+              "role": "neighbor"
+            }
+          ],
+          "selection_diagnostics": [],
+          "packing_diagnostics": [],
+          "packet_status": "ready",
+          "packet_diagnostics": [
+            {
+              "code": "missing_legal_evidence",
+              "ids": [
+                "B-DEP-04"
+              ]
+            },
+            {
+              "code": "no_guidance_packed",
+              "ids": []
+            }
+          ],
+          "packet_policy": "strict",
+          "full_prompt_bytes": 1897,
+          "packed_clause_ids": [
+            "clause-0-58",
+            "clause-79-113"
+          ],
+          "dispatch_outcome": "response"
+        }
+      },
+      {
+        "id": "ambiguous-and-missing",
+        "flag": "0",
+        "expected_secondary": [],
+        "sent_secondary": [],
+        "sent_references": [],
+        "hit_at_k": 0,
+        "recall_at_k": null,
+        "secondary_tp": 0,
+        "secondary_unlabeled": [],
+        "prompt_bytes": 1447,
+        "prompt_allowance": 9344,
+        "contract_bytes": 56,
+        "contract_budget": 1000,
+        "packet_status": "ready",
+        "dispatch": "legacy",
+        "short_term_trace": {}
+      },
+      {
+        "id": "ambiguous-and-missing",
+        "flag": "1",
+        "expected_secondary": [],
+        "sent_secondary": [
+          "clause-45-60"
+        ],
+        "sent_references": [],
+        "hit_at_k": 0,
+        "recall_at_k": null,
+        "secondary_tp": 0,
+        "secondary_unlabeled": [
+          "clause-45-60"
+        ],
+        "prompt_bytes": 1873,
+        "prompt_allowance": 9344,
+        "contract_bytes": 79,
+        "contract_budget": 1000,
+        "packet_status": "ready",
+        "dispatch": "enhanced",
+        "short_term_trace": {
+          "run_id": "ambiguous-and-missing",
+          "codes": [
+            "B-DEP-04"
+          ],
+          "mode": "enhanced",
+          "packet": "{\"schema_version\":1,\"run_id\":\"ambiguous-and-missing\",\"document_sha256\":\"4a421d2ac1c9d36ae54493f21cebbc1f51dfd1ddeb5931171c1c697bb79629d6\",\"domain\":\"vn_residential_rental\",\"risks\":[{\"code\":\"B-DEP-04\",\"kind\":\"present\",\"issue\":\"Synthetic risk\",\"evidence_id\":\"clause-0-44\"}],\"contract\":[{\"clause_id\":\"clause-0-44\",\"label\":\"Điều 1. Tiền thuê\",\"start\":0,\"end\":44,\"text\":\"Điều 1. Tiền thuê\\nTheo Điều 5. Theo Điều 12.\",\"relation\":\"anchor\",\"provenance\":\"grounded_span\"},{\"clause_id\":\"clause-45-60\",\"label\":\"Điều 5. Đặt cọc\",\"start\":45,\"end\":60,\"text\":\"Điều 5. Đặt cọc\",\"relation\":\"neighbor\",\"provenance\":\"clause_map\"}],\"legal_passages\":[],\"guidance\":[]}",
+          "packet_sent": false,
+          "dispatch_attempted": false,
+          "prompt_budget": {
+            "context_window": 10000,
+            "completion_reserve": 400,
+            "safety_margin": 256,
+            "max_guidance_tokens": 2000
+          },
+          "prompt_allowance": 9344,
+          "contract_budget_bytes": 1000,
+          "document_sha256": "4a421d2ac1c9d36ae54493f21cebbc1f51dfd1ddeb5931171c1c697bb79629d6",
+          "selection_status": "ready",
+          "selected_text_bytes": 79,
+          "mandatory_text_bytes": 56,
+          "selected": [
+            {
+              "clause_id": "clause-0-44",
+              "role": "anchor",
+              "reason": "grounded_evidence",
+              "relation": null
+            },
+            {
+              "clause_id": "clause-45-60",
+              "role": "neighbor",
+              "reason": "adjacent_to_primary",
+              "relation": null
+            }
+          ],
+          "omitted": [],
+          "selection_diagnostics": [
+            {
+              "reason": "ambiguous_target",
+              "clause_id": null,
+              "source_clause_id": "clause-0-44",
+              "matching_text": "Theo Điều 5",
+              "source_start": 18,
+              "source_end": 29,
+              "role": null
+            },
+            {
+              "reason": "missing_target",
+              "clause_id": null,
+              "source_clause_id": "clause-0-44",
+              "matching_text": "Theo Điều 12",
+              "source_start": 31,
+              "source_end": 43,
+              "role": null
+            }
+          ],
+          "packing_diagnostics": [],
+          "packet_status": "ready",
+          "packet_diagnostics": [
+            {
+              "code": "missing_legal_evidence",
+              "ids": [
+                "B-DEP-04"
+              ]
+            },
+            {
+              "code": "no_guidance_packed",
+              "ids": []
+            }
+          ],
+          "packet_policy": "strict",
+          "full_prompt_bytes": 1873,
+          "packed_clause_ids": [
+            "clause-0-44",
+            "clause-45-60"
+          ],
+          "dispatch_outcome": "response"
+        }
+      },
+      {
+        "id": "no-explicit-reference",
+        "flag": "0",
+        "expected_secondary": [],
+        "sent_secondary": [],
+        "sent_references": [],
+        "hit_at_k": 0,
+        "recall_at_k": null,
+        "secondary_tp": 0,
+        "secondary_unlabeled": [],
+        "prompt_bytes": 1413,
+        "prompt_allowance": 9344,
+        "contract_bytes": 23,
+        "contract_budget": 1000,
+        "packet_status": "ready",
+        "dispatch": "legacy",
+        "short_term_trace": {}
+      },
+      {
+        "id": "no-explicit-reference",
+        "flag": "1",
+        "expected_secondary": [],
+        "sent_secondary": [
+          "clause-17-34"
+        ],
+        "sent_references": [],
+        "hit_at_k": 0,
+        "recall_at_k": null,
+        "secondary_tp": 0,
+        "secondary_unlabeled": [
+          "clause-17-34"
+        ],
+        "prompt_bytes": 1838,
+        "prompt_allowance": 9344,
+        "contract_bytes": 46,
+        "contract_budget": 1000,
+        "packet_status": "ready",
+        "dispatch": "enhanced",
+        "short_term_trace": {
+          "run_id": "no-explicit-reference",
+          "codes": [
+            "B-DEP-04"
+          ],
+          "mode": "enhanced",
+          "packet": "{\"schema_version\":1,\"run_id\":\"no-explicit-reference\",\"document_sha256\":\"421686be0282244da4527f3f1bebe057a8ba4958c420ec184d8c6f5a17240c07\",\"domain\":\"vn_residential_rental\",\"risks\":[{\"code\":\"B-DEP-04\",\"kind\":\"present\",\"issue\":\"Synthetic risk\",\"evidence_id\":\"clause-0-16\"}],\"contract\":[{\"clause_id\":\"clause-0-16\",\"label\":\"Điều 1. Thời hạn\",\"start\":0,\"end\":16,\"text\":\"Điều 1. Thời hạn\",\"relation\":\"anchor\",\"provenance\":\"grounded_span\"},{\"clause_id\":\"clause-17-34\",\"label\":\"Điều 2. Tiền thuê\",\"start\":17,\"end\":34,\"text\":\"Điều 2. Tiền thuê\",\"relation\":\"neighbor\",\"provenance\":\"clause_map\"}],\"legal_passages\":[],\"guidance\":[]}",
+          "packet_sent": false,
+          "dispatch_attempted": false,
+          "prompt_budget": {
+            "context_window": 10000,
+            "completion_reserve": 400,
+            "safety_margin": 256,
+            "max_guidance_tokens": 2000
+          },
+          "prompt_allowance": 9344,
+          "contract_budget_bytes": 1000,
+          "document_sha256": "421686be0282244da4527f3f1bebe057a8ba4958c420ec184d8c6f5a17240c07",
+          "selection_status": "ready",
+          "selected_text_bytes": 46,
+          "mandatory_text_bytes": 23,
+          "selected": [
+            {
+              "clause_id": "clause-0-16",
+              "role": "anchor",
+              "reason": "grounded_evidence",
+              "relation": null
+            },
+            {
+              "clause_id": "clause-17-34",
+              "role": "neighbor",
+              "reason": "adjacent_to_primary",
+              "relation": null
+            }
+          ],
+          "omitted": [],
+          "selection_diagnostics": [],
+          "packing_diagnostics": [],
+          "packet_status": "ready",
+          "packet_diagnostics": [
+            {
+              "code": "missing_legal_evidence",
+              "ids": [
+                "B-DEP-04"
+              ]
+            },
+            {
+              "code": "no_guidance_packed",
+              "ids": []
+            }
+          ],
+          "packet_policy": "strict",
+          "full_prompt_bytes": 1838,
+          "packed_clause_ids": [
+            "clause-0-16",
+            "clause-17-34"
+          ],
+          "dispatch_outcome": "response"
+        }
+      },
+      {
+        "id": "mandatory-overflow",
+        "flag": "0",
+        "expected_secondary": [
+          "clause-30-46"
+        ],
+        "sent_secondary": [],
+        "sent_references": [],
+        "hit_at_k": 0,
+        "recall_at_k": 0.0,
+        "secondary_tp": 0,
+        "secondary_unlabeled": [],
+        "prompt_bytes": 1430,
+        "prompt_allowance": 9344,
+        "contract_bytes": 39,
+        "contract_budget": 1,
+        "packet_status": "ready",
+        "dispatch": "legacy",
+        "short_term_trace": {}
+      },
+      {
+        "id": "mandatory-overflow",
+        "flag": "1",
+        "expected_secondary": [
+          "clause-30-46"
+        ],
+        "sent_secondary": [],
+        "sent_references": [],
+        "hit_at_k": 0,
+        "recall_at_k": 0.0,
+        "secondary_tp": 0,
+        "secondary_unlabeled": [],
+        "prompt_bytes": 1430,
+        "prompt_allowance": 9344,
+        "contract_bytes": 39,
+        "contract_budget": 1,
+        "packet_status": "ready",
+        "dispatch": "legacy",
+        "short_term_trace": {
+          "run_id": "mandatory-overflow",
+          "codes": [
+            "B-DEP-04"
+          ],
+          "mode": "legacy",
+          "packet": "{\"schema_version\":1,\"run_id\":\"mandatory-overflow\",\"document_sha256\":\"84889ebedd177b74dcc1792e088a2b8710d07a332ee3838c4656b8dffb07b6c0\",\"domain\":\"vn_residential_rental\",\"risks\":[{\"code\":\"B-DEP-04\",\"kind\":\"present\",\"issue\":\"Synthetic risk\",\"evidence_id\":\"clause-0-29\"}],\"contract\":[{\"clause_id\":\"clause-0-29\",\"label\":\"Điều 1. Tiền cọc\",\"start\":0,\"end\":29,\"text\":\"Điều 1. Tiền cọc\\nTheo Điều 5.\",\"relation\":\"anchor\",\"provenance\":\"grounded_span\"}],\"legal_passages\":[],\"guidance\":[]}",
+          "packet_sent": false,
+          "dispatch_attempted": false,
+          "prompt_budget": {
+            "context_window": 10000,
+            "completion_reserve": 400,
+            "safety_margin": 256,
+            "max_guidance_tokens": 2000
+          },
+          "prompt_allowance": 9344,
+          "contract_budget_bytes": 1,
+          "document_sha256": "84889ebedd177b74dcc1792e088a2b8710d07a332ee3838c4656b8dffb07b6c0",
+          "selection_status": "mandatory_over_budget",
+          "selected_text_bytes": 0,
+          "mandatory_text_bytes": 39,
+          "selected": [],
+          "omitted": [
+            {
+              "reason": "mandatory_over_budget",
+              "clause_id": "clause-0-29",
+              "source_clause_id": null,
+              "matching_text": null,
+              "source_start": null,
+              "source_end": null,
+              "role": "anchor"
+            },
+            {
+              "reason": "blocked_by_mandatory_budget",
+              "clause_id": "clause-30-46",
+              "source_clause_id": "clause-0-29",
+              "matching_text": "Theo Điều 5",
+              "source_start": 17,
+              "source_end": 28,
+              "role": "reference"
+            }
+          ],
+          "selection_diagnostics": [],
+          "packing_diagnostics": [],
+          "fallback_reason": "mandatory_over_budget",
+          "packet_status": "ready",
+          "packet_diagnostics": [
+            {
+              "code": "missing_legal_evidence",
+              "ids": [
+                "B-DEP-04"
+              ]
+            },
+            {
+              "code": "no_guidance_packed",
+              "ids": []
+            }
+          ],
+          "packet_policy": "legacy",
+          "legacy_prompt_bytes": 1430,
+          "dispatch_outcome": "response"
+        }
+      }
+    ],
+    "fixtures": [
+      {
+        "id": "distant",
+        "sections": [
+          "Điều 1. Tiền cọc\nBên thuê nhận lại tiền theo Điều 5.",
+          "Điều 2. Sử dụng nhà",
+          "Điều 5. Hoàn cọc"
+        ],
+        "primary_clause_id": "clause-0-52",
+        "expected_relevant_ids": [
+          "clause-73-89"
+        ],
+        "budget_bytes": 1000,
+        "expected_status": "ready"
+      },
+      {
+        "id": "competing",
+        "sections": [
+          "Điều 1. Bàn giao\nXem Phụ lục 1. Tham chiếu Khoản 2 Điều 7.",
+          "Điều 2. Sử dụng nhà",
+          "Điều 7. Trả nhà\n2. Giao chìa khóa.",
+          "Phụ lục 1. Danh mục tài sản"
+        ],
+        "primary_clause_id": "clause-0-58",
+        "expected_relevant_ids": [
+          "clause-79-113",
+          "clause-114-141"
+        ],
+        "budget_bytes": 115,
+        "expected_status": "ready"
+      },
+      {
+        "id": "ambiguous-and-missing",
+        "sections": [
+          "Điều 1. Tiền thuê\nTheo Điều 5. Theo Điều 12.",
+          "Điều 5. Đặt cọc",
+          "Điều 5. Bàn giao"
+        ],
+        "primary_clause_id": "clause-0-44",
+        "expected_relevant_ids": [],
+        "budget_bytes": 1000,
+        "expected_status": "ready"
+      },
+      {
+        "id": "no-explicit-reference",
+        "sections": [
+          "Điều 1. Thời hạn",
+          "Điều 2. Tiền thuê"
+        ],
+        "primary_clause_id": "clause-0-16",
+        "expected_relevant_ids": [],
+        "budget_bytes": 1000,
+        "expected_status": "ready"
+      },
+      {
+        "id": "mandatory-overflow",
+        "sections": [
+          "Điều 1. Tiền cọc\nTheo Điều 5.",
+          "Điều 5. Hoàn cọc"
+        ],
+        "primary_clause_id": "clause-0-29",
+        "expected_relevant_ids": [
+          "clause-30-46"
+        ],
+        "budget_bytes": 1,
+        "expected_status": "mandatory_over_budget"
+      }
+    ],
+    "label_status": "scripted_expected_references"
+  },
+  "explanation": {
+    "summary": {
+      "cases": 8,
+      "arm_checks_passed": {
+        "legacy": 8,
+        "enhanced": 8
+      },
+      "enhanced_modes": {
+        "enhanced": 6,
+        "legacy": 2,
+        "skipped": 0
+      }
+    },
+    "fixtures": [
+      {
+        "id": "AB-01-deposit-refund",
+        "code": "B-DEP-04",
+        "clauses": [
+          "Bên A hoàn cọc trong 7 ngày kể từ khi ký biên bản trả nhà."
+        ],
+        "quote_clause": 0,
+        "issue": "Mốc ký biên bản chưa có thời hạn.",
+        "attached_passages": [
+          {
+            "chunk_id": 71,
+            "fixture_id": "fixture_payment",
+            "text": "Đoạn giữ chỗ tổng hợp để kiểm tra liên kết dữ liệu. Không có nội dung quy phạm."
+          }
+        ],
+        "fixture_heuristic_ids": [
+          "deposit_refund_clock"
+        ],
+        "context_window": 10000,
+        "retrieval_error": false,
+        "reply": {
+          "summary": "Cần làm rõ thời điểm ký biên bản [L1].",
+          "recommendation": "Đề nghị hai bên ghi rõ điều kiện áp dụng."
+        },
+        "expected": {
+          "legacy": {
+            "mode": "legacy",
+            "outcome": "accepted",
+            "citation_chunks": [
+              71
+            ],
+            "guidance_ids": []
+          },
+          "enhanced": {
+            "mode": "enhanced",
+            "outcome": "accepted",
+            "citation_chunks": [
+              71
+            ],
+            "guidance_ids": [
+              "deposit_refund_clock"
+            ]
+          }
+        },
+        "label_status": "scripted_expected_output",
+        "replay": {
+          "legacy": {
+            "outcome": "accepted",
+            "checks": {
+              "mode_and_fallback": true,
+              "citation_validation": true,
+              "citation_scope": true,
+              "packet_completeness": null,
+              "guidance_traceability": null,
+              "guidance_selection": true,
+              "budget_compliance": null,
+              "call_count": true,
+              "evidence_preservation": true
+            },
+            "passed": true
+          },
+          "enhanced": {
+            "outcome": "accepted",
+            "checks": {
+              "mode_and_fallback": true,
+              "citation_validation": true,
+              "citation_scope": true,
+              "packet_completeness": true,
+              "guidance_traceability": true,
+              "guidance_selection": true,
+              "budget_compliance": true,
+              "call_count": true,
+              "evidence_preservation": true
+            },
+            "passed": true
+          }
+        },
+        "prediction_status": "NOT EVALUATED",
+        "predicted_explanation": null,
+        "reviewer": null,
+        "review_notes": null
+      },
+      {
+        "id": "AB-02-early-exit",
+        "code": "B-DEP-03",
+        "clauses": [
+          "Bên thuê mất cọc nếu dọn đi trước kỳ hạn."
+        ],
+        "quote_clause": 0,
+        "issue": "Điều kiện giữ cọc chưa phân biệt các cách chấm dứt.",
+        "attached_passages": [],
+        "fixture_heuristic_ids": [
+          "deposit_forfeiture"
+        ],
+        "context_window": 10000,
+        "retrieval_error": false,
+        "reply": {
+          "summary": "Cần làm rõ cách thực hiện điều khoản.",
+          "recommendation": "Đề nghị hai bên ghi rõ điều kiện áp dụng."
+        },
+        "expected": {
+          "legacy": {
+            "mode": "legacy",
+            "outcome": "accepted",
+            "citation_chunks": [],
+            "guidance_ids": []
+          },
+          "enhanced": {
+            "mode": "enhanced",
+            "outcome": "accepted",
+            "citation_chunks": [],
+            "guidance_ids": [
+              "deposit_forfeiture"
+            ]
+          }
+        },
+        "label_status": "scripted_expected_output",
+        "replay": {
+          "legacy": {
+            "outcome": "accepted",
+            "checks": {
+              "mode_and_fallback": true,
+              "citation_validation": true,
+              "citation_scope": true,
+              "packet_completeness": null,
+              "guidance_traceability": null,
+              "guidance_selection": true,
+              "budget_compliance": null,
+              "call_count": true,
+              "evidence_preservation": true
+            },
+            "passed": true
+          },
+          "enhanced": {
+            "outcome": "accepted",
+            "checks": {
+              "mode_and_fallback": true,
+              "citation_validation": true,
+              "citation_scope": true,
+              "packet_completeness": true,
+              "guidance_traceability": true,
+              "guidance_selection": true,
+              "budget_compliance": true,
+              "call_count": true,
+              "evidence_preservation": true
+            },
+            "passed": true
+          }
+        },
+        "prediction_status": "NOT EVALUATED",
+        "predicted_explanation": null,
+        "reviewer": null,
+        "review_notes": null
+      },
+      {
+        "id": "AB-03-repair-no-law",
+        "code": "B-MNT-04",
+        "clauses": [
+          "Bên thuê được sửa chữa khẩn cấp và yêu cầu hoàn trả chi phí khi có phiếu thu."
+        ],
+        "quote_clause": 0,
+        "issue": "Cần làm rõ chứng từ và thời hạn hoàn trả.",
+        "attached_passages": [],
+        "fixture_heuristic_ids": [
+          "repair_reimbursement"
+        ],
+        "context_window": 10000,
+        "retrieval_error": false,
+        "reply": {
+          "summary": "Cần xác nhận hạn nộp chứng từ [L99].",
+          "recommendation": "Đề nghị hai bên ghi rõ điều kiện áp dụng."
+        },
+        "expected": {
+          "legacy": {
+            "mode": "legacy",
+            "outcome": "rejected",
+            "citation_chunks": [],
+            "guidance_ids": []
+          },
+          "enhanced": {
+            "mode": "enhanced",
+            "outcome": "rejected",
+            "citation_chunks": [],
+            "guidance_ids": [
+              "repair_reimbursement"
+            ],
+            "warning_contains": "missing_legal_evidence"
+          }
+        },
+        "label_status": "scripted_expected_output",
+        "replay": {
+          "legacy": {
+            "outcome": "rejected",
+            "checks": {
+              "mode_and_fallback": true,
+              "citation_validation": true,
+              "citation_scope": true,
+              "packet_completeness": null,
+              "guidance_traceability": null,
+              "guidance_selection": true,
+              "budget_compliance": null,
+              "call_count": true,
+              "evidence_preservation": true
+            },
+            "passed": true
+          },
+          "enhanced": {
+            "outcome": "rejected",
+            "checks": {
+              "mode_and_fallback": true,
+              "citation_validation": true,
+              "citation_scope": true,
+              "packet_completeness": true,
+              "guidance_traceability": true,
+              "guidance_selection": true,
+              "budget_compliance": true,
+              "call_count": true,
+              "evidence_preservation": true
+            },
+            "passed": true
+          }
+        },
+        "prediction_status": "NOT EVALUATED",
+        "predicted_explanation": null,
+        "reviewer": null,
+        "review_notes": null
+      },
+      {
+        "id": "AB-04-cross-clause",
+        "required_clause_indices": [
+          0,
+          1
+        ],
+        "code": "B-TRM-06",
+        "clauses": [
+          "Bên thuê trả căn hộ vào ngày cuối tháng.",
+          "Chìa khóa được giao cho lễ tân theo giấy nhận."
+        ],
+        "quote_clause": 0,
+        "issue": "Lễ tân có thể nhận khóa trước khi chủ nhà ký.",
+        "attached_passages": [
+          {
+            "chunk_id": 72,
+            "fixture_id": "fixture_handover",
+            "text": "Đoạn tổng hợp để kiểm tra định danh bàn giao. Không có nội dung quy phạm."
+          }
+        ],
+        "fixture_heuristic_ids": [
+          "return_milestones"
+        ],
+        "context_window": 10000,
+        "retrieval_error": false,
+        "reply": {
+          "summary": "Cần phân biệt ngày gửi khóa với ngày ký [L1].",
+          "recommendation": "Đề nghị hai bên ghi rõ điều kiện áp dụng."
+        },
+        "expected": {
+          "legacy": {
+            "mode": "legacy",
+            "outcome": "accepted",
+            "citation_chunks": [
+              72
+            ],
+            "guidance_ids": []
+          },
+          "enhanced": {
+            "mode": "enhanced",
+            "outcome": "accepted",
+            "citation_chunks": [
+              72
+            ],
+            "guidance_ids": [
+              "return_milestones"
+            ]
+          }
+        },
+        "label_status": "scripted_expected_output",
+        "replay": {
+          "legacy": {
+            "outcome": "accepted",
+            "checks": {
+              "mode_and_fallback": true,
+              "citation_validation": true,
+              "citation_scope": true,
+              "packet_completeness": null,
+              "guidance_traceability": null,
+              "guidance_selection": true,
+              "budget_compliance": null,
+              "call_count": true,
+              "evidence_preservation": true
+            },
+            "passed": true
+          },
+          "enhanced": {
+            "outcome": "accepted",
+            "checks": {
+              "mode_and_fallback": true,
+              "citation_validation": true,
+              "citation_scope": true,
+              "packet_completeness": true,
+              "guidance_traceability": true,
+              "guidance_selection": true,
+              "budget_compliance": true,
+              "call_count": true,
+              "evidence_preservation": true
+            },
+            "passed": true
+          }
+        },
+        "prediction_status": "NOT EVALUATED",
+        "predicted_explanation": null,
+        "reviewer": null,
+        "review_notes": null
+      },
+      {
+        "id": "AB-05-no-approved",
+        "code": "B-DEP-04",
+        "clauses": [
+          "Bên A hoàn cọc trong 7 ngày kể từ khi ký biên bản trả nhà."
+        ],
+        "quote_clause": 0,
+        "issue": "Cần xác định mốc bắt đầu tính hạn.",
+        "attached_passages": [
+          {
+            "chunk_id": 71,
+            "fixture_id": "fixture_payment",
+            "text": "Đoạn giữ chỗ tổng hợp để kiểm tra liên kết dữ liệu. Không có nội dung quy phạm."
+          }
+        ],
+        "fixture_heuristic_ids": [],
+        "context_window": 10000,
+        "retrieval_error": false,
+        "reply": {
+          "summary": "Nên bổ sung hạn ký biên bản [L1].",
+          "recommendation": "Đề nghị hai bên ghi rõ điều kiện áp dụng."
+        },
+        "expected": {
+          "legacy": {
+            "mode": "legacy",
+            "outcome": "accepted",
+            "citation_chunks": [
+              71
+            ],
+            "guidance_ids": []
+          },
+          "enhanced": {
+            "mode": "legacy",
+            "outcome": "accepted",
+            "citation_chunks": [
+              71
+            ],
+            "guidance_ids": [],
+            "warning_contains": "no_guidance_packed"
+          }
+        },
+        "label_status": "scripted_expected_output",
+        "replay": {
+          "legacy": {
+            "outcome": "accepted",
+            "checks": {
+              "mode_and_fallback": true,
+              "citation_validation": true,
+              "citation_scope": true,
+              "packet_completeness": null,
+              "guidance_traceability": null,
+              "guidance_selection": true,
+              "budget_compliance": null,
+              "call_count": true,
+              "evidence_preservation": true
+            },
+            "passed": true
+          },
+          "enhanced": {
+            "outcome": "accepted",
+            "checks": {
+              "mode_and_fallback": true,
+              "citation_validation": true,
+              "citation_scope": true,
+              "packet_completeness": null,
+              "guidance_traceability": null,
+              "guidance_selection": true,
+              "budget_compliance": true,
+              "call_count": true,
+              "evidence_preservation": true
+            },
+            "passed": true
+          }
+        },
+        "prediction_status": "NOT EVALUATED",
+        "predicted_explanation": null,
+        "reviewer": null,
+        "review_notes": null
+      },
+      {
+        "id": "AB-07-dropped-chunk",
+        "code": "B-DEP-04",
+        "clauses": [
+          "Bên A hoàn cọc trong 7 ngày kể từ khi ký biên bản trả nhà."
+        ],
+        "quote_clause": 0,
+        "issue": "Cần xác định văn bản làm mốc.",
+        "attached_passages": [
+          {
+            "chunk_id": 71,
+            "fixture_id": "fixture_payment",
+            "text": "Đoạn giữ chỗ tổng hợp để kiểm tra liên kết dữ liệu. Không có nội dung quy phạm.",
+            "repeat": 250
+          },
+          {
+            "chunk_id": 72,
+            "fixture_id": "fixture_handover",
+            "text": "Đoạn tổng hợp để kiểm tra định danh bàn giao. Không có nội dung quy phạm."
+          }
+        ],
+        "fixture_heuristic_ids": [
+          "deposit_refund_clock"
+        ],
+        "context_window": 10000,
+        "retrieval_error": false,
+        "reply": {
+          "summary": "Cần xác định ngày đối chiếu [L2].",
+          "recommendation": "Đề nghị hai bên ghi rõ điều kiện áp dụng."
+        },
+        "expected": {
+          "legacy": {
+            "mode": "legacy",
+            "outcome": "accepted",
+            "citation_chunks": [
+              71,
+              72
+            ],
+            "guidance_ids": []
+          },
+          "enhanced": {
+            "mode": "enhanced",
+            "outcome": "rejected",
+            "citation_chunks": [
+              72
+            ],
+            "guidance_ids": [
+              "deposit_refund_clock"
+            ],
+            "warning_contains": "legal_passage_over_budget"
+          }
+        },
+        "label_status": "scripted_expected_output",
+        "replay": {
+          "legacy": {
+            "outcome": "accepted",
+            "checks": {
+              "mode_and_fallback": true,
+              "citation_validation": true,
+              "citation_scope": true,
+              "packet_completeness": null,
+              "guidance_traceability": null,
+              "guidance_selection": true,
+              "budget_compliance": null,
+              "call_count": true,
+              "evidence_preservation": true
+            },
+            "passed": true
+          },
+          "enhanced": {
+            "outcome": "rejected",
+            "checks": {
+              "mode_and_fallback": true,
+              "citation_validation": true,
+              "citation_scope": true,
+              "packet_completeness": true,
+              "guidance_traceability": true,
+              "guidance_selection": true,
+              "budget_compliance": true,
+              "call_count": true,
+              "evidence_preservation": true
+            },
+            "passed": true
+          }
+        },
+        "prediction_status": "NOT EVALUATED",
+        "predicted_explanation": null,
+        "reviewer": null,
+        "review_notes": null
+      },
+      {
+        "id": "AB-09-retrieval-error",
+        "code": "B-DEP-04",
+        "clauses": [
+          "Bên A hoàn cọc trong 7 ngày kể từ khi ký biên bản trả nhà."
+        ],
+        "quote_clause": 0,
+        "issue": "Cần kiểm tra điều kiện hoàn cọc.",
+        "attached_passages": [
+          {
+            "chunk_id": 71,
+            "fixture_id": "fixture_payment",
+            "text": "Đoạn giữ chỗ tổng hợp để kiểm tra liên kết dữ liệu. Không có nội dung quy phạm."
+          }
+        ],
+        "fixture_heuristic_ids": [
+          "deposit_refund_clock"
+        ],
+        "context_window": 10000,
+        "retrieval_error": true,
+        "reply": {
+          "summary": "Cần bổ sung ngày hoàn tiền [L1].",
+          "recommendation": "Đề nghị hai bên ghi rõ điều kiện áp dụng."
+        },
+        "expected": {
+          "legacy": {
+            "mode": "legacy",
+            "outcome": "accepted",
+            "citation_chunks": [
+              71
+            ],
+            "guidance_ids": []
+          },
+          "enhanced": {
+            "mode": "legacy",
+            "outcome": "accepted",
+            "citation_chunks": [
+              71
+            ],
+            "guidance_ids": [],
+            "warning_contains": "context packet unavailable"
+          }
+        },
+        "label_status": "scripted_expected_output",
+        "replay": {
+          "legacy": {
+            "outcome": "accepted",
+            "checks": {
+              "mode_and_fallback": true,
+              "citation_validation": true,
+              "citation_scope": true,
+              "packet_completeness": null,
+              "guidance_traceability": null,
+              "guidance_selection": true,
+              "budget_compliance": null,
+              "call_count": true,
+              "evidence_preservation": true
+            },
+            "passed": true
+          },
+          "enhanced": {
+            "outcome": "accepted",
+            "checks": {
+              "mode_and_fallback": true,
+              "citation_validation": true,
+              "citation_scope": true,
+              "packet_completeness": null,
+              "guidance_traceability": null,
+              "guidance_selection": true,
+              "budget_compliance": true,
+              "call_count": true,
+              "evidence_preservation": true
+            },
+            "passed": true
+          }
+        },
+        "prediction_status": "NOT EVALUATED",
+        "predicted_explanation": null,
+        "reviewer": null,
+        "review_notes": null
+      },
+      {
+        "id": "AB-11-citation-alias",
+        "code": "B-DEP-04",
+        "clauses": [
+          "Bên A hoàn cọc trong 7 ngày kể từ khi ký biên bản trả nhà."
+        ],
+        "quote_clause": 0,
+        "issue": "Mốc hoàn cọc chưa rõ.",
+        "attached_passages": [
+          {
+            "chunk_id": 71,
+            "fixture_id": "fixture_payment",
+            "text": "Đoạn giữ chỗ tổng hợp để kiểm tra liên kết dữ liệu. Không có nội dung quy phạm."
+          }
+        ],
+        "fixture_heuristic_ids": [
+          "deposit_refund_clock"
+        ],
+        "context_window": 10000,
+        "retrieval_error": false,
+        "reply": {
+          "summary": "Cần làm rõ mốc hoàn cọc [L01].",
+          "recommendation": "Đề nghị hai bên ghi rõ điều kiện áp dụng."
+        },
+        "expected": {
+          "legacy": {
+            "mode": "legacy",
+            "outcome": "accepted",
+            "citation_chunks": [
+              71
+            ],
+            "guidance_ids": []
+          },
+          "enhanced": {
+            "mode": "enhanced",
+            "outcome": "rejected",
+            "citation_chunks": [
+              71
+            ],
+            "guidance_ids": [
+              "deposit_refund_clock"
+            ]
+          }
+        },
+        "label_status": "scripted_expected_output",
+        "replay": {
+          "legacy": {
+            "outcome": "accepted",
+            "checks": {
+              "mode_and_fallback": true,
+              "citation_validation": true,
+              "citation_scope": true,
+              "packet_completeness": null,
+              "guidance_traceability": null,
+              "guidance_selection": true,
+              "budget_compliance": null,
+              "call_count": true,
+              "evidence_preservation": true
+            },
+            "passed": true
+          },
+          "enhanced": {
+            "outcome": "rejected",
+            "checks": {
+              "mode_and_fallback": true,
+              "citation_validation": true,
+              "citation_scope": true,
+              "packet_completeness": true,
+              "guidance_traceability": true,
+              "guidance_selection": true,
+              "budget_compliance": true,
+              "call_count": true,
+              "evidence_preservation": true
+            },
+            "passed": true
+          }
+        },
+        "prediction_status": "NOT EVALUATED",
+        "predicted_explanation": null,
+        "reviewer": null,
+        "review_notes": null
+      }
+    ]
+  }
+}

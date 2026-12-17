@@ -15,6 +15,7 @@ import shutil
 import subprocess
 import tempfile
 import zipfile
+from contextvars import ContextVar
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -103,12 +104,15 @@ def _utf16_name(s: str) -> bytes:
     return s.encode("utf-16-le")
 
 
+RUN_SCRATCH: ContextVar[Path | None] = ContextVar("run_scratch", default=None)
+
+
 def _sniff_zip(data: bytes) -> str:
     try:
         with zipfile.ZipFile(io.BytesIO(data)) as z:
             names = set(z.namelist())
             mimetype = z.read("mimetype").decode("ascii", "replace").strip() \
-                if "mimetype" in names else ""
+                if "mimetype" in names and z.getinfo("mimetype").file_size <= 1024 else ""
     except zipfile.BadZipFile:
         raise IngestError("unsupported_type", "file looks like a ZIP archive but is corrupt") from None
     if "word/document.xml" in names:
@@ -168,6 +172,19 @@ def sniff(data: bytes) -> str:
     if _looks_like_text(data):
         return "txt"
     raise IngestError("unsupported_type", "unrecognised binary file")
+
+
+def validate_upload(data: bytes, expanded_limit: int) -> None:
+    kind = sniff(data)
+    if kind not in {"txt", "docx", "doc", "pdf"}:
+        raise IngestError("unsupported_type", "Use TXT, DOCX, DOC or PDF with a text layer.")
+    if kind == "docx":
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            entries = archive.infolist()
+            if len(entries) > 4096 or sum(entry.file_size for entry in entries) > expanded_limit:
+                raise IngestError("upload_too_large", "The expanded Word document exceeds the upload limit.")
+            if any(entry.flag_bits & 1 for entry in entries):
+                raise IngestError("encrypted", "Remove document password protection and upload again.")
 
 
 # ---------------- shared helpers ----------------
@@ -314,7 +331,10 @@ def convert_with_soffice(data: bytes, src_ext: str, target: str) -> bytes:
     if exe is None:
         raise IngestError("conversion_failed",
                           "LibreOffice (soffice) is required to read this file type but is not installed")
-    with tempfile.TemporaryDirectory(prefix="ingest_") as d:
+    scratch = RUN_SCRATCH.get()
+    if scratch is not None:
+        scratch.mkdir(mode=0o700)
+    with tempfile.TemporaryDirectory(prefix="ingest_", dir=scratch) as d:
         src = Path(d) / f"in{src_ext}"
         src.write_bytes(data)
         cmd = [exe, f"-env:UserInstallation={Path(d, 'profile').as_uri()}", "--headless",
@@ -326,8 +346,7 @@ def convert_with_soffice(data: bytes, src_ext: str, target: str) -> bytes:
                               f"LibreOffice did not finish within {SOFFICE_TIMEOUT}s") from None
         outs = list(Path(d, "out").glob("in.*"))
         if r.returncode != 0 or not outs:
-            detail = (r.stderr or r.stdout).strip()[:300] or f"exit code {r.returncode}"
-            raise IngestError("conversion_failed", f"LibreOffice could not convert the file ({detail})")
+            raise IngestError("conversion_failed", "LibreOffice could not convert the file.")
         return outs[0].read_bytes()
 
 
@@ -365,7 +384,7 @@ def _pdftotext(data: bytes, layout: bool) -> list[str]:
     if r.returncode != 0:
         if "password" in err.lower() or "encrypt" in err.lower():
             raise IngestError("encrypted", "the PDF is password-protected; remove the password and retry")
-        raise IngestError("conversion_failed", f"pdftotext failed ({err.strip()[:300]})")
+        raise IngestError("conversion_failed", "PDF text extraction failed.")
     pages = r.stdout.decode("utf-8", "replace").split("\f")
     if pages and not pages[-1].strip():
         pages.pop()                                  # pdftotext ends every page with \f
@@ -433,9 +452,7 @@ def join_pages(doc: Document, texts: list[str], routes: list[str], quality: list
         pos += len(text) + 1
     doc.text = "\n".join(parts)
     if removed:
-        uniq = sorted({_edge_key(l) for l in removed})
-        doc.warnings.append(f"removed {len(removed)} running header/footer/page-number lines: "
-                            + "; ".join(repr(u) for u in uniq[:8]) + (" …" if len(uniq) > 8 else ""))
+        doc.warnings.append(f"removed {len(removed)} running header/footer/page-number lines")
     return removed
 
 
@@ -557,7 +574,7 @@ def _finish(doc: Document) -> None:
     if marked >= MIN_MARKED_WORDS and len(bad) > MAX_IMPLAUSIBLE * marked:
         doc.warnings.append(
             f"{len(bad)}/{marked} words ({len(bad) / marked:.0%}) are impossible as Vietnamese "
-            f"(e.g. {', '.join(repr(w) for w in bad[:4])}); the text layer is probably mis-encoded "
+            "the text layer is probably mis-encoded "
             f"and quotes may not match the visible document")
     add_structure(doc)
 
@@ -572,7 +589,7 @@ def add_structure(doc: Document) -> None:
         from application.modules.ingestion.structure import segment
         from application.modules.ingestion.structure_llm import segment_auto
         if structure_llm_enabled():
-            doc.structure, dg, warns = segment_auto(doc.text)
+            doc.structure, dg, warns = segment_auto(doc.text, use_cache=RUN_SCRATCH.get() is None)
         else:
             doc.structure, dg = segment(doc.text)
             warns = [f"structure: tier-1 not confident ({', '.join(dg.reasons)}); LLM fallback is off"] if dg.needs_fallback else []
@@ -583,4 +600,4 @@ def add_structure(doc: Document) -> None:
                                 "tier": 2 if "tier2" in dg.reasons else 1}
     except Exception as e:                                  # noqa: BLE001 - see docstring
         doc.structure = Structure()
-        doc.warnings.append(f"structure: clause map failed ({type(e).__name__}: {e})")
+        doc.warnings.append(f"structure: clause map failed ({type(e).__name__})")

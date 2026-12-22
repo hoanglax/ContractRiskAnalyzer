@@ -21,7 +21,7 @@ services:
       PIPELINE_LLM_CONFIG: /app/backend/llm.openrouter.toml
       RUNS_DIR: /app/runs
       RELEASE_SMOKE_MODE: "${RELEASE_SMOKE_MODE:-0}"
-      DETECTION_MODE: all
+      DETECTION_MODE: group
     ports:
       - "127.0.0.1:${PORT:-8000}:8000"
     volumes:

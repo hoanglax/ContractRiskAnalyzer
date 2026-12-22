@@ -82,7 +82,7 @@ def fix_prompt(rejected: list[tuple[Finding, str]]) -> str:
     return FIX.format(items=items)
 
 
-def detect(doc: Document, lens: list[LookFor], *, task: str = "detect", max_tokens: int = 8000,
+def detect(doc: Document, lens: list[LookFor], *, task: str = "detect", max_tokens: int = 16000,
            temperature: float | None = None, retries: int = RETRIES) -> dict:
     """-> {"kept": [Finding], "rejected": [(Finding, why)], "warnings": [str], "error": str|None,
            "attempts": [{"raw", "finish", "usage", "model", "seconds", "kept", "rejected", "error"}]}

@@ -214,7 +214,7 @@ function render(rec) {
 function card(it) {
   const parties = [...new Set(it.risks.map(r => PARTY_VI[r.party]))].join(", ");
   const ex = it.explanation;
-  const verified = it.basis.filter(b => b.provenance?.status === "text_verified");
+  const passages = (it.basis || []).filter(b => b.label && b.text);
   const cons = [...new Set(it.risks.flatMap(r => r.consequences))];
   return `<div class="card ${it.severity}" id="c${it.n}">
     <div class="head"><span class="sev ${it.severity}">${SEV_VI[it.severity]}</span>
@@ -229,11 +229,13 @@ function card(it) {
             <div class="note">Chưa có giải thích tự động cho mục này.</div>`}
     ${it.kind !== "present" ? '<div class="note">Mục "còn thiếu" có thể sai nếu nội dung nằm ở phụ lục hoặc diễn đạt khác; hãy tự kiểm tra lại hợp đồng.</div>' : ""}
     <div class="label">Căn cứ pháp luật</div>
-    ${verified.length ? '<div class="note">Đã đối chiếu văn bản nguồn. Việc áp dụng cho hợp đồng này cần được kiểm tra riêng.</div>' +
-       verified.map(b => `<details><summary>${esc(b.label)}</summary><div class="law">${esc(b.text)}</div>
-       <div>${esc(b.provenance.document_number)} · ${esc(b.provenance.version)}</div>
-       <a href="${esc(b.provenance.official_url)}" rel="noreferrer" target="_blank">Văn bản chính thức</a></details>`).join("")
-       : '<div class="sub">Chưa có trích đoạn pháp luật được đối chiếu nguồn chính thức cho mục này.</div>'}
+    ${passages.length ? '<div class="note">Trích đoạn từ kho văn bản pháp luật. Việc áp dụng cho hợp đồng này cần được kiểm tra riêng.</div>' +
+       passages.map(b => `<details><summary>${esc(b.label)}</summary><div class="law">${esc(b.text)}</div>` +
+       (b.provenance?.status === "text_verified"
+         ? `<div>${esc(b.provenance.document_number)} · ${esc(b.provenance.version)}</div>
+       <a href="${esc(b.provenance.official_url)}" rel="noreferrer" target="_blank">Văn bản chính thức</a>`
+         : "") + `</details>`).join("")
+       : '<div class="sub">Chưa có căn cứ pháp luật trong kho văn bản cho mục này.</div>'}
   </div>`;
 }
 

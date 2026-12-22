@@ -280,7 +280,7 @@
       "name": "Thuê nhà từ người không đủ năng lực chủ thể để xác lập giao dịch",
       "severity": "HIGH",
       "signs": "Bên A (dù có quyền/thẩm quyền) là người chưa thành niên/người mất năng lực nhưng không có đại diện phù hợp",
-      "legal_basis": "Điều 117, 122, 125 BLDS 2015\nĐiều 161 Luật Nhà ở 2013",
+      "legal_basis": "Điều 117, 122, 125 BLDS 2015\nĐiều 161 Luật Nhà ở 2023",
       "citations": [
         {
           "law": "blds_2015",
@@ -292,11 +292,11 @@
           "text": "Điều 117, 122, 125 BLDS 2015"
         },
         {
-          "law": null,
+          "law": "luat_nha_o_2023",
           "dieu": [
             161
           ],
-          "text": "Điều 161 Luật Nhà ở 2013"
+          "text": "Điều 161 Luật Nhà ở 2023"
         }
       ],
       "consequences": [
@@ -2089,23 +2089,24 @@
       "name": "Không được cam kết xuất hóa đơn hợp lệ",
       "severity": "CRITICAL",
       "signs": "Bên B có nghĩa vụ thanh toán nhưng bên A không có nghĩa vụ xuất hóa đơn\nKhông gắn điều kiện thanh toán với việc nhận hóa đơn",
-      "legal_basis": "Điều 9, 16, 18 Nghị định 123/2020/NĐ-CP,\nĐiều 4 Thông tư 96/2015/TT-BTC",
+      "legal_basis": "Điều 4, 9, 17, 18 Nghị định 254/2026/NĐ-CP,\nĐiều 3 Thông tư 20/2026/TT-BTC",
       "citations": [
         {
-          "law": null,
+          "law": "nd254_2026",
           "dieu": [
+            4,
             9,
-            16,
+            17,
             18
           ],
-          "text": "Điều 9, 16, 18 Nghị định 123/2020/NĐ-CP"
+          "text": "Điều 4, 9, 17, 18 Nghị định 254/2026/NĐ-CP"
         },
         {
-          "law": null,
+          "law": "tt20_2026_btc",
           "dieu": [
-            4
+            3
           ],
-          "text": "Điều 4 Thông tư 96/2015/TT-BTC"
+          "text": "Điều 3 Thông tư 20/2026/TT-BTC"
         }
       ],
       "consequences": [
@@ -2185,14 +2186,14 @@
       "name": "Thanh toán vào một tài khoản cá nhân không chính chủ/thanh toán tiền mặt",
       "severity": "MEDIUM",
       "signs": "Chỉ định bên B thanh toán vào một tài khoản không phải đại diện/chủ sở hữu bên A\nCho phép thanh toán tiền mặt với khoản tiền lớn",
-      "legal_basis": "Điều 4 Thông tư 96/2015/TT-BTC,\nĐiều 280/283 BLDS 2015,\nĐiều 26 Nghị định 181/2025/NĐ-CP",
+      "legal_basis": "Điều 3 Thông tư 20/2026/TT-BTC,\nĐiều 280/283 BLDS 2015,\nĐiều 26 Nghị định 181/2025/NĐ-CP",
       "citations": [
         {
-          "law": null,
+          "law": "tt20_2026_btc",
           "dieu": [
-            4
+            3
           ],
-          "text": "Điều 4 Thông tư 96/2015/TT-BTC"
+          "text": "Điều 3 Thông tư 20/2026/TT-BTC"
         },
         {
           "law": "blds_2015",
@@ -2223,21 +2224,14 @@
       "name": "Thời điểm xuất hóa đơn lệch so với kỳ thanh toán",
       "severity": "MEDIUM",
       "signs": "Bên A chỉ xuất hóa đơn sau khi kết thúc toàn bộ thời hạn thuê\nBên B phải thanh toán trước theo kỳ",
-      "legal_basis": "Điều 9 Nghị định 123/2020/NĐ-CP,\nĐiều 7 Nghị định 70/2025/NĐ-CP",
+      "legal_basis": "Điều 9 Nghị định 254/2026/NĐ-CP",
       "citations": [
         {
-          "law": null,
+          "law": "nd254_2026",
           "dieu": [
             9
           ],
-          "text": "Điều 9 Nghị định 123/2020/NĐ-CP"
-        },
-        {
-          "law": null,
-          "dieu": [
-            7
-          ],
-          "text": "Điều 7 Nghị định 70/2025/NĐ-CP"
+          "text": "Điều 9 Nghị định 254/2026/NĐ-CP"
         }
       ],
       "consequences": [

@@ -6,7 +6,7 @@ default_profile = "openrouter"      # structure_fallback, detect, legal_pick, ex
 
 [profiles.openrouter]
 base_url = "https://openrouter.ai/api/v1"
-model = "z-ai/glm-5.3-flash:nitro"
+model = "z-ai/glm-5.3-flash"
 api_key_env = "OPENROUTER_API_KEY"
 timeout_s = 600
 allow_remote = true                  # contract text is sent to OpenRouter and its upstream provider
@@ -15,9 +15,10 @@ retries = 3                          # per call, on 429 / 5xx / timeouts, with b
 
 [profiles.openrouter.sampling]
 temperature = 0
+seed = 42
 max_tokens = 6000
 
 [profiles.openrouter.extra_body]
 usage = { include = true }           # each call's cost (USD) in usage.cost; the run record sums it
-reasoning = { effort = "low" }       # GLM-5.3 always reasons and defaults to max: slow, costly, cut-off replies
-provider = { sort = "throughput" }   # fastest upstreams first
+reasoning = { effort = "low" }
+provider = { only = ["reka"], allow_fallbacks = false }

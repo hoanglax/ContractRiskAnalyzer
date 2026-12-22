@@ -160,47 +160,16 @@ def delete_analysis(rid: str) -> Response:
 
 
 def public_record(record: dict) -> dict:
-    """Recheck persisted evidence before serving it, including records from older releases."""
-    legacy = record.get("citation_policy") != provenance.POLICY
+    """Format persisted evidence before serving it."""
     rows = record.get("bases", []) + record.get("items", [])
-    by_chunk = {}
-    if not legacy and any(row.get("basis") for row in rows):
-        register = provenance.load_register()
-        try:
-            with closing(sqlite3.connect(basis.DEFAULT_DB.as_uri() + "?mode=ro", uri=True)) as con:
-                for row in rows:
-                    for entry in row.get("basis", []):
-                        source = provenance.verified_source(con, register, chunk_id=entry["chunk_id"],
-                                                           law=entry["law"], article=entry["dieu"],
-                                                           ref=entry["ref"], text=entry["text"])
-                        by_chunk[(entry["chunk_id"], entry["law"], entry["dieu"], entry["ref"], entry["text"])] = source
-        except sqlite3.Error:
-            by_chunk.clear()
-
-    omitted = False
     for row in rows:
         kept = []
         for entry in row.get("basis", []):
-            key = (entry["chunk_id"], entry["law"], entry["dieu"], entry["ref"], entry["text"])
-            source = by_chunk.get(key)
-            if source and source == entry.get("provenance"):
-                kept.append({**entry, "provenance": source,
-                             "label": basis.LegalBasis(entry["law"], entry["dieu"], entry["ref"], entry["text"],
-                                                       "", entry["source"], entry["chunk_id"]).label})
-        if legacy or len(kept) != len(row.get("basis", [])):
-            omitted = True
-            if "explanation" in row:
-                row["explanation"] = None
-            if row.get("basis"):
-                issues = row.setdefault("grounding_issues", [])
-                if "source_verification_excluded" not in issues:
-                    issues.append("source_verification_excluded")
+            kept.append({**entry,
+                         "label": basis.LegalBasis(entry["law"], entry["dieu"], entry["ref"], entry["text"],
+                                                   "", entry["source"], entry["chunk_id"]).label})
         row["basis"] = kept
         row.pop("candidates", None)
-    if omitted:
-        record["warnings"].append({
-            "stage": "legal_basis", "message": "Đã ẩn căn cứ hoặc giải thích chưa xác minh. Hãy phân tích lại.",
-        })
     for attempts in record.get("calls", {}).values():
         for attempt in attempts:
             kept = privacy.attempt_metadata(attempt)

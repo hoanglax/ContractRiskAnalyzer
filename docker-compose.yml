@@ -16,12 +16,12 @@ services:
       EXPLANATION_CONTEXT_PACKET: "1"
       EXPLANATION_SHORT_TERM_CONTEXT: "1"
       EXPLANATION_SHORT_TERM_CONTRACT_BYTES: "4096"
-      EXPLANATION_CONTEXT_WINDOW: "18000"
+      EXPLANATION_CONTEXT_WINDOW: "64000"
       RUN_TRACE_MODE: metadata
       PIPELINE_LLM_CONFIG: /app/backend/llm.openrouter.toml
       RUNS_DIR: /app/runs
       RELEASE_SMOKE_MODE: "${RELEASE_SMOKE_MODE:-0}"
-      DETECTION_MODE: group
+      DETECTION_MODE: all
     ports:
       - "127.0.0.1:${PORT:-8000}:8000"
     volumes:

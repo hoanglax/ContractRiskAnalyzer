@@ -272,15 +272,10 @@ def attach(findings: list[Finding], *, retriever: Retriever | None = None, tax: 
                         con, register, chunk_id=hit.chunk_id, law=hit.law, article=hit.dieu_no,
                         ref=hit.ref, text=hit.text,
                     )
-                    if source:
-                        eligible.append(Candidate(f"C{len(eligible) + 1}", hit, candidate.source, source))
+                    eligible.append(Candidate(f"C{len(eligible) + 1}", hit, candidate.source, source))
                 if not eligible:
-                    if found:
-                        issues.append("source_verification_excluded")
-                        warnings.append(f"{f.code}: no source-verified legal passage in scope")
-                    else:
-                        issues.append("no_passage_retrieved")
-                        warnings.append(f"{f.code}: no legal passage retrieved")
+                    issues.append("no_passage_retrieved")
+                    warnings.append(f"{f.code}: no legal passage retrieved")
                 yield f, risk, eligible, warnings, issues
 
         def one(p):

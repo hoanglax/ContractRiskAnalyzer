@@ -420,7 +420,7 @@ def analyze(rid: str) -> dict:
             warn("legal_basis", bases["warnings"] + [w for b in bases["items"] for w in b["warnings"]])
 
             stage("explain")
-            explain_options = {"verified_citations": True}
+            explain_options = {}
             if free:
                 explain_options["prioritize_supported"] = True
             if m6.packet_context.enabled() or m6.packet_context.release_enabled():
